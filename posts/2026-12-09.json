@@ -1,0 +1,44 @@
+{
+  "caption": "Por dentro de um projeto: o site da Estação Fitness, academia em Curitiba desde 2015.\n\nQuem procura academia quer saber o que tem para fazer, como é o espaço e se o horário cabe na rotina. O menu responde exatamente isso: Modalidades, Estrutura, Horários.\n\nNa primeira tela já estão o \"Como chegar\" e o caminho para começar a treinar. O botão de matrícula pelo WhatsApp fica no topo. E a grade traz o horário da academia e de cada aula, para o aluno decidir sem precisar perguntar.\n\nQuer um site pensado assim para a sua empresa? Orçamento pelo WhatsApp, link na bio.\n\n#criacaodesites #portfolio #academia #vgtecnologia",
+  "slides": [
+    {
+      "t": "cover",
+      "title": "Por dentro do site da [[Estação Fitness]].",
+      "sub": "Academia em Curitiba desde 2015."
+    },
+    {
+      "t": "shot",
+      "title": "O menu responde as [[dúvidas]] do aluno.",
+      "body": "Modalidades, Estrutura, Horários. Na ordem em que quem procura academia pensa.",
+      "url": "https://estacao-fitness.com/"
+    },
+    {
+      "t": "point",
+      "n": "1",
+      "title": "Matrícula sempre à vista",
+      "body": "O botão \"Matricule-se\" leva direto ao WhatsApp. O aluno decide e chama, sem procurar o número."
+    },
+    {
+      "t": "point",
+      "n": "2",
+      "title": "Como chegar na primeira tela",
+      "body": "Para quem prefere conhecer antes de fechar, o endereço no Google Maps está a um toque."
+    },
+    {
+      "t": "point",
+      "n": "3",
+      "title": "O horário de cada aula",
+      "body": "Musculação, Fit Dance, Jump, Muay Thai, Judô Kids. A grade completa responde se a aula cabe na rotina."
+    },
+    {
+      "t": "point",
+      "n": "4",
+      "title": "Estrutura antes da visita",
+      "body": "Os dois andares, os aparelhos e a sala de aulas aparecem no site. O aluno conhece o espaço antes de entrar."
+    },
+    {
+      "t": "cta",
+      "title": "Um site que leva o cliente até a [[porta]]."
+    }
+  ]
+}
