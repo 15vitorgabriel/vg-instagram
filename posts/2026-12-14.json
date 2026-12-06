@@ -1,0 +1,13 @@
+{
+  "reel": true,
+  "caption": "O cliente quase nunca procura o nome da sua empresa. Ele procura o que precisa: \"conserto de celular\", \"aula de muay thai\", \"corte infantil\", \"bolo de Natal por encomenda\".\n\nPara o Google ligar essa busca à sua empresa, ele precisa saber o que você faz. E muita gente preenche nome, endereço e horário no Perfil da Empresa e para por aí.\n\nExiste um campo só para isso: Editar serviços. Você escolhe os serviços sugeridos ou cria os seus, com descrição e preço se quiser. No Google Maps eles aparecem na aba Serviços. Só não coloque preço nem telefone no nome do serviço, porque o Google recusa.\n\nDez minutos no celular e o seu perfil passa a dizer o que a sua empresa realmente oferece.\n\nOrçamento pelo WhatsApp, link na bio.\n\n#seolocal #googlemeunegocio #perfildaempresa #vgtecnologia",
+  "slides": [
+    { "t": "cover", "title": "O cliente não busca o seu nome. Busca o [[que você faz]].", "sub": "E o Google precisa saber o que você faz." },
+    { "t": "point", "n": "1", "title": "Perfil sem serviços", "body": "Nome, endereço e horário preenchidos, e só. O Google fica sem saber o que exatamente a sua empresa oferece." },
+    { "t": "point", "n": "2", "title": "O cliente busca o serviço", "body": "Conserto de celular, aula de muay thai, corte infantil. No Google Maps, o que você cadastrou aparece na aba Serviços." },
+    { "t": "point", "n": "3", "title": "Use Editar serviços", "body": "No Perfil da Empresa, escolha os serviços sugeridos ou crie os seus. Dá para colocar descrição e preço." },
+    { "t": "point", "n": "4", "title": "Nome limpo", "body": "Nada de preço ou telefone no nome do serviço. O Google recusa. O preço vai no campo próprio." },
+    { "t": "statement", "title": "O Google só mostra o que você [[contou]] a ele.", "sub": "Serviço que não está no perfil fica de fora da conversa." },
+    { "t": "cta", "title": "Fale com a gente no [[WhatsApp]].", "sub": "O link está na bio." }
+  ]
+}

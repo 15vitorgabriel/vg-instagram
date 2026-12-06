@@ -1,0 +1,12 @@
+{
+  "reel": true,
+  "caption": "Em dezembro o WhatsApp enche de \"tem foto?\", \"quanto custa?\", \"tem outra cor?\". E a resposta vira uma sequência de quinze fotos soltas, com o preço digitado à mão em cada conversa.\n\nO WhatsApp Business tem um catálogo feito para isso. Fica em Configurações, Ferramentas comerciais, Catálogo. Cada item leva foto, nome, preço e uma descrição curta. Comece pelo que mais sai nesta época.\n\nDepois, em vez de mandar foto por foto, mande o link do item ou do catálogo inteiro. O cliente olha com calma e já chega sabendo o que quer. Acabou o estoque? Oculte o item, sem apagar.\n\nOrçamento pelo WhatsApp, link na bio.\n\n#whatsappbusiness #natal #vendas #vgtecnologia",
+  "slides": [
+    { "t": "cover", "title": "Pare de mandar [[foto por foto]] no WhatsApp.", "sub": "O catálogo do WhatsApp Business em 4 passos." },
+    { "t": "point", "n": "1", "title": "Abra o catálogo", "body": "No WhatsApp Business: Configurações, Ferramentas comerciais, Catálogo. Ele já vem no aplicativo, sem custo." },
+    { "t": "point", "n": "2", "title": "Cadastre o que mais sai", "body": "Foto boa, nome claro, preço e uma descrição curta. Comece pelos itens mais pedidos nesta época." },
+    { "t": "point", "n": "3", "title": "Mande o link", "body": "Em vez de quinze fotos soltas, o link do item ou do catálogo. O cliente olha com calma e volta decidido." },
+    { "t": "point", "n": "4", "title": "Esgotou, oculte", "body": "Item que acabou sai da vitrine sem ser apagado. Voltou ao estoque, é só mostrar de novo." },
+    { "t": "cta", "title": "Fale com a gente no [[WhatsApp]].", "sub": "O link está na bio." }
+  ]
+}
