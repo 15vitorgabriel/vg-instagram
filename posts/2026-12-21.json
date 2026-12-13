@@ -1,0 +1,45 @@
+{
+  "caption": "Antes de ligar, antes de ir, o cliente olha as fotos. No Google Maps, elas aparecem antes do endereço e do horário.\n\nQuando a empresa não cuida disso, o Google pode mostrar fotos que clientes tiraram: escuras, tortas, de outra época.\n\nNo Perfil da Empresa dá para escolher a foto de capa e o logo, e mandar fotos da fachada, do ambiente e do que você vende. Nítidas, bem iluminadas e sem filtro. O Google revisa antes de publicar, então mande com antecedência.\n\nOrçamento pelo WhatsApp, link na bio.\n\n#googlemaps #perfildaempresa #seolocal #vgtecnologia",
+  "reel": true,
+  "slides": [
+    {
+      "t": "cover",
+      "title": "No Google, a sua [[foto]] chega antes de você.",
+      "sub": "E às vezes é uma foto que você nem escolheu."
+    },
+    {
+      "t": "point",
+      "n": "1",
+      "title": "Perfil sem foto sua",
+      "body": "Quando a empresa não manda as próprias fotos, o Google pode mostrar as que clientes tiraram. Escuras, tortas, de outra época."
+    },
+    {
+      "t": "point",
+      "n": "2",
+      "title": "Escolha capa e logo",
+      "body": "No Perfil da Empresa, a capa aparece no topo. Use a foto que melhor mostra o seu negócio, e o logo para ser reconhecido."
+    },
+    {
+      "t": "point",
+      "n": "3",
+      "title": "Mostre a fachada",
+      "body": "Quem vai pela primeira vez precisa reconhecer a porta. Uma foto da frente, de dia, do jeito que se vê da rua."
+    },
+    {
+      "t": "point",
+      "n": "4",
+      "title": "Dentro e o que você vende",
+      "body": "O ambiente, os produtos, o serviço sendo feito. Foto nítida, bem iluminada e sem filtro. Real, nada de banco de imagem."
+    },
+    {
+      "t": "statement",
+      "title": "O cliente escolhe pelo que [[vê]].",
+      "sub": "Foto atual é a primeira visita que ele faz à sua empresa."
+    },
+    {
+      "t": "cta",
+      "title": "Fale com a gente no [[WhatsApp]].",
+      "sub": "O link está na bio."
+    }
+  ]
+}

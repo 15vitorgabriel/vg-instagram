@@ -1,0 +1,45 @@
+{
+  "caption": "Amanhã é Natal. Depois de amanhã, muita coisa no seu site e no seu WhatsApp passa a estar errada.\n\nA faixa com o prazo de encomenda perde o sentido. Chegam as perguntas sobre troca. O horário de 31 e de 1º muda. E a mensagem automática continua falando de pedidos de Natal.\n\nSão quatro ajustes rápidos, e todos mostram ao cliente que tem gente cuidando da empresa. Deixe anotado para o dia 26.\n\nBoas festas da VG Tecnologia.\n\nOrçamento pelo WhatsApp, link na bio.\n\n#natal #sites #whatsappbusiness #vgtecnologia",
+  "reel": true,
+  "slides": [
+    {
+      "t": "cover",
+      "title": "Dia 26, tire o [[Natal]] do seu site.",
+      "sub": "Quatro ajustes para depois da festa."
+    },
+    {
+      "t": "point",
+      "n": "1",
+      "title": "Tire a faixa de prazo",
+      "body": "O aviso de encomendar até tal dia não vale mais. Faixa vencida no topo faz o site parecer abandonado."
+    },
+    {
+      "t": "point",
+      "n": "2",
+      "title": "Escreva a regra de troca",
+      "body": "Prazo, o que a pessoa precisa levar e o que não tem troca. Escrita no site, a regra responde antes de virar discussão."
+    },
+    {
+      "t": "point",
+      "n": "3",
+      "title": "Horário de Ano-Novo",
+      "body": "Os dias 31 e 1º costumam mudar. Ajuste no Perfil da Empresa, no Google, e no site. Os dois precisam dizer o mesmo."
+    },
+    {
+      "t": "point",
+      "n": "4",
+      "title": "Atualize o WhatsApp",
+      "body": "Saudação e respostas rápidas ainda falam em pedidos de Natal? Troque pelo que vale agora: trocas e horário de janeiro."
+    },
+    {
+      "t": "statement",
+      "title": "Site com data [[vencida]] parece loja fechada.",
+      "sub": "Cinco minutos de ajuste mostram que tem gente cuidando."
+    },
+    {
+      "t": "cta",
+      "title": "Fale com a gente no [[WhatsApp]].",
+      "sub": "O link está na bio."
+    }
+  ]
+}

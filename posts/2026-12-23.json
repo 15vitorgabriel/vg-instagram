@@ -1,0 +1,38 @@
+{
+  "caption": "Por dentro de um projeto: o site da Randi Barbearia Visagista, no Sítio Cercado, em Curitiba.\n\nDesta vez, o lado que traz o cliente de volta. No topo, o aviso do app de agendamento com pontos a cada atendimento. Mais abaixo, os planos mensais com valor, frequência e regra escrita, e o bônus de quem assina.\n\nQuem corta todo mês encontra no site tudo o que precisa para decidir assinar, sem perguntar nada no balcão.\n\nQuer um site pensado para o jeito que a sua empresa atende? Orçamento pelo WhatsApp, link na bio.\n\n#criacaodesites #portfolio #barbearia #vgtecnologia",
+  "slides": [
+    {
+      "t": "cover",
+      "title": "Como o site da [[Randi]] traz o cliente de volta.",
+      "sub": "Barbearia visagista no Sítio Cercado, em Curitiba."
+    },
+    {
+      "t": "shot",
+      "title": "O [[app]] é a primeira notícia.",
+      "body": "No topo, o aviso: agende pelo app da Randi e acumule pontos a cada atendimento.",
+      "url": "https://randibarbearia.com/"
+    },
+    {
+      "t": "point",
+      "n": "1",
+      "title": "Planos com preço à vista",
+      "body": "Do Flex ao Premium, cada plano com valor e frequência. Quem corta todo mês já faz a conta antes de perguntar."
+    },
+    {
+      "t": "point",
+      "n": "2",
+      "title": "A regra está escrita",
+      "body": "Plano Flex de segunda a quinta, acréscimo informado para sexta e sábado. O combinado fica no site, sem surpresa no balcão."
+    },
+    {
+      "t": "point",
+      "n": "3",
+      "title": "Bônus de assinante",
+      "body": "Quem assina tem 10% de bônus em outros serviços e produtos. O benefício aparece na mesma seção dos planos."
+    },
+    {
+      "t": "cta",
+      "title": "Um site que faz o cliente [[voltar]]."
+    }
+  ]
+}
