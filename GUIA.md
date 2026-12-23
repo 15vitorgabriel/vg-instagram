@@ -43,6 +43,15 @@ O dono arquivou todos os posts antigos e recomeçou do zero. O que ele reprovou:
 
 **Enquanto a pasta `fila-nova/` tiver arquivos, a estreia não foi liberada pelo dono.** Nesse caso não escreva nada em `posts/`: crie os estilos, deixe os posts novos em `fila-nova/` com a data da semana e diga isso no resumo.
 
+**Todo filme tem narração do começo ao fim** (pedido do dono em 22/12/2026: "sempre com narração explicando"). Ele aprovou as ideias, mas achou os vídeos curtos e sem explicação. O roteiro precisa fechar a ideia inteira, uma cena para cada parte:
+1. **Gancho**: a situação, na voz de quem vive aquilo ("Faz só um sitezinho pra mim?").
+2. **O problema**: o que aquilo causa na empresa.
+3. **O porquê**: como o cliente dela pensa, ou o que o Google e o celular fazem. Dado só com fonte lida, e a fonte aparece pequena na tela.
+4. **O que a VG faz diferente**: site de verdade, sistema sob medida, robô no WhatsApp, feitos para aquela empresa. A VG é uma empresa séria, de Curitiba, que planeja, constrói e continua junto depois da entrega.
+5. **Prova ou exemplo**: site real de cliente, tela funcionando.
+6. **Chamada**: um convite curto, "o link tá na bio".
+O narrador fala como um dono de empresa explicando para outro: frases curtas, de conversa, sem propaganda.
+
 Antes de escrever cada post, complete a frase "no primeiro segundo a pessoa vê ___ e fica sem saber ___". Se a frase não der vontade de assistir, troque a ideia.
 
 O que ele quer: **quase tudo em reels, dinâmicos, com gancho que prende, e cada post diferente do outro.** Um post parado só de vez em quando, e também com desenho próprio.
@@ -59,26 +68,34 @@ Formatos para girar: suspense (algo vai acontecer), tela viva (busca, conversa, 
 ### Gancho
 - Movimento já no primeiro quadro. Nada de tela vazia, logo ou título entrando devagar.
 - Os 2 primeiros segundos abrem uma pergunta que só se responde assistindo, e funcionam sem som.
-- Uma ideia por filme, 12 a 22 segundos. Nada parado mais de 2 segundos.
+- Uma ideia por filme, de 30 a 50 segundos (90 a 130 palavras faladas). Nada parado mais de 2 segundos: cada frase da narração muda alguma coisa na tela.
 - Nunca conte o assunto no gancho ("3 dicas para o seu site"). Faça a pessoa sentir o problema primeiro.
 
 ### Estilos prontos (`filme/estilos/`)
 | Estilo | O que é | Fundo |
 |---|---|---|
-| `carregando` | barra que trava em 99% (suspense) | branco |
-| `perguntas` | a mesma pergunta cai até transbordar a tela (física) | amarelo |
-| `mapa` | mapa 3D, alfinetes caem nos vizinhos e a empresa fica de fora | mapa claro |
-| `barulho` | PLIM, TRIM, TOC TOC: som casado com letra, depois silêncio | cores chapadas |
-| `portfolio` | POV: "só um sitezinho", com sites reais em 3D | uma cor por cliente |
+| `abertura` | apresentação da VG: o filme de abertura do site com narração | preto e amarelo |
+| `carregando` | barra que trava em 99%, por que o cliente vai embora, o que pesa num site | branco |
+| `perguntas` | a mesma pergunta cai até transbordar (física), o site e o robô respondem | amarelo |
+| `mapa` | mapa 3D, o cliente passa na frente sem saber, as três coisas que o Google olha | mapa claro |
+| `barulho` | PLIM, TRIM, TOC TOC: som casado com letra, o silêncio e a causa de cada barulho | cores chapadas |
+| `portfolio` | "Faz só um sitezinho pra mim?": primeira impressão, site de verdade, clientes em 3D | uma cor por cliente |
 
 ### Como fazer um estilo novo
 1. Copie a estrutura de um pronto: HTML de 1080x1920 com `../lib/kit.css`, `gsap`, `palavra.js` e `kit.js`, e uma chamada `Filme({ duracao, trilha, montar(tl, f) {...} })`. Tudo tem que depender só do tempo (nada de `setTimeout` ou `Math.random`; use `acaso(semente)`).
 2. Sons: `f.som("nome", tempo, volume, tom)` com os arquivos de `filme/sons` (clique, tecla, pop, bipe, plim, trim, toctoc, boing, caixa, baque, vup, vuush, sobe, erro, grilo, pin). Um som por ação, no quadro exato. Trilhas: marimba, tensa, casa, leve, motor. Som novo se faz em `filme/sons.py`, nunca com arquivo baixado sem licença.
-3. Voz: só quando ajuda. Coloque `"falas": {"nome": "texto"}` no post e chame `f.voz("nome", tempo)`. A voz é gravada sozinha com antecedência (uma chamada do Gemini para o filme inteiro). Uma frase por fala, sem vírgula logo no começo (a pausa da vírgula confunde o corte).
+3. Voz: obrigatória. Coloque `"falas": {"nome": "texto", ...}` no post, na ordem falada. A voz é gravada sozinha com antecedência, numa chamada só do Gemini, e cortada em `filme/voz/ID` com o tempo de cada palavra (`falas.json`). Sem a voz o filme não é publicado. No estilo:
+   - `const T = f.roteiro(0.2, [["nome", pausa], ...])` toca as falas em sequência; `T.nome.i` e `T.nome.f` são o começo e o fim de cada uma.
+   - `f.em("nome", "trecho")` é o instante em que aquele trecho é dito. Prenda cada entrada de cena nele, nunca em segundos fixos.
+   - `f.legendas({ sem: ["nome"] })` põe a legenda sozinha; em `sem` vão as falas que já estão escritas grandes na tela.
+   - `f.fita(tempo, "#cena", cor)` troca de cena com a fita da marca; `f.corta(tempo, "#cena")` é corte seco; `f.chamada(tempo, {...})` é o convite do WhatsApp; `f.fim(tempo)` diz a duração.
+   - Escreva números e siglas por extenso ("cinquenta milésimos").
 4. Fecho: `f.fecho(tempo, {...})` desenha a logo e fala a assinatura. Todo filme termina assim, com as cores do estilo.
-5. Área segura: nada de texto acima de 220 px, abaixo de 1470 px ou a menos de 35 px da lateral. `window.__capa` é o segundo que vira capa: escolha um quadro que funcione cortado no centro da grade.
+5. Área segura: nada de texto acima de 220 px, abaixo de 1470 px (a legenda ocupa de 1368 a 1465: deixe livre) ou a menos de 35 px da lateral. `window.__capa` é o segundo que vira capa: escolha um quadro que funcione cortado no centro da grade.
 6. Site de cliente: fotografe hoje com `node filme/fotografar.mjs filme/fotos nome=https://site`. Não use foto antiga.
 7. Confira: `node filme.mjs --quadros estilo 0 0.5 1 2 ...` e olhe os quadros um por um; depois `node filme.mjs AAAA-MM-DD`.
+
+WhatsApp aparece sempre com o símbolo de verdade: `zap(lado)` no kit. Nunca um balão desenhado (o dono reparou e reprovou).
 
 Proibido no visual: estrelinha e brilho, pílula e balão arredondado com cara de IA, anel ou degradê redondo no fundo, repetir "VG" ao lado do símbolo, final que pareça botão.
 
@@ -110,12 +127,12 @@ Para filme (o normal):
 {
   "filme": "mapa",
   "dados": { "busca": "dentista perto de mim" },
-  "falas": { "abre": "Texto dito pelo narrador." },
+  "falas": { "abre": "Gancho dito pelo narrador.", "porque": "A explicação." },
   "caption": "Legenda"
 }
 ```
 
-`dados` leva os textos que o estilo aceita (veja `D.` no HTML); `falas` só quando tem narração nova. Para vídeo pronto: `"video": "arquivo.mp4"` em `assets/`. As lâminas antigas (`slides`) ainda funcionam no código, mas não use: foi o formato reprovado.
+`dados` leva os textos que o estilo aceita (veja `D.` no HTML); `falas` é o roteiro da narração (os estilos prontos já trazem o deles, em `filme/voz/estilo`; post novo com ideia nova leva o próprio). Para vídeo pronto: `"video": "arquivo.mp4"` em `assets/`. As lâminas antigas (`slides`) ainda funcionam no código, mas não use: foi o formato reprovado.
 
 ## Antes de publicar na fila
 

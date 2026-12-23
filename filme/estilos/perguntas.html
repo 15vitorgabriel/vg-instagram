@@ -1,66 +1,98 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/kit.css">
-<!-- Física: a mesma pergunta cai na tela até transbordar. Amarelo chapado, cartões brancos com peso de verdade. -->
+<!-- Física: a mesma pergunta cai até transbordar. Depois: quem demora perde, o site responde antes, o robô responde o resto, e o dono volta para a empresa. -->
 <style>
- #palco { background: #ffcc00; color: #111; }
+ #palco { background: #ffcc00; color: #111; } .cheio { overflow: hidden; }
  .cm { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 20px; background: #fff; border-radius: 16px; padding: 0 26px 0 20px; font: 600 46px/1 "Inter Tight"; letter-spacing: -0.02em; white-space: nowrap; will-change: transform; border: 3px solid #111; }
  .cm i { flex: none; width: 58px; height: 58px; border-radius: 12px; display: grid; place-items: center; font: 800 30px/1 "Inter Tight"; font-style: normal; color: #fff; }
- #gancho { position: absolute; left: 66px; right: 66px; top: 250px; font-size: 138px; } #gancho span { display: inline-block; }
- #fita { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 20; }
- #c2 { z-index: 10; background: #f7f3ea; } #cel { position: absolute; left: 50%; top: 610px; width: 640px; height: 1380px; margin-left: -320px; border-radius: 80px; background: #0d2a19; padding: 17px; } #tela { position: relative; width: 100%; height: 100%; border-radius: 64px; overflow: hidden; background: #fbf6ec; } #tela img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
- #t2 { position: absolute; left: 66px; right: 66px; top: 250px; font-size: 122px; color: #0d2a19; }
- #lupa { position: absolute; left: 60px; right: 60px; top: 930px; height: 340px; background: #fff; border: 5px solid #0d2a19; z-index: 6; overflow: hidden; } #lupa img { position: absolute; }
- #c3 { z-index: 12; background: #161616; color: #fff; } .pal { position: absolute; left: 66px; top: 700px; font-size: 214px; }
+ #c1 { background: #ffcc00; } #gancho { position: absolute; left: 66px; right: 66px; top: 250px; font-size: 138px; } #gancho span { display: inline-block; }
+ #rel { position: absolute; left: 290px; top: 420px; width: 500px; height: 500px; background: #fff; border: 16px solid #111; z-index: 5; } #rel b { position: absolute; left: 50%; bottom: 50%; background: #111; transform-origin: 50% 100%; } #relt { position: absolute; left: 0; right: 0; top: 960px; text-align: center; z-index: 5; } #relt span { display: inline-block; background: #111; color: #ffcc00; font: 800 120px/1 "Inter Tight"; letter-spacing: -0.045em; padding: 16px 40px 30px; }
+ /* conversa: cores do WhatsApp */
+ .zp { position: absolute; background: #0b141a; overflow: hidden; color: #e9edef; font: 500 44px/1.18 "Inter Tight"; } .zp .top { height: 132px; background: #202c33; display: flex; align-items: center; gap: 22px; padding: 0 26px; font: 700 46px/1 "Inter Tight"; letter-spacing: -0.02em; } .zp .m { position: absolute; padding: 20px 26px 24px; border-radius: 16px; background: #202c33; max-width: 84%; } .zp .m.eu { right: 24px; background: #005c4b; border-top-right-radius: 0; } .zp .m.la { left: 24px; border-top-left-radius: 0; } .zp .m small { display: block; font: 500 28px/1 "Inter Tight"; color: #9fb0b8; margin-top: 12px; text-align: right; }
+ #c2 { background: #0b141a; } #nada { position: absolute; left: 24px; right: 24px; top: 790px; font: 800 74px/1.02 "Inter Tight"; color: #ff7b72; } #ok2 { position: absolute; left: 24px; right: 24px; top: 818px; font: 800 74px/1.02 "Inter Tight"; color: #35d17f; }
+ #t2 { position: absolute; left: 60px; right: 30px; top: 236px; font-size: 118px; color: #fff; }
+ #c3 { background: #f7f3ea; } #cel { position: absolute; left: 50%; top: 520px; width: 640px; height: 1480px; margin-left: -320px; border-radius: 80px; background: #0d2a19; padding: 17px; } #tela { position: relative; width: 100%; height: 100%; border-radius: 64px; overflow: hidden; background: #fbf6ec; } #tela img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+ #t3 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 128px; color: #0d2a19; }
+ #lupa { position: absolute; left: 60px; right: 60px; top: 850px; height: 340px; background: #fff; border: 6px solid #0d2a19; z-index: 6; overflow: hidden; } #lupa img { position: absolute; }
+ #hor { position: absolute; left: 60px; right: 60px; top: 720px; height: 560px; background: #0d2a19; color: #f7f3ea; z-index: 7; padding: 48px 46px; font: 700 78px/1 "Inter Tight"; letter-spacing: -0.035em; } #hor div { position: absolute; top: 190px; width: 270px; height: 150px; border: 6px solid #f7f3ea; font: 800 88px/136px "Inter Tight"; text-align: center; } #hor p { position: absolute; left: 46px; top: 400px; font: 800 106px/1 "Inter Tight"; letter-spacing: -0.045em; color: #e6b34d; } #dd { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,.4); border: 5px solid #fff; z-index: 9; }
+ .mo { position: absolute; inset: 0; } .mo .q { position: absolute; left: 60px; right: 40px; top: 236px; font: 800 118px/0.98 "Inter Tight"; letter-spacing: -0.045em; } .mo .r { position: absolute; left: 60px; top: 380px; font: 800 300px/0.9 "Inter Tight"; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; } .mo .zp { left: 60px; right: 60px; top: 720px; height: 590px; font-size: 54px; }
+ #c6 { background: #ffcc00; } #loja { position: absolute; left: 90px; top: 470px; width: 900px; height: 850px; } #loja div { position: absolute; } #t6 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 150px; } #ce6 { position: absolute; left: 330px; top: 620px; width: 420px; height: 860px; border-radius: 60px; background: #111; border: 14px solid #111; z-index: 4; overflow: hidden; } #ce6 u { position: absolute; inset: 0; border-radius: 46px; background: #0b141a; display: grid; place-items: center; text-decoration: none; }
+ #c7 { background: #fff; } #c7 .b { position: absolute; inset: 0; background: #111; clip-path: polygon(0 1400px, 1080px 320px, 1080px 1920px, 0 1920px); } #c7 .y { position: absolute; inset: 0; background: #ffcc00; clip-path: polygon(0 1260px, 1080px 180px, 1080px 320px, 0 1400px); } #si { position: absolute; left: 60px; top: 250px; font: 800 300px/0.9 "Inter Tight"; letter-spacing: -0.06em; } #ro { position: absolute; right: 56px; top: 690px; text-align: right; color: #fff; font: 800 190px/0.92 "Inter Tight"; letter-spacing: -0.055em; } #ro em { font-style: normal; font-size: 124px; display: block; margin-top: 14px; } #ro .zap { display: block; margin: 0 0 14px auto; }
 </style></head><body><div id="palco">
- <div class="cheio" id="c1"><div class="h" id="gancho">Quantas vezes você já respondeu isso hoje?</div></div>
- <div class="cheio" id="c2"><div class="h" id="t2">Aqui o site responde.</div><div id="cel"><div id="tela"><img id="p1" src="../fotos/randi-m2.jpg"><img id="p2" src="../fotos/randi-m3.jpg"></div></div><div id="lupa"><img id="lz" src="../fotos/randi-m3.jpg"></div></div>
- <div class="cheio" id="c3"><div class="h pal" id="k0">Preço.</div><div class="h pal" id="k1">Horário.</div><div class="h pal" id="k2">Endereço.</div><div class="h pal" id="k3" style="color:#ffcc00;top:600px">Sem<br>ninguém<br>perguntar.</div></div>
- <svg id="fita"><polygon id="fa" fill="#161616"/></svg>
+ <div class="cheio" id="c1"><div class="h" id="gancho">Quantas vezes você já respondeu isso hoje?</div><div id="rel"><b id="p1h" style="width:26px;height:140px;margin-left:-13px"></b><b id="p2h" style="width:18px;height:200px;margin-left:-9px"></b></div><div id="relt"><span>tempo seu</span></div></div>
+ <div class="cheio" id="c2"><div class="h" id="t2">Enquanto isso…</div>
+  <div class="zp" id="z1" style="left:0;top:400px;width:532px;height:1520px;border-right:4px solid #2a3942"><div class="top"><span class="i1"></span>Sua empresa</div><div class="m eu" id="a1" style="top:180px">Qual o valor?<small>14:02</small></div><div class="m eu" id="a2" style="top:360px">Oi?<small>14:09</small></div><div class="m eu" id="a3" style="top:540px">Tá aí?<small>14:21</small></div><div id="nada">sem resposta</div></div>
+  <div class="zp" id="z2" style="left:536px;top:400px;width:544px;height:1520px"><div class="top"><span class="i1"></span>O próximo</div><div class="m eu" id="b1" style="top:180px">Qual o valor?<small>14:22</small></div><div class="m la" id="b2" style="top:360px">Oi! R$ 80. Tenho hoje às 15h, quer?<small>14:22</small></div><div class="m eu" id="b3" style="top:660px">Quero!<small>14:23</small></div><div id="ok2">vendeu</div></div></div>
+ <div class="cheio" id="c3"><div class="h" id="t3">Responde antes.</div><div id="cel"><div id="tela"><img id="p1" src="../fotos/randi-m2.jpg"><img id="p2" src="../fotos/randi-m3.jpg"></div></div><div id="lupa"><img id="lz" src="../fotos/randi-m3.jpg"></div><div id="hor">Escolha o horário<div style="left:46px">10:00</div><div style="left:344px" id="h14">14:00</div><div style="left:642px">16:30</div><p>Marcado.</p></div><div id="dd"></div></div>
+ <div class="cheio" id="c5"><div class="mo" id="m0" style="background:#111;color:#fff"><div class="q">O robô responde</div><div class="r" style="color:#25d366;font-size:270px">na hora.</div></div><div class="mo" id="m1" style="background:#131b4d;color:#fff"><div class="q">Madrugada</div><div class="r">03:12</div></div><div class="mo" id="m2" style="background:#8fd0ff;color:#111"><div class="q">Domingo</div><div class="r">16:40</div></div><div class="mo" id="m3" style="background:#ff8a3c;color:#111"><div class="q">Você atendendo</div><div class="r">11:25</div></div></div>
+ <div class="cheio" id="c6"><div class="h" id="t6">Larga o celular.</div><div id="loja"></div><div id="ce6"><u></u></div></div>
+ <div class="cheio" id="c7"><div class="b"></div><div class="y"></div><div id="si">Site</div><div id="ro"><span id="roz"></span>Robô<em>no WhatsApp</em></div></div>
 </div><script src="../lib/gsap.min.js"></script><script src="../lib/palavra.js"></script><script src="../lib/kit.js"></script><script src="../lib/matter.min.js"></script><script>
-Filme({ duracao: 18.2, trilha: "marimba", volume: 0.5, entraTrilha: 6.62, saiTrilha: 18.2, async montar(tl, f) {
-  window.__capa = 2.25;
-  const T = D.perguntas || ["Qual o valor?", "preço?", "Quanto custa?", "valor pf", "Tem pix?", "Onde fica?", "valor??", "Abre domingo?", "me passa o preço", "Quanto tá?", "Boa noite, valor?", "Faz entrega?", "oi, valor", "Aceita cartão?", "Ainda tem?", "preço inbox?", "Até que horas?", "e o preço?"];
+Filme({ trilha: "marimba", volume: 0.42, async montar(tl, f) {
+  window.__capa = 2.6; const em = f.em;
+  const T = f.roteiro(0.35, [["pg1", 0.35], ["pg2", 0.35], ["pg3", 0.4], ["pg4", 0.3], ["pg5", 0.4], ["pg6", 0.4], ["pg7", 0.4], ["pg8", 0.4]]);
+  f.legendas({ sem: ["pg1"] });
+  // 1. as perguntas caem; as que o narrador diz caem maiores, na hora em que ele diz
+  const PQ = D.perguntas || ["Qual o valor?", "preço?", "Quanto custa?", "valor pf", "Aceita cartão?", "Quanto tá?", "valor??", "Abre domingo?", "me passa o preço", "Até que horas?", "Boa noite, valor?", "Faz entrega?", "oi, valor", "Ainda tem?", "preço inbox?", "Tem hoje?", "e o preço?"];
   const N = ["A", "J", "M", "R", "C", "L", "B", "T", "P"], C = ["#e8453c", "#2f6bff", "#12935a", "#111111", "#b5530e", "#0c7f93"], r = acaso(41);
-  const { Engine, Bodies, Body, Composite } = Matter, eng = Engine.create({ gravity: { x: 0, y: 4.6 } });
-  const parede = { isStatic: true, friction: 0.4 };
+  const { Engine, Bodies, Body, Composite } = Matter, eng = Engine.create({ gravity: { x: 0, y: 4.6 } }), parede = { isStatic: true, friction: 0.4 };
   Composite.add(eng.world, [Bodies.rectangle(540, 1960, 1400, 80, parede), Bodies.rectangle(-42, 400, 80, 4200, parede), Bodies.rectangle(1122, 400, 80, 4200, parede)]);
-  // um cartão, depois outro, depois a enxurrada
-  const quando = [0]; { let t = 0.95, p = 0.52; while (t < 5.55) { quando.push(t); t += p; p = Math.max(0.036, p * 0.865); } }
-  const its = quando.map((t, i) => {
-    const el = document.createElement("div"); el.className = "cm"; const g = i === 0 ? 1.9 : 1.02 + r() * 0.5;
-    el.innerHTML = `<i style="background:${C[i % C.length]}">${N[(i * 5) % N.length]}</i>${T[i % T.length]}`; el.style.height = "98px"; $("#c1").append(el);
-    const w = el.offsetWidth * g, h = 98 * g; Object.assign(el.style, { width: el.offsetWidth + "px" });
-    const x = i === 0 ? 540 : Math.min(1080 - w / 2 - 10, Math.max(w / 2 + 10, 80 + r() * 920)), b = Bodies.rectangle(x, i === 0 ? 1010 : -90 - r() * 60, w, h, { restitution: 0.16, friction: 0.55, density: 0.0016, angle: i === 0 ? -0.07 : (r() - 0.5) * 0.7, chamfer: { radius: 12 * g } });
-    return { el, b, t, g, w0: el.offsetWidth, tr: [] };
+  const VARRE = T.pg3.i - 0.32, ditas = [["Qual o valor?", "Qual o"], ["Onde fica?", "onde fica"], ["Abre sábado?", "abre sábado"], ["Tem pix?", "tem pix"]].map(([x, q]) => [em("pg2", q) - 0.22, x, 1.75]);
+  const cai = [[0, PQ[0], 1.9]]; for (let t = 0.95, p = 0.5, i = 1; t < VARRE - 0.4; i++) { cai.push([t, PQ[i % PQ.length], 1.0 + r() * 0.45]); t += t > T.pg1.f && t < em("pg2", "A resposta") ? 0.36 : p; p = Math.max(0.12, p * 0.9); } cai.push(...ditas); cai.sort((a, b) => a[0] - b[0]);
+  const its = cai.map(([t, texto, g], i) => {
+    const el = document.createElement("div"); el.className = "cm"; el.innerHTML = `<i style="background:${C[i % C.length]}">${N[(i * 5) % N.length]}</i>${texto}`; el.style.height = "98px"; if (g === 1.75) el.style.borderWidth = "6px"; $("#c1").insertBefore(el, $("#rel"));
+    const w = el.offsetWidth * g, h = 98 * g; el.style.width = el.offsetWidth + "px";
+    const x = i === 0 || g === 1.75 ? 540 + (i ? (r() - 0.5) * 240 : 0) : Math.min(1080 - w / 2 - 10, Math.max(w / 2 + 10, 80 + r() * 920)), b = Bodies.rectangle(x, i === 0 ? 1010 : -90 - r() * 60, w, h, { restitution: 0.16, friction: 0.55, density: 0.0016, angle: i === 0 ? -0.07 : (r() - 0.5) * (g === 1.75 ? 0.25 : 0.7), chamfer: { radius: 12 * g } });
+    if (g === 1.75) Body.setVelocity(b, { x: 0, y: 30 }); return { el, b, t, g, w0: el.offsetWidth, tr: [] };
   });
-  const VARRE = 6.0, FPSI = 120, QT = Math.ceil(7.2 * 30); let bat = 0, ult = -1;
-  Matter.Events.on(eng, "collisionStart", (e) => { for (const p of e.pairs) { const v = Math.abs(p.bodyA.velocity.y - p.bodyB.velocity.y) + p.bodyA.speed + p.bodyB.speed; const t = e.source.timing.timestamp / 1000; if (v > 14 && t - ult > 0.05 && t < VARRE && bat < 80) { ult = t; bat++; f.som("pop", t, Math.min(0.6, 0.18 + v / 140), 0.7 + r() * 0.7); if (v > 40) f.som("toctoc", t, 0.12, 1.4); } } });
-  let dentro = 0, varreu = false;
+  const FPSI = 120, QT = Math.ceil((VARRE + 1.2) * 30); let bat = 0, ult = -1;
+  Matter.Events.on(eng, "collisionStart", (e) => { for (const p of e.pairs) { const v = Math.abs(p.bodyA.velocity.y - p.bodyB.velocity.y) + p.bodyA.speed + p.bodyB.speed; const t = e.source.timing.timestamp / 1000; if (v > 14 && t - ult > 0.07 && t < VARRE && bat < 90) { ult = t; bat++; f.som("pop", t, Math.min(0.4, 0.12 + v / 180), 0.7 + r() * 0.7); if (v > 40) f.som("toctoc", t, 0.12, 1.4); } } });
+  let varreu = false;
   for (let q = 0; q < QT; q++) {
     for (const it of its) it.tr.push(it.on ? [it.b.position.x, it.b.position.y, it.b.angle] : null);
     for (let k = 0; k < FPSI / 30; k++) {
       const t = q / 30 + k / FPSI;
-      for (const it of its) if (!it.on && t >= it.t - 1e-6) { it.on = true; Composite.add(eng.world, it.b); dentro++; }
-      if (!varreu && t >= VARRE) { varreu = true; eng.gravity.y = 0.4; for (const it of its) { it.b.collisionFilter = { mask: 0 }; const d = (it.b.position.x + (1920 - it.b.position.y)) / 3000; Body.setVelocity(it.b, { x: 34 + r() * 26, y: -(40 + r() * 26) }); Body.setAngularVelocity(it.b, (r() - 0.5) * 0.3); } }
+      for (const it of its) if (!it.on && t >= it.t - 1e-6) { it.on = true; Composite.add(eng.world, it.b); }
+      if (!varreu && t >= VARRE) { varreu = true; eng.gravity.y = 0.4; for (const it of its) { it.b.collisionFilter = { mask: 0 }; Body.setVelocity(it.b, { x: 34 + r() * 26, y: -(40 + r() * 26) }); Body.setAngularVelocity(it.b, (r() - 0.5) * 0.3); } }
       Engine.update(eng, 1000 / FPSI);
     }
   }
   its.forEach((it) => { if (!it.tr[0]) it.tr[0] = it.on && it.t === 0 ? [540, 1010, -0.07] : null; });
-  f.quadro((t) => { const q = Math.min(QT - 1, Math.round(t * 30)); for (const it of its) { const p = it.tr[q]; it.el.style.visibility = p && t < 7.1 ? "visible" : "hidden"; if (p) it.el.style.transform = `translate(${p[0] - it.w0 / 2}px,${p[1] - 49}px) rotate(${p[2]}rad) scale(${it.g})`; } });
+  f.quadro((t) => { const q = Math.min(QT - 1, Math.round(t * 30)); for (const it of its) { const p = it.tr[q]; it.el.style.visibility = p && t < VARRE + 1 ? "visible" : "hidden"; if (p) it.el.style.transform = `translate(${p[0] - it.w0 / 2}px,${p[1] - 49}px) rotate(${p[2]}rad) scale(${it.g})`; } });
   const g = $("#gancho"); g.innerHTML = g.textContent.split(" ").map((w) => `<span>${w}</span>`).join(" ");
-  tl.fromTo("#gancho span", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "back.out(2)", stagger: 0.2 }, 0.55);
-  f.voz("valor1", 0.5); f.som("sobe", 4.6, 0.4);
-  // a fita preta varre tudo a 45 graus
-  tl.set("#c2, #c3", { autoAlpha: 0 }, 0).set("#c2", { autoAlpha: 1 }, VARRE + 0.12); f.som("vuush", VARRE - 0.1, 0.9);
-  f.quadro((t) => { const k = Math.max(0, Math.min(1, (t - VARRE) / 0.62)), e = k * k * (3 - 2 * k), c = -500 + e * 3560; $("#fa").setAttribute("points", `${c - 1920},0 ${c - 1920 + 430},0 ${c + 430},1920 ${c},1920`); $("#fita").style.visibility = k > 0 && k < 1 ? "visible" : "hidden"; if (t >= VARRE + 0.12) $("#c2").style.clipPath = k < 1 ? `polygon(-9000px 0,${c - 1920}px 0,${c}px 1920px,-9000px 1920px)` : "none"; });
-  const B = 6.75; f.voz("valor2", B + 0.15);
-  tl.fromTo("#cel", { y: 500, rotation: -6 }, { y: 0, rotation: 0, duration: 0.8, ease: "expo.out" }, B - 0.4).fromTo("#t2", { autoAlpha: 0, x: -70 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "expo.out" }, B)
-    .set("#p2", { y: 1312 }, 0).to("#p1", { y: -1180, duration: 0.95, ease: "power3.inOut" }, B + 0.75).to("#p2", { y: 0, duration: 0.95, ease: "power3.inOut" }, B + 0.75);
-  f.som("vup", B + 0.95, 0.35);
-  // lupa no preço de verdade: a foto do site aumentada
-  const z = 1.75, L = $("#lz"); L.style.width = 606 * z + "px"; L.style.left = -30.7 * z - 2 + "px"; L.style.top = -743.6 * z + 4 + "px";
-  tl.fromTo("#lupa", { autoAlpha: 0, scale: 0.55, y: 60 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)" }, B + 1.95); f.som("caixa", B + 1.98, 0.6);
-  const K = 11.05; f.mostra("#c3", K);
-  ["#k0", "#k1", "#k2", "#k3"].forEach((s, i) => { const t = K + i * 0.5; tl.set(s, { autoAlpha: 0 }, 0).set(s, { autoAlpha: 1 }, t).fromTo(s, { x: 120, skewX: -14 }, { x: 0, skewX: 0, duration: 0.3, ease: "expo.out" }, t); if (i < 3) tl.set(s, { autoAlpha: 0 }, t + 0.5); f.som(i < 3 ? "toctoc" : "baque", t, 0.6, 1 + i * 0.12); });
-  f.fecho(13.75, { fundo: "#ffcc00", tinta: "#111", marca: "#111", destaque: "#111" });
+  $$("#gancho span").forEach((w, i) => tl.fromTo(w, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "back.out(2)" }, T.pg1.i + VOZ.pg1.palavras[i][1] - 0.06));
+  const tg = em("pg2", "tempo gasto") - 0.15; tl.set("#rel, #relt", { autoAlpha: 0 }, 0).to("#gancho", { autoAlpha: 0, y: -60, duration: 0.2, ease: "power2.in" }, T.pg2.i - 0.1).set("#rel", { autoAlpha: 1 }, tg).fromTo("#rel", { scale: 0.2, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, tg).fromTo("#p2h", { rotation: 0 }, { rotation: 2600, duration: VARRE - tg + 0.3, ease: "power1.in" }, tg).fromTo("#p1h", { rotation: 40 }, { rotation: 257, duration: VARRE - tg + 0.3, ease: "power1.in" }, tg);
+  const se = em("pg2", "é o seu") - 0.05; tl.set("#relt", { autoAlpha: 1 }, se).fromTo("#relt", { scale: 1.5 }, { scale: 1, duration: 0.2, ease: "power4.in", immediateRender: false }, se); f.som("baque", se + 0.18, 0.7); for (let i = 0; i < 12; i++) f.som("tecla", tg + 0.1 + i * 0.15, 0.35, 1.2); f.som("sobe", tg - 0.1, 0.3);
+  // 2. quem demora perde
+  $$(".i1").forEach((e) => (e.innerHTML = zap(74))); f.fita(VARRE, "#c2", "#111", "#fff", 0.62); f.som("vuush", VARRE - 0.1, 0.5); tl.set("#c1", { autoAlpha: 0 }, VARRE + 0.7);
+  const msg = (s, t, v = 0.4) => { tl.set(s, { autoAlpha: 0 }, 0).fromTo(s, { autoAlpha: 0, scale: 0.7, transformOrigin: "100% 0%" }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }, t); f.som("bipe", t, v * 0.6, 1.2); };
+  msg("#a1", VARRE + 0.45); msg("#a2", em("pg3", "enquanto")); msg("#a3", em("pg3", "não responde") - 0.1); tl.set("#nada, #ok2", { autoAlpha: 0 }, 0).set("#nada", { autoAlpha: 1 }, em("pg3", "responde"));
+  const px = em("pg3", "ele pergunta") - 0.1; tl.fromTo("#z2", { x: 560 }, { x: 0, duration: 0.35, ease: "expo.out" }, px).to("#z1", { opacity: 0.45, duration: 0.3 }, px + 0.2); f.som("vup", px, 0.5); msg("#b1", px + 0.28); msg("#b2", px + 0.72); msg("#b3", px + 1.15); tl.set("#ok2", { autoAlpha: 1 }, px + 1.4); f.som("caixa", px + 1.4, 0.5);
+  // 3. o site responde antes: página de verdade da Randi
+  const B = T.pg4.i - 0.12; f.fita(B, "#c3", "#0d2a19", "#e6b34d"); tl.set("#c2", { autoAlpha: 0 }, B + 0.6);
+  tl.fromTo("#cel", { y: 700, rotation: -6 }, { y: 0, rotation: 0, duration: 0.7, ease: "expo.out" }, B + 0.15).fromTo("#t3", { autoAlpha: 0, x: -70 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "expo.out" }, B + 0.3).set("#p2", { y: 1312 }, 0);
+  const cs = em("pg5", "cada serviço"); tl.to("#p1", { y: -1180, duration: 0.95, ease: "power3.inOut" }, cs - 0.75).to("#p2", { y: 0, duration: 0.95, ease: "power3.inOut" }, cs - 0.75).set("#t3", { textContent: "Randi Barbearia" }, T.pg5.i).fromTo("#t3", { x: -50 }, { x: 0, duration: 0.25, immediateRender: false }, T.pg5.i); f.som("vup", cs - 0.6, 0.35);
+  const z = 1.75, L = $("#lz"); L.style.width = 606 * z + "px"; L.style.left = -30.7 * z - 2 + "px"; L.style.top = -743.6 * z + 4 + "px"; const pr = em("pg5", "com o preço") - 0.1;
+  tl.set("#lupa, #hor, #dd, #hor p", { autoAlpha: 0 }, 0).fromTo("#lupa", { autoAlpha: 0, scale: 0.55, y: 60 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, pr); f.som("caixa", pr + 0.05, 0.5);
+  const es = em("pg5", "escolhe"), ma = em("pg5", "já marca"); tl.fromTo("#dd", { autoAlpha: 1, x: 900, y: 1500 }, { x: 640, y: 960, duration: 0.45, ease: "power3.inOut", immediateRender: false }, es - 0.45).set("#dd", { autoAlpha: 1, backgroundColor: "rgba(13,42,25,.35)", borderColor: "#0d2a19" }, es - 0.45).to("#dd", { scale: 0.75, duration: 0.07, yoyo: true, repeat: 1 }, es).to("#lupa", { backgroundColor: "#fff4d8", scale: 0.97, duration: 0.07, yoyo: true, repeat: 1 }, es + 0.02); f.som("clique", es + 0.05, 0.9);
+  tl.set("#hor", { autoAlpha: 1 }, es + 0.28).fromTo("#hor", { y: 900 }, { y: 0, duration: 0.3, ease: "expo.out", immediateRender: false }, es + 0.28).set("#lupa", { autoAlpha: 0 }, es + 0.5).to("#dd", { x: 485, y: 930, duration: 0.3, ease: "power3.inOut", backgroundColor: "rgba(255,255,255,.4)", borderColor: "#fff" }, ma - 0.25).to("#dd", { scale: 0.75, duration: 0.07, yoyo: true, repeat: 1 }, ma + 0.06).set("#h14", { backgroundColor: "#e6b34d", color: "#0d2a19", borderColor: "#e6b34d" }, ma + 0.1).set("#hor p", { autoAlpha: 1 }, ma + 0.2).fromTo("#hor p", { scale: 1.4, transformOrigin: "0 50%" }, { scale: 1, duration: 0.2, ease: "power4.in", immediateRender: false }, ma + 0.2).to("#dd", { autoAlpha: 0, duration: 0.15 }, ma + 0.35); f.som("clique", ma + 0.08, 0.9); f.som("plim", ma + 0.3, 0.6);
+  // 4. o robô responde o resto, a qualquer hora
+  const R = T.pg6.i - 0.12, mm = [em("pg6", "De madrugada") - 0.08, em("pg6", "no domingo") - 0.08, em("pg6", "no meio") - 0.08]; f.fita(R, "#c5", "#25d366", "#fff"); tl.set("#c3", { autoAlpha: 0 }, R + 0.6);
+  [["m0", "Tem estacionamento?", "Tem sim, bem na frente.", "12:40"], ["m1", "Vocês abrem amanhã?", "Abrimos às 9h. Quer marcar?", "03:12"], ["m2", "Aceita cartão?", "Aceita: crédito, débito e pix.", "16:40"], ["m3", "Onde fica?", "Te mando a localização agora.", "11:25"]].forEach(([id, q, a, h], i) => {
+    $("#" + id).insertAdjacentHTML("beforeend", `<div class="zp"><div class="top">${zap(84)}Sua empresa</div><div class="m eu" id="${id}q" style="top:166px">${q}<small>${h}</small></div><div class="m la" id="${id}a" style="top:350px">${a}<small>${h}</small></div></div>`);
+    const t = i ? mm[i - 1] : R + 0.25; if (i) { tl.set("#" + id, { autoAlpha: 0 }, 0).set("#" + id, { autoAlpha: 1 }, t).fromTo(`#${id} .r`, { yPercent: 40, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.25, ease: "expo.out", immediateRender: false }, t); f.som("toctoc", t, 0.5, 0.9 + i * 0.1); }
+    msg(`#${id}q`, i ? t + 0.05 : em("pg6", "o robô")); msg(`#${id}a`, i ? t + 0.36 : em("pg6", "responde na") + 0.05); f.som("pop", i ? t + 0.36 : em("pg6", "responde na") + 0.05, 0.4, 1.2); });
+  tl.fromTo("#m0 .r", { scale: 1.3, transformOrigin: "0 50%", autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.25, ease: "expo.out" }, em("pg6", "na hora") - 0.05);
+  // 5. larga o celular, abre a loja
+  const G = T.pg7.i - 0.12, vo = em("pg7", "volta"); f.fita(G, "#c6", "#111", "#fff", 0.45); $("#ce6 u").innerHTML = zap(190);
+  let lj = `<div style="left:60px;top:210px;width:780px;height:640px;background:#111"></div><div style="left:110px;top:260px;width:360px;height:380px;background:#fff"></div><div style="left:530px;top:260px;width:260px;height:590px;background:#fff"></div><div style="left:740px;top:540px;width:22px;height:70px;background:#111"></div><div id="abt" style="left:165px;top:380px;width:250px;height:120px;background:#ffcc00;border:8px solid #111;font:800 58px/100px 'Inter Tight';text-align:center;letter-spacing:-.03em">aberto</div>`;
+  for (let i = 0; i < 9; i++) lj += `<div class="tol" style="left:${i * 100}px;top:0;width:100px;height:230px;background:${i % 2 ? "#fff" : "#111"};clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)"></div>`; lj += `<div id="porta" style="left:60px;top:232px;width:780px;height:618px;background:repeating-linear-gradient(#2b2b2b 0 44px,#111 44px 52px)"></div>`; $("#loja").innerHTML = lj;
+  tl.fromTo("#loja", { y: 1500 }, { y: 0, duration: 0.45, ease: "expo.out" }, vo - 0.45).to("#porta", { height: 0, duration: 0.55, ease: "power2.inOut" }, vo).fromTo("#abt", { rotation: 0 }, { rotation: -8, duration: 0.8, ease: "elastic.out(1.4,0.3)" }, vo + 0.5);
+  const lc = em("pg7", "celular"); tl.fromTo("#ce6", { y: -1100, rotation: 10 }, { y: 0, rotation: -5, duration: 0.45, ease: "power3.out" }, G + 0.1).to("#ce6", { y: 1500, rotation: 60, duration: 0.45, ease: "power3.in" }, lc + 0.1); f.som("vup", G + 0.15, 0.4); f.som("baque", lc + 0.55, 0.9); for (let i = 0; i < 6; i++) f.som("tecla", vo + i * 0.08, 0.6, 0.6);
+  tl.set("#t6", { textContent: "Volta pra empresa." }, vo - 0.05).fromTo("#t6", { x: -60 }, { x: 0, duration: 0.25, immediateRender: false }, vo - 0.05); $("#t6").style.fontSize = "122px";
+  // 6. os dois
+  const K = T.pg8.i - 0.12; f.corta(K, "#c7", 0.9); $("#roz").innerHTML = zap(170); tl.fromTo("#si", { x: -500 }, { x: 0, duration: 0.4, ease: "expo.out" }, K + 0.05).fromTo("#ro", { x: 900 }, { x: 0, duration: 0.45, ease: "expo.out" }, em("pg8", "os dois") - 0.25).fromTo("#c7 .y", { x: -1100, y: 1100 }, { x: 0, y: 0, duration: 0.4, ease: "expo.out" }, K).fromTo("#c7 .b", { y: 1300 }, { y: 0, duration: 0.45, ease: "expo.out" }, em("pg8", "os dois") - 0.3); f.som("baque", em("pg8", "os dois"), 0.6);
+  $("#c7").insertAdjacentHTML("beforeend", '<div id="sm" style="position:absolute;left:66px;top:540px;font:700 66px/1.02 \'Inter Tight\';letter-spacing:-.035em">sob medida pra<br>sua rotina</div>'); tl.fromTo("#sm", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.3 }, em("pg8", "sob medida") - 0.05);
+  f.chamada(em("pg8", "Conta pra") - 0.12, { fundo: "#ffcc00", tinta: "#111", linhas: ["Qual pergunta", "você mais", "responde?"], corpo: 160, tLink: em("pg8", "O link") - 0.45, fita: ["#111", "#fff"] });
+  const Z = T.pg8.f + 0.6; f.fecho(Z, { fundo: "#ffcc00", tinta: "#111", marca: "#111", destaque: "#111" }); f.trilha(VARRE + 0.62); f.fim(Z + 4.75);
 } });
 </script></body></html>

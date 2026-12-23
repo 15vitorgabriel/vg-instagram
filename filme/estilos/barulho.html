@@ -1,49 +1,76 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/kit.css">
-<!-- Som casado: cada barulho de um negócio funcionando vira uma cor e um movimento. Depois, o silêncio. -->
+<!-- Som casado: cada barulho de uma empresa funcionando vira uma cor e um movimento. Depois o silêncio, a causa de cada barulho e as três partes trabalhando juntas. -->
 <style>
- #palco { background: #000; color: #fff; } .t { position: absolute; inset: 0; overflow: hidden; } .t .g { position: absolute; left: 0; right: 0; top: 50%; text-align: center; font: 800 400px/0.84 "Inter Tight"; letter-spacing: -0.065em; transform: translateY(-58%); } .t .d { position: absolute; left: 0; right: 0; top: 1240px; text-align: center; font: 600 66px/1 "Inter Tight"; letter-spacing: -0.03em; }
- #rot { position: absolute; left: 0; right: 0; top: 262px; text-align: center; font: 700 74px/1 "Inter Tight"; letter-spacing: -0.035em; z-index: 9; }
- #a { background: #2f6bff; } #b { background: #ff5436; } #c { background: #0f9d63; } #d { background: #ffcc00; color: #111; }
- #cri { position: absolute; inset: 0; background: #000; } .cr { position: absolute; font: 500 64px/1 "Inter Tight"; color: #7d7d7d; }
- #bora { position: absolute; inset: 0; background: #ffcc00; color: #111; } #bora .h { position: absolute; left: 60px; right: 40px; top: 520px; font-size: 236px; } #bora span { display: inline-block; }
- #c .d { top: 1330px; }
+ #palco { background: #000; color: #fff; } .t { position: absolute; inset: 0; overflow: hidden; } .t .g { position: absolute; left: 0; right: 0; top: 50%; text-align: center; font: 800 400px/0.84 "Inter Tight"; letter-spacing: -0.035em; transform: translateY(-62%); } .t .d { position: absolute; left: 0; right: 0; top: 1190px; text-align: center; font: 700 96px/1 "Inter Tight"; letter-spacing: -0.04em; }
+ #c .d { top: 1262px; } #a { background: #2f6bff; } #b { background: #ff5436; } #c { background: #0f9d63; } #d { background: #ffcc00; color: #111; }
+ #cri { background: #000; } .cr { position: absolute; font: 500 78px/1 "Inter Tight"; color: #8a8a8a; } #crt { position: absolute; left: 60px; right: 40px; top: 560px; font-size: 200px; }
+ #tel { background: #1c1c1c; } #tt { position: absolute; left: 60px; right: 30px; top: 236px; font-size: 150px; } #cel { position: absolute; left: 250px; top: 480px; width: 580px; height: 1240px; border-radius: 82px; background: #000; border: 10px solid #4a4a4a; text-align: center; } #hh { margin-top: 170px; font: 700 190px/1 "Inter Tight"; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; } #cel p { margin-top: 60px; font: 500 48px/1.3 "Inter Tight"; color: #9a9a9a; }
+ .cau .tt { position: absolute; left: 60px; right: 30px; top: 236px; font: 800 170px/0.95 "Inter Tight"; letter-spacing: -0.055em; } .cau .bx { position: absolute; left: 60px; right: 60px; top: 560px; height: 740px; background: #fff; color: #111; overflow: hidden; } .cau .rs { position: absolute; right: 56px; top: 440px; font: 800 96px/1 "Inter Tight"; letter-spacing: -0.045em; }
+ #k0 { background: #111; } #k1 { background: #2f6bff; } #k2 { background: #ff5436; } #k3 { background: #0f9d63; } .qd { position: absolute; width: 540px; height: 540px; display: grid; place-items: center; font: 800 180px/0.86 "Inter Tight"; letter-spacing: -0.035em; text-align: center; }
+ .zp { background: #0b141a !important; color: #e9edef !important; font: 500 58px/1.18 "Inter Tight"; } .zp .top { height: 150px; background: #202c33; display: flex; align-items: center; gap: 26px; padding: 0 34px; font: 700 58px/1 "Inter Tight"; } .zp .m { position: absolute; padding: 26px 32px 32px; border-radius: 18px; background: #202c33; max-width: 82%; } .zp .eu { right: 30px; background: #005c4b; border-top-right-radius: 0; } .zp .la { left: 30px; border-top-left-radius: 0; }
+ .ag { position: absolute; left: 0; right: 0; height: 122px; border-bottom: 3px solid #ddd; font: 600 56px/122px "Inter Tight"; padding-left: 40px; } .ag b { margin-right: 40px; } .ag span { color: #9a9a9a; } #novo { position: absolute; left: 164px; right: 24px; top: 256px; height: 98px; background: #0f9d63; color: #fff; font: 700 54px/98px "Inter Tight"; padding-left: 30px; } #vd { position: absolute; left: 0; right: 0; bottom: 0; height: 236px; background: #ffcc00; font: 800 130px/236px "Inter Tight"; letter-spacing: -0.05em; padding-left: 40px; } #vd small { position: absolute; right: 40px; font: 700 60px/236px "Inter Tight"; letter-spacing: -0.03em; }
+ /* as três partes juntas */
+ #jt { background: #111; } .fxa { position: absolute; left: 0; right: 0; height: 376px; overflow: hidden; } .fxa .n { position: absolute; left: 60px; top: 118px; font: 800 150px/1 "Inter Tight"; letter-spacing: -0.055em; } .fxa .o { position: absolute; right: 60px; top: 60px; width: 300px; height: 256px; display: grid; place-items: center; font: 800 112px/0.86 "Inter Tight"; letter-spacing: -0.035em; text-align: right; justify-items: end; } #raio { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 3; }
+ #bora { background: #ffcc00; color: #111; } #bora .h { position: absolute; left: 60px; right: 40px; top: 420px; font-size: 236px; } #bora span { display: inline-block; }
 </style></head><body><div id="palco">
  <div class="t" id="a"><div class="g">PLIM</div><div class="d">pedido novo</div></div><div class="t" id="b"><div class="g">TRIM</div><div class="d">cliente ligando</div></div>
- <div class="t" id="c"><div class="g">TOC<br>TOC</div><div class="d">horário marcado</div></div><div class="t" id="d"><div class="g" style="font-size:330px">TCHIM</div><div class="d">pix caiu</div></div>
- <div id="cri"></div><div id="bora"><div class="h">Bora fazer barulho?</div></div><div id="rot">Negócio que aparece:</div>
+ <div class="t" id="c"><div class="g">TOC<br>TOC</div><div class="d">horário marcado</div></div><div class="t" id="d"><div class="g" style="font-size:322px;letter-spacing:-.05em">TCHIM</div><div class="d">pix caiu</div></div>
+ <div class="cheio" id="cri"><div class="h" id="crt">Ninguém acha.</div></div>
+ <div class="cheio" id="tel"><div class="h" id="tt">Serviço ótimo.</div><div id="cel"><div id="hh">09:00</div><p>Nenhuma notificação</p></div></div>
+ <div class="cheio" id="k0"></div>
+ <div class="cheio cau" id="k1"><div class="tt">Site</div><div class="bx"><img src="../fotos/estacao-d0.jpg" style="width:1184px;margin-left:0;display:block"></div><div id="cs" style="position:absolute;width:120px;left:0;top:0"></div></div>
+ <div class="cheio cau" id="k2"><div class="tt">WhatsApp</div><div class="bx zp"><div class="top"><span id="z2"></span>Sua empresa</div><div class="m eu" id="w1" style="top:196px">Oi! Ainda tem vaga?</div><div class="m la" id="w2" style="top:366px">Tem sim! Amanhã às 14h ou às 16h. Qual fica melhor?</div></div></div>
+ <div class="cheio cau" id="k3"><div class="tt">Sistema</div><div class="bx"><div class="ag" style="top:0"><b>10h</b>Bruna</div><div class="ag" style="top:122px"><b>11h</b>Carla</div><div class="ag" style="top:244px"><b>14h</b><span>livre</span></div><div class="ag" style="top:366px"><b>16h</b><span>livre</span></div><div id="novo">Marina, pelo WhatsApp</div><div id="vd">R$ 189,90<small>pago no pix</small></div></div></div>
+ <div class="cheio" id="jt"><div class="fxa" id="f0" style="top:216px;background:#2f6bff"><div class="n">Site</div><div class="o">PLIM</div></div><div class="fxa" id="f1" style="top:592px;background:#ff5436"><div class="n">WhatsApp</div><div class="o" style="width:230px">TRIM</div></div><div class="fxa" id="f2" style="top:968px;background:#0f9d63"><div class="n">Sistema</div><div class="o" style="font-size:104px">TOC<br>TOC</div></div></div>
+ <div class="cheio" id="bora"><div class="h">Bora fazer barulho?</div></div>
 </div><script src="../lib/gsap.min.js"></script><script src="../lib/palavra.js"></script><script src="../lib/kit.js"></script><script>
-Filme({ duracao: 17.4, trilha: "casa", volume: 0.5, entraTrilha: 3.1, saiTrilha: 6.2, montar(tl, f) {
-  window.__capa = 0.35;
+Filme({ trilha: "casa", volume: 0.42, montar(tl, f) {
+  window.__capa = 0.35; const em = f.em, PASSO = 1.36, ordem = ["a", "b", "c", "d"], som = { a: "plim", b: "trim", c: "toctoc", d: "caixa" };
+  ordem.forEach((k, i) => f.roteiro(i * PASSO + 0.46, [["br" + (i + 1)]]));
+  const Q = 4 * PASSO; f.roteiro(Q + 0.15, [["br5", 0.35]]); const S = f.T.br5.f + 0.35; f.roteiro(S + 0.25, [["br6"]]); const M = f.T.br6.f + 2.35; const T = f.roteiro(M + 0.15, [["br7", 0.4], ["br8", 0.45], ["br9", 0.4], ["br10"]]);
+  f.legendas({ sem: ["br1", "br2", "br3", "br4"] });
   const L = { a: letras("#a .g"), b: letras("#b .g"), d: letras("#d .g") }; const tc = $("#c .g"); tc.innerHTML = '<span class="l" style="display:inline-block">TOC</span><br><span class="l" style="display:inline-block">TOC</span>'; L.c = $$(".l", tc);
-  const som = { a: "plim", b: "trim", c: "toctoc", d: "caixa" };
   // cada som mexe do seu jeito: plim pula, trim treme, toc bate, tchim gira
   const bate = (k, t, d, v) => {
     f.som(som[k], t, v, 1); const l = L[k];
     tl.set(l, { x: 0, y: 0, rotation: 0, scale: 1 }, t);
     if (k === "a") tl.fromTo(l, { y: -260, scale: 0.7 }, { y: 0, scale: 1, duration: Math.min(0.5, d), ease: "bounce.out", stagger: 0.035, immediateRender: false }, t);
-    if (k === "b") for (let i = 0, n = Math.floor(d / 0.034); i < n; i++) tl.set(l, { x: (j) => ((i + j) % 2 ? 1 : -1) * (15 - (i / n) * 8), rotation: (j) => ((i + j) % 2 ? 4 : -4) }, t + i * 0.034);
+    if (k === "b") for (let i = 0, n = Math.floor(Math.min(d, 0.8) / 0.034); i < n; i++) tl.set(l, { x: (j) => ((i + j) % 2 ? 1 : -1) * (15 - (i / n) * 13), rotation: (j) => ((i + j) % 2 ? 4 : -4) * (1 - i / n) }, t + i * 0.034);
     if (k === "c") [0, 1].forEach((i) => tl.fromTo(l[i], { scale: 1.5, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.12, ease: "power4.in", immediateRender: false }, t + i * 0.17 - 0.03));
     if (k === "d") tl.fromTo(l, { rotationY: 270, scale: 0.4 }, { rotationY: 0, scale: 1, duration: Math.min(0.55, d), ease: "back.out(1.6)", stagger: 0.03, immediateRender: false }, t + 0.02);
   };
-  const ordem = ["a", "b", "c", "d"]; tl.set("#a,#b,#c,#d,#cri,#bora", { autoAlpha: 0 }, 0);
+  tl.set("#a,#b,#c,#d,#cri,#tel,#k0,#k1,#k2,#k3,#jt,#bora", { autoAlpha: 0 }, 0);
   const so = (k, t) => { for (const o of ordem) tl.set("#" + o, { autoAlpha: o === k ? 1 : 0, left: 0, top: 0, width: 1080, height: 1920 }, t); };
-  let t = 0; const seq = [["a", 0.82], ["b", 0.8], ["c", 0.72], ["d", 0.82]];
-  for (const [k, d] of seq) { so(k, t); bate(k, t, d, 0.75); tl.fromTo(`#${k} .d`, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "expo.out", immediateRender: false }, t + 0.16); t += d; }
-  // repete cada vez mais rápido, com a batida
-  let p = 0.36; for (let i = 0; i < 6; i++) { const k = ordem[i % 4]; so(k, t); bate(k, t, p, 0.55); t += p; p *= 0.86; }
-  // os quatro juntos
-  const X = t; [["a", 0, 0], ["b", 540, 0], ["c", 0, 960], ["d", 540, 960]].forEach(([k, x, y]) => { tl.set("#" + k, { autoAlpha: 1, left: x, top: y, width: 540, height: 960 }, X); tl.set(`#${k} .d`, { autoAlpha: 0 }, X); $("#" + k).dataset.q = 1; });
-  f.quadro((u) => ordem.forEach((k) => { $(`#${k} .g`).style.fontSize = u >= X && u < 6.2 ? (k === "d" ? "168px" : "206px") : k === "d" ? "330px" : ""; }));
-  for (let i = 0; i < 4; i++) ordem.forEach((k, j) => bate(k, X + i * 0.3 + j * 0.075, 0.28, 0.32));
-  // corte: silêncio
-  const S = 6.2; tl.set("#rot", { autoAlpha: 0 }, X); tl.set("#cri", { autoAlpha: 1 }, S).set("#rot", { autoAlpha: 0 }, S).call(() => {}, null, S);
-  f.quadro((u) => { $("#rot").textContent = u < S ? (D.com || "Negócio que aparece:") : (D.sem || "Negócio que não aparece:"); });
-  tl.fromTo("#rot", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, S + 0.75);
-  [[330, 900, 1.55], [640, 1010, 2.35], [430, 1130, 3.1]].forEach(([x, y, at], i) => { $("#cri").insertAdjacentHTML("beforeend", `<div class="cr" id="gri${i}" style="left:${x}px;top:${y}px">cri cri${i === 2 ? "…" : ""}</div>`); const s = `#gri${i}`; tl.set(s, { autoAlpha: 0 }, 0).set(s, { autoAlpha: 1 }, S + at).fromTo(s, { y: 0 }, { y: -26, duration: 0.09, repeat: 3, yoyo: true, ease: "power2.out", immediateRender: false }, S + at).to(s, { autoAlpha: 0.25, duration: 0.6 }, S + at + 0.5); f.som("grilo", S + at, 0.7); });
-  const B = S + 4.05; tl.set("#rot", { autoAlpha: 0 }, B).set("#bora", { autoAlpha: 1 }, B); f.som("baque", B, 1);
-  const h = $("#bora .h"); h.innerHTML = h.textContent.split(" ").map((w) => `<span>${w}</span>`).join(" ");
-  $$("#bora span").forEach((w, i) => { tl.fromTo(w, { scale: 1.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.16, ease: "power4.in" }, B + i * 0.26); if (i) f.som("toctoc", B + i * 0.26 + 0.1, 0.55, 0.8); });
-  tl.to("#bora .h", { x: 10, duration: 0.04, repeat: 9, yoyo: true }, B + 0.75); f.som("trim", B + 0.75, 0.3);
-  f.fecho(12.7);
+  // 1. um barulho, uma palavra
+  ordem.forEach((k, i) => { const t = i * PASSO; so(k, t); bate(k, t, PASSO, 0.7); tl.fromTo(`#${k} .d`, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: "expo.out", immediateRender: false }, t + 0.42); });
+  // 2. cada vez mais rápido, e os quatro juntos
+  let t = Q, p = 0.3; for (let i = 0; i < 5; i++) { const k = ordem[i % 4]; so(k, t); tl.set(`#${k} .d`, { autoAlpha: 0 }, t); bate(k, t, p, 0.32); t += p; p *= 0.88; }
+  const X = t; [["a", 0, 0], ["b", 540, 0], ["c", 0, 960], ["d", 540, 960]].forEach(([k, x, y]) => tl.set("#" + k, { autoAlpha: 1, left: x, top: y, width: 540, height: 960 }, X));
+  f.quadro((u) => ordem.forEach((k) => { $(`#${k} .g`).style.fontSize = u >= X && u < S ? (k === "d" ? "168px" : "206px") : k === "d" ? "322px" : ""; $(`#${k} .g`).style.top = u >= X && u < S ? (k === "c" || k === "d" ? "33%" : "50%") : ""; }));
+  for (let i = 0, u = X; u < S - 0.25; i++, u += 0.3) ordem.forEach((k, j) => bate(k, u + j * 0.075, 0.28, 0.2));
+  // 3. silêncio
+  tl.set("#cri", { autoAlpha: 1 }, S).set("#a,#b,#c,#d", { autoAlpha: 0 }, S + 0.02).set("#crt", { autoAlpha: 0, textContent: "Escuta." }, 0).set("#crt", { autoAlpha: 1 }, S + 0.2).set("#crt", { textContent: "Ninguém acha." }, em("br6", "ninguém acha")).fromTo("#crt", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, immediateRender: false }, em("br6", "ninguém acha"));
+  [[620, 1010, 0.35], [330, 1130, 1.05], [560, 1240, 1.7]].forEach(([x, y, at], i) => { const q = T.br6.f + at; $("#cri").insertAdjacentHTML("beforeend", `<div class="cr" id="gri${i}" style="left:${x}px;top:${y}px">cri cri${i === 2 ? "…" : ""}</div>`); const s = `#gri${i}`; tl.set(s, { autoAlpha: 0 }, 0).set(s, { autoAlpha: 1 }, q).fromTo(s, { y: 0 }, { y: -26, duration: 0.09, repeat: 3, yoyo: true, ease: "power2.out", immediateRender: false }, q).to(s, { autoAlpha: 0.3, duration: 0.5 }, q + 0.5); f.som("grilo", q, 0.7); });
+  // 4. o dia passa e o telefone não toca
+  f.corta(M, "#tel", 0); tl.fromTo("#cel", { y: 300 }, { y: 0, duration: 0.6, ease: "expo.out" }, M).fromTo("#cel", { rotation: -4 }, { rotation: 3, duration: T.br8.i - M, ease: "none" }, M);
+  const s1 = em("br7", "Se ninguém"), nt = em("br7", "não toca"); tl.set("#tt", { textContent: "Ninguém acha." }, s1 - 0.05).fromTo("#tt", { x: -60 }, { x: 0, duration: 0.25, immediateRender: false }, s1 - 0.05);
+  f.quadro((u) => { const k = Math.max(0, Math.min(1, (u - M - 0.2) / (nt - M - 0.2))), m = 540 + Math.round(k * 540); $("#hh").textContent = String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }); for (let i = 0; i < 14; i++) f.som("tecla", M + 0.25 + i * ((nt - M - 0.2) / 14), 0.25, 0.8);
+  // 5. a causa de cada barulho
+  const c0 = T.br8.i - 0.12, c1 = em("br8", "O site") - 0.12, c2 = em("br8", "O WhatsApp") - 0.12, c3 = em("br8", "E o sistema") - 0.12, vd = em("br8", "registra") - 0.05;
+  f.corta(c0, "#k0", 0.7); [["PLIM", "#2f6bff", 0, 236], ["TRIM", "#ff5436", 540, 236], ["TOC<br>TOC", "#0f9d63", 0, 776], ["TCHIM", "#ffcc00", 540, 776]].forEach(([x, c, l, y], i) => { $("#k0").insertAdjacentHTML("beforeend", `<div class="qd" id="q${i}" style="left:${l}px;top:${y}px;background:${c};${i === 3 ? "color:#111;font-size:150px" : ""}"><span>${x}</span></div>`); tl.fromTo(`#q${i}`, { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(1.5)" }, c0 + 0.08 + i * 0.13); f.som("pop", c0 + 0.1 + i * 0.13, 0.4, 0.8 + i * 0.15); }); tl.set("#q0,#q1,#q2,#q3", { zIndex: 1 }, 0); { const ca = em("br8", "causa") - 0.05; $("#k0").insertAdjacentHTML("beforeend", '<div id="pq" style="position:absolute;left:0;right:0;top:640px;text-align:center;z-index:3"><span style="display:inline-block;background:#111;font:800 168px/1 \'Inter Tight\';letter-spacing:-.05em;padding:14px 44px 36px">Por quê?</span></div>'); tl.set("#pq", { autoAlpha: 0 }, 0).set("#pq", { autoAlpha: 1 }, ca - 0.2).fromTo("#pq", { scale: 1.5 }, { scale: 1, duration: 0.18, ease: "power4.in", immediateRender: false }, ca - 0.2); f.som("baque", ca, 0.5); }
+  const troca = (s, t, cor) => { f.fita(t, s, cor, "#fff", 0.42); tl.fromTo(`${s} .tt`, { x: -80 }, { x: 0, duration: 0.3, ease: "expo.out", immediateRender: false }, t + 0.15).fromTo(`${s} .bx`, { y: 260 }, { y: 0, duration: 0.45, ease: "expo.out", immediateRender: false }, t + 0.1); };
+  troca("#k1", c1, "#fff"); troca("#k2", c2, "#111"); troca("#k3", c3, "#ffcc00"); $("#z2").innerHTML = zap(94); $("#cs").innerHTML = SETA;
+  tl.set("#cs", { autoAlpha: 0 }, 0).set("#cs", { autoAlpha: 1 }, c1 + 0.45).fromTo("#cs", { x: 900, y: 1350 }, { x: 330, y: 950, duration: 0.5, ease: "power3.inOut", immediateRender: false }, c1 + 0.45).to("#cs", { scale: 0.78, duration: 0.07, yoyo: true, repeat: 1 }, c1 + 1.0).to("#k1 .bx img", { scale: 1.5, transformOrigin: "16% 52%", duration: 0.5, ease: "power3.inOut" }, c1 + 1.05).to("#cs", { x: 330, y: 930, duration: 0.5 }, c1 + 1.05); f.som("clique", c1 + 1.0, 0.8); f.som("plim", c1 + 1.08, 0.5);
+  tl.set("#w1,#w2,#novo,#vd", { autoAlpha: 0 }, 0); [["#w1", c2 + 0.3], ["#w2", em("br8", "na hora") - 0.1]].forEach(([s, u]) => tl.fromTo(s, { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }, u)); f.som("trim", c2 + 0.28, 0.35); f.som("bipe", em("br8", "na hora") - 0.1, 0.4);
+  const mh = em("br8", "marca o") + 0.05; tl.set("#novo", { autoAlpha: 1 }, mh).fromTo("#novo", { x: 900 }, { x: 0, duration: 0.25, ease: "expo.out", immediateRender: false }, mh).set("#vd", { autoAlpha: 1 }, vd).fromTo("#vd", { y: 240 }, { y: 0, duration: 0.25, ease: "expo.out", immediateRender: false }, vd); f.som("toctoc", mh + 0.1, 0.6); f.som("caixa", vd + 0.1, 0.6);
+  // 6. as três partes, com o pedido passando de uma para a outra
+  const J = T.br9.i - 0.12, tr = em("br9", "as três"), jn = em("br9", "e elas"), fimJ = T.br10.i - 0.12; f.corta(J, "#jt", 0.6); [0, 1, 2].forEach((i) => { tl.fromTo(`#f${i}`, { x: i % 2 ? 1080 : -1080 }, { x: 0, duration: 0.35, ease: "expo.out" }, J + 0.05 + i * 0.14); f.som("vup", J + 0.05 + i * 0.14, 0.35); });
+  const pulsa = (i, u, v) => { tl.fromTo(`#f${i} .o`, { scale: 1.45 }, { scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, u).fromTo(`#f${i} .n`, { x: 34 }, { x: 0, duration: 0.25, ease: "expo.out", immediateRender: false }, u); f.som(["plim", "trim", "toctoc"][i], u, v); };
+  [0, 1, 2].forEach((i) => pulsa(i, tr + i * 0.36, 0.45)); for (let u = jn + 0.1, k = 0; u < fimJ - 0.15; u += 0.24, k++) pulsa(k % 3, u, 0.3);
+  // 7. bora
+  f.corta(fimJ, "#bora", 1); const h = $("#bora .h"); h.innerHTML = h.textContent.split(" ").map((w) => `<span>${w}</span>`).join(" ");
+  $$("#bora span").forEach((w, i) => { const u = i ? T.br10.i + VOZ.br10.palavras[i][1] - 0.1 : fimJ; tl.fromTo(w, { scale: 1.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.14, ease: "power4.in" }, u); if (i) f.som("toctoc", u + 0.1, 0.5, 0.8); });
+  f.chamada(em("br10", "Chama") - 0.08, { fundo: "#111", tinta: "#fff", linhas: ["Chama", "a gente."], corpo: 250, tLink: em("br10", "o link") - 0.2 });
+  const Z = T.br10.f + 1.15; f.fecho(Z); f.trilha(Q, S - 0.02); f.fim(Z + 4.75);
 } });
 </script></body></html>

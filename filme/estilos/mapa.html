@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/kit.css">
-<!-- Mapa em 3D: o cliente procura, os alfinetes caem nos vizinhos e a sua empresa fica apagada, até entrar no mapa. -->
+<!-- Mapa em 3D: o cliente procura, os alfinetes caem nos vizinhos, ele passa na frente da sua empresa sem saber que ela existe. Depois: o que o Google olha, o que dá para melhorar e a entrada no mapa. -->
 <style>
  #palco { background: #dfe7dc; color: #111; } #cena { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 30%; overflow: hidden; }
  #chao { position: absolute; left: 50%; top: 43%; width: 3200px; height: 3200px; margin: -1600px 0 0 -1600px; transform-style: preserve-3d; } #chao > svg { position: absolute; inset: 0; }
@@ -7,14 +7,26 @@
  .mk { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; } #pinos { position: absolute; inset: 0; overflow: hidden; } .pino { position: absolute; left: 0; top: 0; width: 0; height: 0; } .pino .p { position: absolute; left: -75px; bottom: 0; width: 150px; height: 190px; transform-origin: 50% 100%; } .pino .n { position: absolute; left: 50%; bottom: 196px; transform: translateX(-50%); white-space: nowrap; background: #fff; font: 700 40px/1 "Inter Tight"; padding: 16px 20px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
  .pino .s { position: absolute; left: -46px; top: -14px; width: 92px; height: 28px; border-radius: 50%; background: rgba(0,0,0,.24); }
  #busca { position: absolute; left: 50px; right: 50px; top: 236px; height: 132px; background: #fff; border-radius: 24px; display: flex; align-items: center; gap: 26px; padding: 0 34px; font: 500 50px/1 "Inter Tight"; letter-spacing: -0.02em; box-shadow: 0 12px 40px rgba(20,40,20,.22); z-index: 20; } #busca i { width: 4px; height: 58px; background: #2f6bff; margin-left: -20px; }
- #leg { position: absolute; left: 50px; right: 50px; top: 1190px; font-size: 128px; z-index: 21; } #leg span { position: absolute; left: 0; top: 0; right: 0; background: #111; color: #fff; padding: 22px 30px 34px; box-decoration-break: clone; width: max-content; max-width: 980px; }
+ #leg { position: absolute; left: 50px; right: 30px; top: 1170px; z-index: 21; font-size: 108px; } #leg span { position: absolute; left: 0; top: 0; color: #fff; padding: 20px 30px 32px; white-space: nowrap; }
+ #tg { position: absolute; left: 0; right: 0; top: 236px; height: 164px; background: #111; color: #fff; font-size: 104px; padding: 26px 0 0 56px; z-index: 22; }
+ /* o que o Google olha */
+ .fx { position: absolute; left: 0; right: 0; height: 270px; background: #fff; z-index: 22; padding: 44px 0 0 56px; font: 800 100px/1 "Inter Tight"; letter-spacing: -0.05em; } .fx small { display: block; font: 600 44px/1 "Inter Tight"; letter-spacing: -0.02em; color: #5f6368; margin-top: 22px; } .fx svg { position: absolute; right: 50px; top: 55px; width: 210px; height: 160px; overflow: visible; }
+ /* perfil da empresa */
+ #perf { position: absolute; left: 50px; right: 50px; top: 400px; height: 900px; background: #fff; z-index: 23; box-shadow: 0 24px 70px rgba(20,40,20,.35); overflow: hidden; } #perf .fo { position: absolute; left: 0; right: 0; top: 0; height: 300px; background: #bfe0f7; overflow: hidden; } #perf .fo div { position: absolute; } #perf h3 { position: absolute; left: 44px; top: 330px; font: 800 86px/1 "Inter Tight"; letter-spacing: -0.045em; } #perf .av { position: absolute; left: 44px; top: 434px; display: flex; align-items: center; gap: 16px; font: 700 50px/1 "Inter Tight"; } #perf .av svg { width: 54px; height: 54px; } #perf .ld { position: absolute; left: 44px; right: 40px; font: 500 44px/1.1 "Inter Tight"; letter-spacing: -0.02em; color: #333; display: flex; gap: 22px; align-items: center; } #perf .ld i { width: 26px; height: 26px; background: #1a73e8; flex: none; } #perf .rv { position: absolute; left: 44px; right: 44px; top: 742px; border-top: 3px solid #e2e4e0; padding-top: 26px; font: 500 42px/1.22 "Inter Tight"; letter-spacing: -0.015em; color: #333; }
+ #sit { position: absolute; left: 190px; top: 640px; width: 850px; height: 680px; background: #f4f4f1; color: #fff; z-index: 24; box-shadow: 0 30px 80px rgba(0,0,0,.45); } #sit .bar { height: 62px; background: #2b2b2b; font: 500 30px/62px "Inter Tight"; padding-left: 24px; color: #cfcfcf; } #sit .a, #sit .b { position: absolute; left: 0; right: 0; padding: 34px 40px; } #sit .a { top: 62px; height: 330px; background: #ffcc00; color: #111; font: 800 100px/0.95 "Inter Tight"; letter-spacing: -0.05em; } #sit .b { top: 392px; height: 288px; background: #dfe7dc; color: #111; font: 800 84px/0.95 "Inter Tight"; letter-spacing: -0.045em; } #sit .b svg { position: absolute; right: 60px; top: 30px; width: 170px; }
  #sua { position: absolute; font: 700 44px/1 "Inter Tight"; white-space: nowrap; }
 </style></head><body><div id="palco"><div id="cena"><div id="chao"></div></div><div id="pinos"></div>
  <div id="busca"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span id="q"></span><i></i></div>
- <div class="h" id="leg"><span id="l0">A duas quadras de você.</span><span id="l1">Achou 4 empresas.</span><span id="l2" style="background:#e0322b">A sua não apareceu.</span><span id="l3" style="background:#ffcc00;color:#111">Perfil no Google + site bem feito.</span><span id="l4">Agora você está no mapa.</span></div>
+ <div class="h" id="leg"><span id="l2" style="background:#e0322b">A sua não apareceu.</span><span id="l3" style="background:#111">Passou na frente.</span><span id="l4" style="background:#ffcc00;color:#111">Agora você disputa.</span></div>
+ <div class="h" id="tg">O que o Google olha:</div>
+ <div class="fx" id="x0" style="top:400px">O que você faz<small>combina com a busca?</small><svg viewBox="0 0 210 160" fill="none" stroke="#1a73e8" stroke-width="18"><circle cx="80" cy="68" r="56"/><path d="M122 110L176 160M52 68L74 90L112 46"/></svg></div>
+ <div class="fx" id="x1" style="top:700px">A distância<small>até quem está procurando</small><svg viewBox="0 0 210 160" fill="none" stroke="#1a73e8" stroke-width="18"><path d="M20 132H190" stroke-dasharray="26 20"/><path d="M20 132V40M190 132V40" stroke="#111"/></svg><svg id="cad" viewBox="0 0 210 160"><rect x="55" y="66" width="110" height="90" fill="#111"/><path d="M75 66V44A35 35 0 0 1 145 44V66" fill="none" stroke="#111" stroke-width="17"/></svg></div>
+ <div class="fx" id="x2" style="top:1000px">Ser conhecida<small>avaliações, site, citações</small><svg viewBox="0 0 210 160" fill="#1a73e8"><rect x="10" y="104" width="44" height="56"/><rect x="82" y="58" width="44" height="102"/><rect x="154" y="6" width="44" height="154"/></svg></div>
+ <div id="perf"><div class="fo" id="fo"></div><h3>Sua empresa</h3><div class="av" id="av"></div><div class="ld" id="d0" style="top:520px"><i></i>Restaurante, no seu bairro</div><div class="ld" id="d1" style="top:590px"><i></i>Rua da sua empresa, 123</div><div class="ld" id="d2" style="top:660px"><i style="background:#0f9d58"></i>Aberto, fecha às 22h</div><div class="rv" id="rv">“Atendimento rápido e comida muito boa. Voltamos toda semana.”</div></div>
+ <div id="sit"><div class="bar">suaempresa.com.br</div><div class="a" id="sa">O que<br>você faz</div><div class="b" id="sb">Onde<br>você tá<svg viewBox="0 0 150 190"><path d="M75 188C75 188 10 118 10 72A65 65 0 0 1 140 72C140 118 75 188 75 188Z" fill="#e0322b"/><circle cx="75" cy="72" r="27" fill="#fff"/></svg></div></div>
 </div><script src="../lib/gsap.min.js"></script><script src="../lib/palavra.js"></script><script src="../lib/kit.js"></script><script>
-Filme({ duracao: 16.4, trilha: "leve", volume: 0.42, montar(tl, f) {
-  window.__capa = 5.0;
+Filme({ trilha: "leve", volume: 0.36, montar(tl, f) {
+  const em = f.em, T = f.roteiro(0.25, [["mp1", 0.2], ["mp2", 0.3], ["mp3", 0.35], ["mp4", 0.35], ["mp5", 0.35], ["mp6", 0.35], ["mp7", 0.4], ["mp8", 0.4]]); f.legendas({ sem: ["mp3"] });
   const r = acaso(17), ch = $("#chao"), Q = 400, RUA = 74; // quadras de 400, ruas de 74
   let s = '<svg viewBox="0 0 3200 3200"><rect width="3200" height="3200" fill="#fbfbf8"/>'; const blocos = [];
   for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) {
@@ -24,7 +36,7 @@ Filme({ duracao: 16.4, trilha: "leve", volume: 0.42, montar(tl, f) {
     else for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) if (r() > 0.16) blocos.push([x + 20 + a * (w / 2 - 4), y + 20 + b * (w / 2 - 4), w / 2 - 36, w / 2 - 36, 40 + r() * 110, k + a + b]);
   }
   s += '<path d="M-50 2650 C600 2500 900 2950 1500 2830 S2500 2550 3300 2760 L3300 3000 C2600 2800 2100 3080 1500 3080 S600 2760 -50 2900Z" fill="#a9d3f2"/><path d="M-50 640 L3260 2210" stroke="#f9dd8f" stroke-width="66"/><path d="M-50 640 L3260 2210" stroke="#fff2c4" stroke-width="50"/>';
-  s += '<path id="rota" d="M1200 2000 H1600 V1600 H1860" fill="none" stroke="#2f6bff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  s += '<path id="rota" d="M1200 2000 H1600 V1600 H1860" fill="none" stroke="#2f6bff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path id="anda" d="M1200 2000 H1600 V1600 H2280 V1655" fill="none" stroke="#2f6bff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   ch.innerHTML = s;
   const predio = (x, y, w, h, z, cor, id = "") => { const [a, b, c] = cor; ch.insertAdjacentHTML("beforeend", `<div class="bl" ${id ? `id="${id}"` : ""} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div style="width:${w}px;height:${h}px;background:${a};transform:translateZ(${z}px)"></div><div style="width:${w}px;height:${z}px;top:${h}px;background:${b};transform-origin:0 0;transform:rotateX(90deg)"></div><div style="width:${z}px;height:${h}px;left:${w}px;background:${c};transform-origin:0 0;transform:rotateY(-90deg)"></div><div style="width:${z}px;height:${h}px;left:0;background:${c};transform-origin:0 0;transform:rotateY(-90deg)"></div></div>`); };
   const SX = 1880, SY = 1465; // a sua empresa
@@ -39,30 +51,46 @@ Filme({ duracao: 16.4, trilha: "leve", volume: 0.42, montar(tl, f) {
   // câmera do mapa: gira, inclina e corre; os alfinetes ficam sempre de pé e de frente
   const cam = { x: 1330, y: 1900, z: 250, rx: 46, rz: -24 };
   f.quadro(() => { ch.style.transform = `translateZ(${cam.z}px) rotateX(${cam.rx}deg) rotateZ(${cam.rz}deg) translate(${1600 - cam.x}px,${1600 - cam.y}px)`; $$(".pino").forEach((p) => { const c = $("#m-" + p.id).getBoundingClientRect(), k = Math.min(1.5, Math.max(0.55, (c.width + c.height) / 17)); p.style.transform = `translate(${c.left + c.width / 2}px,${c.top + c.height / 2}px) scale(${k})`; $(".v", p).style.transform = `translateY(${(alt[p.id] || CHAO).y / k}px)`; }); });
-  const Q0 = D.busca || "restaurante perto de mim";
-  f.quadro((t) => { $("#q").textContent = Q0.slice(0, Math.max(3, Math.round(Q0.length * Math.min(1, (t + 0.12) / 1.5)))); $("#busca i").style.opacity = t > 1.5 && Math.floor(t * 3) % 2 ? 0 : 1; });
-  for (let i = 0; i < 11; i++) f.som("tecla", 0.05 + i * 0.135 + r() * 0.03, 0.35, 0.95 + r() * 0.3);
+  const Q0 = D.busca || "restaurante perto de mim", Q1 = "o que você vende perto de mim", bx = T.mp8.i;
+  f.quadro((t) => { $("#q").textContent = t < bx - 0.2 ? Q0.slice(0, Math.max(3, Math.round(Q0.length * Math.min(1, (t + 0.12) / 1.5)))) : Q1.slice(0, Math.max(0, Math.round(Q1.length * Math.min(1, (t - em("mp8", "o que")) / (em("mp8", "no final") - em("mp8", "o que")))))); $("#busca i").style.opacity = Math.floor(t * 3) % 2 ? 0 : 1; });
+  for (let i = 0; i < 11; i++) f.som("tecla", 0.05 + i * 0.135 + r() * 0.03, 0.3, 0.95 + r() * 0.3);
   const cai = (id, t, forca = 0.6) => { const v = (alt[id] = { y: -1500 }); tl.set(`#${id}`, { autoAlpha: 0 }, 0).set(`#${id}`, { autoAlpha: 1 }, t).fromTo(v, { y: -1500 }, { y: 0, duration: 0.3, ease: "power3.in", immediateRender: false }, t).fromTo(`#${id} .p`, { scaleY: 1, scaleX: 1 }, { scaleY: 0.62, scaleX: 1.25, duration: 0.07, immediateRender: false }, t + 0.3).to(`#${id} .p`, { scaleY: 1, scaleX: 1, duration: 0.5, ease: "elastic.out(1.1,0.35)" }, t + 0.37).fromTo(`#${id} .n`, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t + 0.38).fromTo(`#${id} .s`, { scale: 0.2, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3 }, t); f.som("pin", t + 0.3, forca); };
-  const Lr = $("#rota").getTotalLength(); tl.set("#rota", { strokeDasharray: Lr, strokeDashoffset: Lr }, 0);
+  const traco = (id) => { const l = $(id).getTotalLength(); tl.set(id, { strokeDasharray: l, strokeDashoffset: l }, 0); return l; }; traco("#rota"); const La = traco("#anda");
   const leg = (i, a, b) => { tl.set(`#l${i}`, { autoAlpha: 0 }, 0).fromTo(`#l${i}`, { autoAlpha: 0, y: 90, rotation: 2.5 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.35, ease: "back.out(1.6)" }, a); if (b) tl.to(`#l${i}`, { autoAlpha: 0, y: -50, duration: 0.18, ease: "power2.in" }, b); };
-  // 1. o cliente
-  tl.to(cam, { x: 1560, y: 1760, z: 60, rx: 50, rz: -12, duration: 3.2, ease: "sine.inOut" }, 0).to("#rota", { strokeDashoffset: 0, duration: 1.3, ease: "power2.inOut" }, 1.35);
-  f.voz("mapa1", 0.55); leg(0, 1.2, 2.95);
+  // 1. o cliente, a duas quadras
+  const dq = em("mp1", "duas quadras"); tl.to(cam, { x: 1560, y: 1760, z: 60, rx: 50, rz: -12, duration: T.mp2.i - 0.1, ease: "sine.inOut" }, 0).to("#rota", { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut" }, dq - 0.1);
   // 2. a busca e os quatro
-  f.voz("mapa2a", 3.0); f.som("clique", 3.05, 0.9);
-  tl.to("#busca", { scale: 0.96, duration: 0.08, yoyo: true, repeat: 1 }, 3.03).to("#rota", { opacity: 0, duration: 0.3 }, 3.1).to(cam, { x: 1770, y: 1400, z: -330, rx: 44, rz: 8, duration: 1.1, ease: "power3.inOut" }, 3.0);
-  f.voz("mapa2b", 3.85); ["a0", "a1", "a2", "a3"].forEach((a, i) => cai(a, 3.8 + i * 0.23, 0.7)); leg(1, 4.3, 5.75);
+  const g = em("mp2", "o Google"), q4 = em("mp2", "quatro") - 0.45; f.som("clique", T.mp2.i + 0.25, 0.9); window.__capa = T.mp2.f + 0.05;
+  tl.to("#busca", { scale: 0.96, duration: 0.08, yoyo: true, repeat: 1 }, T.mp2.i + 0.22).to("#rota", { opacity: 0, duration: 0.3 }, T.mp2.i + 0.25).to(cam, { x: 1770, y: 1400, z: -330, rx: 44, rz: 8, duration: 1.1, ease: "power3.inOut" }, T.mp2.i + 0.2); ["a0", "a1", "a2", "a3"].forEach((a, i) => cai(a, q4 + i * 0.21, 0.6));
   // 3. a sua, apagada
-  tl.to(cam, { x: SX, y: SY + 40, z: 560, rx: 56, rz: 26, duration: 0.85, ease: "power3.inOut" }, 5.6); f.som("vuush", 5.6, 0.45); f.voz("mapa3", 6.2); f.som("erro", 6.75, 0.3); leg(2, 6.3, 7.75);
-  tl.to(cam, { rz: 32, duration: 1.4, ease: "none" }, 6.45);
-  // 4. entra no mapa
-  f.voz("mapa4a", 7.8); cai("eu", 7.95, 0.2); f.som("baque", 8.24, 1);
-  tl.set("#cinza", { autoAlpha: 0 }, 8.25).to(cam, { z: 500, duration: 0.05 }, 8.24).to(cam, { z: 560, duration: 0.5, ease: "elastic.out(1,0.3)" }, 8.3);
-  f.quadro((t) => { const c = t >= 8.25 ? ["#ffcc00", "#d9a900", "#c69a00"] : ["#c9ccc6", "#a9ada5", "#9a9e96"], d = $$("#minha div"); d[0].style.background = c[0]; d[1].style.background = c[1]; d[2].style.background = d[3].style.background = c[2]; });
-  leg(3, 8.35, 9.75); f.som("plim", 8.4, 0.45);
-  f.voz("mapa4b", 9.85); leg(4, 9.95);
-  tl.to(cam, { x: 1740, y: 1470, z: -120, rx: 40, rz: -6, duration: 1.7, ease: "power3.inOut" }, 9.7);
-  ["a0", "a1", "a2", "a3"].forEach((a, i) => tl.to(`#${a} .p, #${a} .n`, { scale: 0.72, opacity: 0.55, duration: 0.3 }, 9.9 + i * 0.05)); tl.to("#eu .p, #eu .n", { scale: 1.5, duration: 0.5, ease: "back.out(2)" }, 10.2);
-  f.fecho(11.9, { fundo: "#fff", tinta: "#111", marca: "#ffcc00", destaque: "#b98f00" });
+  const c3 = T.mp3.i - 0.3; tl.to(cam, { x: SX, y: SY + 40, z: 560, rx: 56, rz: 26, duration: 0.75, ease: "power3.inOut" }, c3); f.som("vuush", c3, 0.4); f.som("erro", em("mp3", "não"), 0.3); leg(2, em("mp3", "não") - 0.1, T.mp3.f + 0.3);
+  // 4. ele passa na frente e vai no outro
+  const c4 = T.mp4.i - 0.05, an = { k: 0 }, via = $("#anda"); tl.to(cam, { x: 1850, y: 1660, z: 60, rx: 50, rz: 4, duration: 0.8, ease: "power3.inOut" }, c4 - 0.1).to(cam, { x: 1960, y: 1590, z: 180, rz: -8, duration: 2.2, ease: "sine.inOut" }, c4 + 0.75).to(an, { k: 1, duration: T.mp4.f - c4 + 0.05, ease: "sine.inOut" }, c4 + 0.1);
+  f.quadro(() => { const p = via.getPointAtLength(La * an.k), m = $("#m-cli"); m.style.left = p.x + "px"; m.style.top = p.y + "px"; via.style.strokeDashoffset = La * (1 - an.k); }); for (let i = 0; i < 9; i++) f.som("toctoc", c4 + 0.3 + i * 0.29, 0.14, 1.5);
+  leg(3, em("mp4", "nem") + 0.1, T.mp4.f + 0.28); f.som("caixa", T.mp4.f + 0.1, 0.35);
+  // 5. as três coisas que o Google olha
+  const x = [em("mp5", "o que você"), em("mp5", "a distância"), em("mp5", "e o quanto")]; tl.to(cam, { x: 1700, y: 1500, z: -500, rx: 20, rz: 0, duration: 1.2, ease: "power3.inOut" }, T.mp5.i - 0.1).to("#anda", { opacity: 0, duration: 0.3 }, T.mp5.i);
+  const tg = em("mp5", "o Google") - 0.1; tl.set("#tg", { autoAlpha: 0 }, 0).set("#tg", { autoAlpha: 1 }, tg).fromTo("#tg", { x: -1100 }, { x: 0, duration: 0.35, ease: "expo.out", immediateRender: false }, tg).set("#busca", { autoAlpha: 0 }, tg + 0.15).set("#cli", { autoAlpha: 0 }, T.mp5.i + 0.3).to(cam, { x: 1760, y: 1440, rz: 5, duration: x[0] - T.mp5.i - 1.1, ease: "none" }, T.mp5.i + 1.1); f.som("vup", tg, 0.45); f.som("sobe", tg + 0.3, 0.25);
+  x.forEach((t, i) => { tl.set(`#x${i}`, { autoAlpha: 0 }, 0).set(`#x${i}`, { autoAlpha: 1 }, t - 0.12).fromTo(`#x${i}`, { x: i % 2 ? 1100 : -1100 }, { x: 0, duration: 0.35, ease: "expo.out", immediateRender: false }, t - 0.12); f.som("vup", t - 0.1, 0.45); f.som("toctoc", t + 0.12, 0.4, 0.9 + i * 0.15); });
+  // 6. o que não muda e o que dá para trabalhar
+  const nm = em("mp6", "não muda"), re = em("mp6", "O resto"), pf = em("mp6", "perfil"), av = em("mp6", "avaliação"), st = em("mp6", "um site"), qf = em("mp6", "o que você"), qo = em("mp6", "onde você"); tl.set("#cad", { autoAlpha: 0 }, 0);
+  tl.to("#x1", { backgroundColor: "#c9ccc6", duration: 0.15 }, nm).set("#x1 svg:nth-of-type(1)", { autoAlpha: 0 }, nm).set("#cad", { autoAlpha: 1 }, nm).fromTo("#cad", { y: -60 }, { y: 0, duration: 0.2, ease: "bounce.out" }, nm); f.som("clique", nm + 0.05, 0.9); f.som("baque", nm + 0.05, 0.4);
+  tl.to("#x0, #x2", { backgroundColor: "#ffcc00", duration: 0.12 }, re).to("#x0, #x2", { x: 40, duration: 0.1, yoyo: true, repeat: 1 }, re).to("#tg, #x0, #x1, #x2", { x: -1150, duration: 0.3, ease: "power3.in", stagger: 0.05 }, pf - 0.42); f.som("pop", re, 0.5); f.som("vup", pf - 0.35, 0.4);
+  const STAR = (c) => `<svg viewBox="0 0 24 24"><path d="M12 1.8l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L12 18.3l-6.4 3.4 1.2-7.2L1.6 9.4l7.2-1z" fill="${c}"/></svg>`; $("#av").innerHTML = `<span id="nota">4,9</span>` + STAR("#fbbc04").repeat(5);
+  let lj = '<div style="left:250px;top:120px;width:480px;height:200px;background:#111"></div><div style="left:290px;top:170px;width:220px;height:130px;background:#fff"></div><div style="left:560px;top:170px;width:120px;height:150px;background:#fff"></div>'; for (let i = 0; i < 7; i++) lj += `<div style="left:${230 + i * 74.3}px;top:50px;width:74.4px;height:100px;background:${i % 2 ? "#fff" : "#ffcc00"};clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)"></div>`; $("#fo").innerHTML = lj;
+  tl.set("#perf, #sit, #av, #rv, #d0, #d1, #d2", { autoAlpha: 0 }, 0).set("#perf", { autoAlpha: 1 }, pf - 0.12).fromTo("#perf", { y: 1500 }, { y: 0, duration: 0.45, ease: "expo.out", immediateRender: false }, pf - 0.12);
+  ["#d0", "#d1", "#d2"].forEach((d, i) => { tl.fromTo(d, { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.2, immediateRender: false }, pf + 0.22 + i * 0.15); f.som("tecla", pf + 0.22 + i * 0.15, 0.6, 1 + i * 0.1); });
+  tl.set("#av", { autoAlpha: 1 }, av - 0.05).fromTo("#av svg", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.25, ease: "back.out(2.5)", stagger: 0.08, immediateRender: false }, av - 0.05).fromTo("#rv", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25, immediateRender: false }, av + 0.45); for (let i = 0; i < 5; i++) f.som("pop", av + i * 0.08, 0.4, 1 + i * 0.12);
+  tl.set("#sit", { autoAlpha: 1 }, st - 0.05).fromTo("#sit", { x: 1000, rotation: 8 }, { x: 0, rotation: -2, duration: 0.45, ease: "expo.out", immediateRender: false }, st - 0.05).fromTo("#sa", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.25 }, st + 0.3).to("#sa", { x: 26, duration: 0.09, yoyo: true, repeat: 1 }, qf).fromTo("#sb", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.25 }, qo - 0.05).fromTo("#sb svg", { y: -300 }, { y: 0, duration: 0.3, ease: "bounce.out" }, qo + 0.1); f.som("vup", st, 0.5); f.som("toctoc", qf, 0.4); f.som("pin", qo + 0.25, 0.5);
+  // 7. entra no mapa, junto com os outros
+  tl.set("#busca", { autoAlpha: 1 }, T.mp7.i - 0.1); const c7 = T.mp7.i - 0.2, cf = em("mp7", "configurada") - 0.35; tl.to("#sit", { x: 1100, duration: 0.3, ease: "power3.in" }, c7).to("#perf", { y: 1550, duration: 0.35, ease: "power3.in" }, c7).to(cam, { x: SX, y: SY + 40, z: 470, rx: 56, rz: 18, duration: 0.01 }, c7 - 0.02).to(cam, { rz: 34, duration: cf - c7 + 0.3, ease: "none" }, c7);
+  cai("eu", cf, 0.2); f.som("baque", cf + 0.29, 1); f.som("plim", cf + 0.45, 0.45); tl.set("#cinza", { autoAlpha: 0 }, cf + 0.3).to(cam, { z: 410, duration: 0.05 }, cf + 0.29).to(cam, { z: 470, duration: 0.5, ease: "elastic.out(1,0.3)" }, cf + 0.35);
+  f.quadro((t) => { const c = t >= cf + 0.3 && t < bx - 0.1 ? ["#ffcc00", "#d9a900", "#c69a00"] : ["#c9ccc6", "#a9ada5", "#9a9e96"], d = $$("#minha div"); d[0].style.background = c[0]; d[1].style.background = c[1]; d[2].style.background = d[3].style.background = c[2]; });
+  const di = em("mp7", "pra entrar") - 0.1; tl.to(cam, { x: 1790, y: 1450, z: -260, rx: 42, rz: -6, duration: 1.3, ease: "power3.inOut" }, di); f.som("vuush", di, 0.4); leg(4, em("mp7", "nessa disputa") - 0.15, T.mp7.f + 0.3);
+  // 8. o teste (mapa limpo de novo) e a chamada
+  tl.to("#a0, #a1, #a2, #a3, #eu", { autoAlpha: 0, duration: 0.2, stagger: 0.03 }, bx - 0.15);
+  tl.to(cam, { x: 1500, y: 1900, z: 100, rx: 48, rz: -20, duration: 2.4, ease: "sine.inOut" }, bx - 0.1).fromTo("#busca", { y: 0 }, { y: 420, scale: 1.02, duration: 0.45, ease: "power3.inOut", immediateRender: false }, bx - 0.1); for (let i = 0; i < 14; i++) f.som("tecla", em("mp8", "o que") + i * 0.11, 0.35, 0.95 + r() * 0.3);
+  f.chamada(em("mp8", "Não se") - 0.1, { fundo: "#fff", tinta: "#111", linhas: ["Não se", "achou?"], corpo: 260, tLink: em("mp8", "Chama") + 0.1, fita: ["#2f6bff", "#ffcc00"] });
+  const Z = T.mp8.f + 0.6; f.fecho(Z, { fundo: "#fff", tinta: "#111", marca: "#ffcc00", destaque: "#b98f00" }); f.fim(Z + 4.75);
 } });
 </script></body></html>

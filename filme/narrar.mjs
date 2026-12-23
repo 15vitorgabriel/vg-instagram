@@ -5,7 +5,8 @@
 //   node filme/narrar.mjs --proximo      -> o próximo filme da fila que tem falas e ainda não tem voz
 //   node filme/narrar.mjs --cortar entrada.wav falas.json pasta   -> só corta um áudio que já existe
 //
-// No estilo, chame f.voz("nome", tempo): o filme procura primeiro em filme/voz/ID. Precisa de GEMINI_API_KEY e ffmpeg.
+// O corte bom é o filme/alinhar.py (reconhece as palavras com o faster-whisper e dá o tempo de cada uma). Se ele não
+// rodar, o corte daqui vai pelas pausas e estima o tempo das palavras. Precisa de GEMINI_API_KEY, ffmpeg e, de preferência, python.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -16,7 +17,7 @@ const FFMPEG = process.env.FFMPEG || "ffmpeg", R = 24000, J = 480; // janelas de
 const env = path.join(raiz, ".env");
 if (existsSync(env)) for (const l of readFileSync(env, "utf8").split(/\r?\n/)) { const m = l.match(/^([A-Z_]+)=(.*)$/); if (m && !process.env[m[1]]) process.env[m[1]] = m[2]; }
 
-const ESTILO = "Narrador brasileiro de vídeo curto para redes sociais. Português do Brasil, sotaque neutro, nunca de Portugal. Voz masculina grave, próxima e natural, como quem conta um segredo para um amigo dono de empresa: seco, com uma ponta de ironia e ritmo vivo. Sem tom de comercial. Entre um parágrafo e outro, faça uma pausa clara de um segundo.";
+const ESTILO = "Narrador brasileiro de vídeo curto para redes sociais. Português do Brasil, sotaque neutro, nunca de Portugal. Voz masculina grave, segura e próxima, como o dono de uma empresa séria explicando para outro empresário por que aquilo importa. Natural, ritmo vivo, sem tom de propaganda. A sigla VG se fala 'vê gê'. Entre um parágrafo e outro, faça uma pausa clara de um segundo.";
 
 function cortar(entrada, falas, pasta) {
   const r = spawnSync(FFMPEG, ["-v", "error", "-i", entrada, "-f", "s16le", "-ac", "1", "-ar", String(R), "-"], { maxBuffer: 1 << 28 });
@@ -27,22 +28,25 @@ function cortar(entrada, falas, pasta) {
   let fim = n; for (let k = Math.max(0, n - 75); k < n; k++) if (pico[k] >= 0.945) { fim = k - 1; break; }
   const pausas = []; for (let k = 0; k < fim;) { if (db[k] >= -42) { k++; continue; } const i = k; while (k < fim && db[k] < -42) k++; if (k - i >= 8 && i > 0 && k < fim) pausas.push({ i, f: k, d: k - i }); }
   const nomes = Object.keys(falas), tam = nomes.map((x) => falas[x].length), soma = tam.reduce((x, y) => x + y, 0);
-  // cada divisão é a pausa mais longa perto de onde o tamanho do texto manda
-  const divs = []; let acc = 0, minimo = 0;
-  for (let q = 0; q < nomes.length - 1; q++) {
-    acc += tam[q]; const alvo = (acc / soma) * fim, cand = pausas.filter((p) => p.i >= minimo);
-    if (!cand.length) throw new Error(`não achei a pausa depois de "${nomes[q]}"`);
-    const m = cand.reduce((x, y) => (y.d - Math.abs((y.i + y.f) / 2 - alvo) * 0.28 > x.d - Math.abs((x.i + x.f) / 2 - alvo) * 0.28 ? y : x)); divs.push(m); minimo = m.f;
-  }
-  mkdirSync(pasta, { recursive: true });
+  // escolhe as divisões todas juntas: cada fala perto do tamanho que o texto pede, e pausas longas de preferência
+  const fala = (i, f) => { let t = 0; for (let k = i; k < f; k++) if (db[k] >= -42) t++; return t; }, porLetra = fala(0, fim) / soma, Q = nomes.length;
+  if (pausas.length < Q - 1) throw new Error("achei menos pausas do que falas");
+  const ac = [0]; for (let k = 0; k < fim; k++) ac.push(ac[k] + (db[k] >= -42 ? 1 : 0));
+  const pts = [{ i: 0, f: 0, d: 0 }, ...pausas, { i: fim, f: fim, d: 0 }], custo = pts.map(() => Array(Q + 1).fill(Infinity)), veio = pts.map(() => Array(Q + 1).fill(0)); custo[0][0] = 0;
+  for (let b = 1; b < pts.length; b++) for (let q = 1; q <= Q; q++) for (let c = q - 1; c < b; c++) { if (custo[c][q - 1] === Infinity || (b === pts.length - 1) !== (q === Q)) continue; const quer = porLetra * tam[q - 1], v = custo[c][q - 1] + ((ac[pts[b].i] - ac[pts[c].f] - quer) ** 2) / (quer * 6 + 40) - Math.min(60, pts[b].d) * 0.12; if (v < custo[b][q]) { custo[b][q] = v; veio[b][q] = c; } }
+  const divs = []; for (let b = pts.length - 1, q = Q; q > 1; q--) { b = veio[b][q]; divs.unshift(pts[b]); }
+  mkdirSync(pasta, { recursive: true }); const saida = {};
   nomes.forEach((nome, q) => {
     let i = q ? divs[q - 1].f : 0, f = q < divs.length ? divs[q].i : fim; while (i < f && db[i] < -45) i++; while (f > i && db[f - 1] < -45) f--;
     const x = Float32Array.from(a.subarray(Math.max(0, i - 2) * J, Math.min(n, f + 2) * J), (v) => v / 32768), e = R * 0.012, s = R * 0.05; let p = 0;
     for (let k = 0; k < x.length; k++) { x[k] *= Math.min(1, k / e, (x.length - k) / s); p = Math.max(p, Math.abs(x[k])); }
     const w = Buffer.alloc(44 + x.length * 2); w.write("RIFF", 0); w.writeUInt32LE(36 + x.length * 2, 4); w.write("WAVEfmt ", 8); w.writeUInt32LE(16, 16); w.writeUInt16LE(1, 20); w.writeUInt16LE(1, 22); w.writeUInt32LE(R, 24); w.writeUInt32LE(R * 2, 28); w.writeUInt16LE(2, 32); w.writeUInt16LE(16, 34); w.write("data", 36); w.writeUInt32LE(x.length * 2, 40);
     x.forEach((v, k) => w.writeInt16LE(Math.round((v / p) * 0.9 * 32767), 44 + k * 2)); writeFileSync(path.join(pasta, `${nome}.wav`), w);
+    const pal = falas[nome].split(/\s+/), peso = pal.map((t) => t.length + 1.7 + (/[.,:?!]$/.test(t) ? 4 : 0)), total = peso.reduce((u, v) => u + v, 0), d = x.length / R; let ac = 0;
+    saida[nome] = { texto: falas[nome], d, palavras: pal.map((t, k) => { const t0 = (ac / total) * d; ac += peso[k]; return [t, t0, (ac / total) * d]; }) };
     console.log(`${nome}: ${((Math.max(0, i - 2) * J) / R).toFixed(2)} a ${((f + 2) * J / R).toFixed(2)} s`);
   });
+  writeFileSync(path.join(pasta, "falas.json"), JSON.stringify(saida, null, 1));
 }
 
 let [id, ...a] = process.argv.slice(2);
@@ -58,5 +62,8 @@ else {
   if (!r.ok || !p) throw new Error(`sem áudio: ${JSON.stringify(b.error?.message ?? b).slice(0, 300)}`);
   writeFileSync(pcm, Buffer.from(p.inlineData.data, "base64"));
   spawnSync(FFMPEG, ["-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", pcm, wav]);
-  try { cortar(wav, post.falas, pasta); } finally { rmSync(pcm, { force: true }); rmSync(wav, { force: true }); }
+  const roteiro = `${pcm}.json`; writeFileSync(roteiro, JSON.stringify(post.falas));
+  const py = (a) => ["python3", "python"].some((c) => spawnSync(c, a, { stdio: "inherit" }).status === 0);
+  if (process.platform === "linux") py(["-m", "pip", "install", "-q", "--break-system-packages", "faster-whisper", "numpy"]);
+  try { if (!py([path.join(aqui, "alinhar.py"), wav, roteiro, pasta])) cortar(wav, post.falas, pasta); rmSync(roteiro, { force: true }); } finally { rmSync(pcm, { force: true }); rmSync(wav, { force: true }); }
 }

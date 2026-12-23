@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>VG Tecnologia — vídeo do hero (termina no logo)</title>
+<!-- Gravado por video/render.mjs (janela em pé = versão de celular).
+     Direção: fundo preto puro (#000), branco gelo e amarelo #FFCC00. A fita a 45 graus da marca é quem troca as cenas.
+     Roteiro: pedido digitado → clique → sites reais de clientes no notebook → sistema montado peça por peça (agenda,
+     vendas, estoque) → WhatsApp atendendo às 23:47 → "Aparece. Atende. Vende." → o V de "Vende" vira a logo.
+     Toca uma vez e PARA no logo: no site, o último quadro emenda com o mergulho pelo logo (HeroZoomReveal), então
+     #logo, #wordmark e #tagline não podem mudar de lugar sem ajustar lá. Se mudar os tempos do final, ajustar ABSORB
+     em HeroParticles.tsx e gravar de novo as silhuetas (render.mjs mask).
+     O vídeo em pé é cortado nas laterais em celular comprido: nada importante fora de x 110 a 970.
+     Área livre: no site, o topo tem o menu (~90 px no horizontal, ~180 px no vertical) e embaixo fica o convite para rolar. -->
+<style>@font-face{font-family:'Inter Tight';font-weight:100 900;src:url(../../fonts/inter-tight-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193}@font-face{font-family:'Inter Tight';font-weight:100 900;src:url(../../fonts/inter-tight-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}@font-face{font-family:'Inter';font-weight:100 900;src:url(fontes/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193}@font-face{font-family:'Inter';font-weight:100 900;src:url(fontes/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}@font-face{font-family:'JetBrains Mono';font-weight:100 900;src:url(fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193}@font-face{font-family:'JetBrains Mono';font-weight:100 900;src:url(fontes/jetbrains-mono-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
+  :root { --bg: #000; --ink: #f5f5f3; --muted: #8e8e8e; --y: #ffcc00; --card: #111113; --line: #26262a; }
+  html, body { margin: 0; overflow: hidden; background: var(--bg); }
+  body { font-family: "Inter Tight", Inter, sans-serif; -webkit-font-smoothing: antialiased; color: var(--ink); }
+  #stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #000; }
+  .sc { position: absolute; inset: 0; overflow: hidden; background: #000; isolation: isolate; }
+  #s1 { z-index: 1; } #s2 { z-index: 2; } #s3 { z-index: 3; } #s4 { z-index: 4; } #s5 { z-index: 5; } #finale { z-index: 6; }
+  .y { color: var(--y); }
+  .hide { visibility: hidden; }
+
+  /* ---------- Texto grande: linha de cima calma, palavra de baixo que troca ---------- */
+  .copy { position: absolute; left: 170px; top: 50%; width: 780px; transform: translateY(-50%); }
+  .copy .l1 { font: 500 68px/1.1 "Inter Tight", sans-serif; letter-spacing: -0.03em; color: #b9b9b7; }
+  .copy .big { position: relative; font: 800 130px/1 "Inter Tight", sans-serif; letter-spacing: -0.045em; height: 1.2em; margin-top: 6px; }
+  .copy .big > span { position: absolute; left: 0; top: 0; white-space: nowrap; display: block; }
+  .copy .who { position: relative; height: 40px; margin-top: 30px; font: 500 28px/40px "Inter Tight", sans-serif; color: var(--muted); overflow: hidden; }
+  .copy .who span { position: absolute; left: 0; top: 0; }
+  .m { overflow: hidden; display: inline-block; vertical-align: top; padding: 0.06em 0.04em 0.2em 0; margin: -0.06em -0.04em -0.2em 0; }
+
+  /* ---------- Cena 1: o pedido ---------- */
+  #box { position: absolute; left: 50%; top: 50%; width: 1440px; height: 452px; margin: -226px 0 0 -720px; }
+  #box > svg.fr { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #ask { position: absolute; left: 66px; top: 54px; font: 500 46px/1.1 "Inter Tight", sans-serif; letter-spacing: -0.015em; color: #9a9a98; white-space: nowrap; }
+  #ty { position: absolute; left: 66px; top: 128px; font: 600 112px/1.1 "Inter Tight", sans-serif; letter-spacing: -0.04em; color: var(--ink); white-space: nowrap; }
+  #ty i { display: inline-block; width: 6px; height: 100px; margin-left: 9px; vertical-align: -14px; background: var(--y); }
+  #opts { position: absolute; left: 66px; bottom: 58px; display: flex; gap: 54px; font: 500 36px/1 "Inter Tight", sans-serif; color: #6d6d6b; }
+  #opts span { position: relative; } #opts span i { position: absolute; left: 0; right: 0; bottom: -14px; height: 4px; background: var(--y); transform-origin: 0 50%; }
+  #go { position: absolute; overflow: visible; right: 0; bottom: 0; width: 186px; height: 186px; }
+
+  /* ---------- Cena 2: sites reais ---------- */
+  .display { position: relative; width: 100%; height: 100%; border-radius: 6px; overflow: hidden; background: #0e0e10; }
+  .strip { position: absolute; left: 0; top: 0; width: 100%; }
+  .strip img { display: block; width: 100%; height: auto; }
+  .glare2 { position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 28%, transparent 44%); }
+  .fan { position: absolute; left: 66%; top: 50%; width: 900px; height: 562px; margin: -281px 0 0 -450px; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,0.16); }
+  .fan img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ---------- Cena 3: sistema ---------- */
+  #persp { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 50% 50%; }
+  #app { position: absolute; left: 0; top: 0; width: 1680px; height: 1000px; transform-origin: 0 0; transform-style: preserve-3d; font-family: Inter, sans-serif; color: #e9e9ec; }
+  .tile { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-sizing: border-box; overflow: hidden; }
+  .tile h6 { margin: 0; font: 600 22px/1 "Inter Tight", sans-serif; letter-spacing: -0.01em; color: #f1f1f2; }
+  .tile .sub { font: 500 15px/1 Inter, sans-serif; color: #85858c; }
+  .cor { position: absolute; width: 26px; height: 26px; border: 4px solid var(--y); }
+  .cor.a { left: -1px; top: -1px; border-right: 0; border-bottom: 0; } .cor.b { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
+  #tSide { left: 0; top: 0; width: 220px; height: 1000px; padding: 26px 18px; }
+  #tSide svg.logo { width: 74px; display: block; margin: 0 0 34px 10px; }
+  #tSide .it { display: flex; align-items: center; gap: 14px; height: 50px; padding: 0 14px; border-radius: 9px; font: 500 18px Inter, sans-serif; color: #8b8b92; }
+  #tSide .it svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #tSide .it.on { background: var(--y); color: #111; font-weight: 600; }
+  #tTop { left: 240px; top: 0; width: 1440px; height: 74px; display: flex; align-items: center; padding: 0 24px; gap: 18px; }
+  #tTop h6 { font-size: 26px; } #tTop .find { margin-left: auto; width: 360px; height: 42px; border-radius: 9px; background: #1a1a1d; display: flex; align-items: center; gap: 10px; padding: 0 14px; box-sizing: border-box; font: 500 16px Inter, sans-serif; color: #77777e; }
+  #tTop .av { width: 42px; height: 42px; border-radius: 9px; display: grid; place-items: center; font: 700 17px Inter, sans-serif; color: #111; background: var(--y); }
+  .kpi { top: 94px; width: 345px; height: 128px; padding: 20px 22px; }
+  .kpi .sub { display: block; font-size: 16px; } .kpi b { display: flex; margin-top: 16px; font: 700 42px/1 "Inter Tight", sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #fff; }
+  .kpi .sp { position: absolute; right: 20px; bottom: 22px; width: 104px; height: 40px; }
+  .od { display: inline-block; height: 1em; overflow: hidden; } .od > i { display: block; font-style: normal; } .od > i > u { display: block; height: 1em; text-decoration: none; }
+  #tAg { left: 240px; top: 242px; width: 860px; height: 758px; }
+  #tAg .hd, #tVe .hd, #tEs .hd { position: absolute; left: 24px; right: 24px; top: 24px; display: flex; align-items: center; gap: 14px; }
+  #tAg .hd .sub { margin-left: auto; }
+  #tAg .cols { position: absolute; left: 86px; right: 20px; top: 74px; display: flex; }
+  #tAg .cols div { flex: 1; font: 600 17px Inter, sans-serif; color: #b6b6bc; padding-left: 8px; }
+  #grid { position: absolute; left: 86px; right: 20px; top: 108px; height: 630px; }
+  #grid .hr { position: absolute; left: 0; right: 0; height: 1px; background: #222226; }
+  #grid .hr span { position: absolute; left: -62px; top: -9px; font: 500 15px Inter, sans-serif; color: #707077; }
+  .ev { position: absolute; width: 242px; box-sizing: border-box; border-radius: 8px; padding: 11px 14px; font: 600 17px/1.25 Inter, sans-serif; color: #f3f3f4; background: #1d1d21; border-left: 5px solid #55555c; }
+  .ev small { display: block; font: 500 14.5px/1.3 Inter, sans-serif; color: #a0a0a7; margin-top: 2px; }
+  .ev.bl { background: #17223a; border-color: #5b8cff; } .ev.g { background: #14291f; border-color: #3fbf7f; } .ev.c { background: #2f1d19; border-color: #ff7a59; }
+  .ev.n { background: var(--y); border-color: #fff2b0; color: #111; } .ev.n small { color: #4a3d00; }
+  #slot { position: absolute; border: 2px dashed #ffcc00; border-radius: 8px; box-sizing: border-box; width: 242px; }
+  #tVe { left: 1120px; top: 242px; width: 560px; height: 372px; } #tEs { left: 1120px; top: 634px; width: 560px; height: 366px; }
+  #tVe .chart { position: absolute; left: 24px; right: 24px; top: 66px; height: 116px; }
+  #tVe .chart svg { width: 100%; height: 100%; overflow: visible; }
+  .rows { position: absolute; left: 24px; right: 24px; }
+  .rw { position: absolute; left: 0; right: 0; height: 48px; display: flex; align-items: center; gap: 14px; font: 500 17px Inter, sans-serif; border-top: 1px solid #222226; }
+  .rw em { font-style: normal; color: #85858c; } .rw b { margin-left: auto; font: 600 18px "Inter Tight", sans-serif; font-variant-numeric: tabular-nums; }
+  .rw .st { width: 92px; text-align: right; font: 600 15px Inter, sans-serif; color: #55d18d; }
+  .stk { position: absolute; left: 24px; right: 24px; height: 62px; }
+  .stk .n { display: flex; font: 500 17px Inter, sans-serif; } .stk .n b { margin-left: auto; font: 600 17px "Inter Tight", sans-serif; }
+  .stk .br { height: 9px; border-radius: 2px; background: #232327; margin-top: 11px; overflow: hidden; } .stk .br i { display: block; height: 100%; background: #6b6b73; transform-origin: 0 50%; }
+  #toast { position: absolute; left: 1120px; top: 850px; width: 540px; height: 126px; box-sizing: border-box; border-radius: 14px; background: #f5f5f3; color: #111; display: flex; align-items: center; gap: 20px; padding: 0 26px; font: 600 23px/1.25 "Inter Tight", sans-serif; }
+  #toast svg { width: 58px; height: 58px; flex: none; } #toast small { display: block; font: 500 19px/1.3 "Inter Tight", sans-serif; color: #5b5b5b; }
+
+  /* ---------- Cena 4: WhatsApp ---------- */
+  #ag2 { position: absolute; left: 170px; top: 752px; width: 640px; }
+  #ag2 .r { position: relative; height: 62px; border-top: 1px solid #2a2a2e; display: flex; align-items: center; font: 500 26px "Inter Tight", sans-serif; color: #75757a; }
+  #ag2 .r b { width: 112px; font-weight: 600; color: #d8d8d6; font-variant-numeric: tabular-nums; }
+  #ag2 .r .f { position: absolute; left: 100px; right: 0; top: 7px; bottom: 7px; background: var(--y); color: #111; font-weight: 600; display: flex; align-items: center; padding: 0 18px; transform-origin: 0 50%; white-space: nowrap; overflow: hidden; }
+  #clk { display: inline-flex; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Cena 5: três palavras ---------- */
+  .w3 { position: absolute; left: 0; right: 0; top: 50%; text-align: center; font: 800 330px/1 "Inter Tight", sans-serif; letter-spacing: -0.055em; margin-top: -0.56em; white-space: nowrap; }
+  #cur { position: absolute; left: 0; top: 0; width: 54px; height: 54px; z-index: 40; overflow: visible; }
+  #wipe { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; }
+  /* ---------- Notebook (grafite) ---------- */
+  #rig { position: absolute; left: 36%; top: 55%; width: 0; height: 0; perspective: 3000px; }
+  #laptop { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+  .deck { position: absolute; left: -400px; top: 0; width: 800px; height: 520px; transform-origin: 50% 0; transform: rotateX(90deg); transform-style: preserve-3d; }
+  .slab { position: absolute; inset: 0; border-radius: inherit; }
+  .deck, .deck .slab, .deck-top { border-radius: 14px 14px 30px 30px; }
+  .deck-top { position: absolute; inset: 0; background: linear-gradient(180deg, #2c2d31 0%, #222326 55%, #1b1c1f 100%);
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.09), inset 0 3px 0 rgba(255,255,255,0.05); }
+  .deck-top::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 130px; height: 7px; margin-left: -65px; border-radius: 8px 8px 0 0; background: rgba(0,0,0,0.5); }
+  .keyboard { position: absolute; left: 62px; right: 62px; top: 34px; height: 284px; padding: 9px; box-sizing: border-box; border-radius: 10px;
+    background: #0a0a0b; box-shadow: inset 0 2px 6px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.04); display: flex; flex-direction: column; gap: 6px; }
+  .krow { display: flex; gap: 6px; flex: 1; }
+  .krow.fn { flex: 0.62; }
+  .key { flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: linear-gradient(180deg, #1d1e21 0%, #151619 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), inset 0 -2px 0 rgba(0,0,0,0.5), 0 2px 0 #040405, 0 3px 6px rgba(0,0,0,0.6);
+    color: #c9ccd1; font: 600 18px/1 Inter, sans-serif; }
+  .key.mod { justify-content: flex-start; align-items: flex-end; padding: 0 0 6px 8px; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; }
+  .fn .key { font-size: 10px; font-weight: 500; }
+  .key.down { transform: translateY(2px); background: #111214; color: var(--y); box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 0 12px rgba(255, 204, 0, 0.3); }
+  .arrows { flex: 3; display: flex; gap: 6px; align-items: flex-end; }
+  .arrows .key { height: 55%; }
+  .arrows .ud { flex: 1; height: 100%; display: flex; flex-direction: column; gap: 3px; }
+  .arrows .ud .key { height: auto; flex: 1; font-size: 11px; }
+  .speaker { position: absolute; top: 40px; width: 34px; height: 272px; opacity: 0.8; background: radial-gradient(circle, #0c0c0d 1.5px, transparent 1.8px) 0 0 / 7px 7px; }
+  .speaker.l { left: 16px; } .speaker.r { right: 16px; }
+  .trackpad { position: absolute; left: 50%; top: 340px; width: 320px; height: 158px; margin-left: -160px; border-radius: 14px;
+    background: linear-gradient(180deg, #27282b, #202124); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.08), inset 0 2px 4px rgba(0,0,0,0.35); }
+  .lid { position: absolute; left: -400px; top: -500px; width: 800px; height: 500px; transform-origin: 50% 100%; transform-style: preserve-3d; }
+  .lid, .lid .slab, .lid > .face { border-radius: 24px 24px 12px 12px; }
+  .lid > .face { position: absolute; inset: 0; backface-visibility: hidden; }
+  .shell { transform: rotateY(180deg) translateZ(8px); background: linear-gradient(155deg, #303135 0%, #222326 45%, #19191c 100%);
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.06); display: grid; place-items: center; }
+  .shell img { width: 150px; transform: rotate(180deg); filter: drop-shadow(0 0 18px rgba(255, 204, 0, 0.45)); }
+  .screen { background: #050505; padding: 20px 20px 34px; box-sizing: border-box; box-shadow: inset 0 0 0 2px #26272a, inset 0 0 0 4px #050505; }
+  .screen::before { content: ""; position: absolute; left: 50%; top: 8px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #11171c; box-shadow: inset 0 0 2px #3a5466; }
+  .chin { position: absolute; left: 0; right: 0; bottom: 9px; text-align: center; font: 600 12px "Inter Tight", sans-serif; letter-spacing: 0.4em; color: #3d3e42; }
+  .display { position: relative; width: 100%; height: 100%; border-radius: 6px; overflow: hidden; background: #0e0e10; }
+  .glare { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 30%, transparent 46%); }
+  .app { position: absolute; inset: 0; overflow: hidden; }
+  .power { position: absolute; inset: 0; background: #000; }
+
+  /* ---------- Celular (titânio escuro) com WhatsApp em modo escuro ---------- */
+  #prig { position: absolute; left: 40%; top: 56%; width: 0; height: 0; perspective: 2000px; }
+  #phone { position: absolute; left: -190px; top: -395px; width: 380px; height: 790px; transform-style: preserve-3d; font-family: Inter, sans-serif; }
+  #phone, #phone .slab, .pface { border-radius: 62px; }
+  .pface { position: absolute; inset: 0; padding: 11px; box-sizing: border-box; background: linear-gradient(135deg, #55575d, #26272a 28%, #161719 60%, #44464b);
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.22); }
+  .pbtn { position: absolute; width: 5px; border-radius: 3px; background: linear-gradient(90deg, #1c1d20, #4a4c51); }
+  .pscreen { position: relative; width: 100%; height: 100%; border-radius: 52px; overflow: hidden; background: #0b141a; display: flex; flex-direction: column; box-shadow: 0 0 0 3px #020202; }
+  .island { position: absolute; left: 50%; top: 11px; width: 112px; height: 33px; margin-left: -56px; border-radius: 20px; background: #000; z-index: 3; }
+  .sbar { height: 52px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 32px 0 38px; box-sizing: border-box;
+    background: #0b141a; font: 600 15px Inter, sans-serif; color: #e9edef; }
+  .sbar svg { height: 13px; margin-left: 5px; fill: #e9edef; }
+  .wa-head { height: 62px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 10px; background: #1f2c34; color: #e9edef; }
+  .wa-head .av { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: linear-gradient(135deg, #ffd84d, #f5b800); }
+  .wa-head .who { flex: 1; line-height: 1.15; }
+  .wa-head .who b { display: block; font-size: 17px; font-weight: 600; }
+  .wa-head .who small { display: block; font-size: 12.5px; color: #8696a0; }
+  .wa-head .who small.typing { color: #25d366; font-weight: 500; }
+  .wa-head .ico { display: flex; gap: 18px; }
+  .wa-chat { flex: 1; position: relative; overflow: hidden; padding: 12px 12px 0; background-color: #0b141a;
+    background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.025) 2px, transparent 2.5px), radial-gradient(circle at 70% 75%, rgba(255,255,255,0.02) 3px, transparent 3.5px);
+    background-size: 46px 46px, 62px 62px; }
+  .wa-scroll { display: flex; flex-direction: column; gap: 6px; } /* rola para cima conforme as mensagens chegam */
+  .chip { align-self: center; margin: 4px 0; padding: 5px 12px; border-radius: 8px; background: #182229; color: #8696a0; font: 600 11.5px Inter, sans-serif; letter-spacing: 0.04em; }
+  .b { position: relative; max-width: 78%; padding: 7px 10px 8px; border-radius: 10px; font-size: 15.5px; line-height: 1.32; color: #e9edef; box-shadow: 0 1px 1px rgba(0,0,0,0.25); }
+  .b.in { align-self: flex-start; background: #1f2c34; border-top-left-radius: 0; transform-origin: 0 100%; }
+  .b.out { align-self: flex-end; background: #005c4b; border-top-right-radius: 0; transform-origin: 100% 100%; }
+  .b.in.tail::before, .b.out.tail::before { content: ""; position: absolute; top: 0; width: 0; height: 0; border-top: 10px solid; }
+  .b.in.tail::before { left: -8px; border-left: 8px solid transparent; border-top-color: #1f2c34; }
+  .b.out.tail::before { right: -8px; border-right: 8px solid transparent; border-top-color: #005c4b; }
+  .b.in:not(.tail) { border-top-left-radius: 10px; } .b.out:not(.tail) { border-top-right-radius: 10px; }
+  .meta { float: right; margin: 7px 0 -5px 10px; font-size: 11px; color: rgba(233, 237, 239, 0.6); display: inline-flex; align-items: center; gap: 3px; }
+  .tk { width: 17px; height: 11px; }
+  .bot { display: flex; align-items: center; gap: 5px; margin-bottom: 2px; font-size: 12.5px; font-weight: 600; color: var(--y); }
+  .wa-input { flex: none; display: flex; align-items: flex-end; gap: 7px; padding: 8px 9px 24px; }
+  .field { flex: 1; min-height: 46px; display: flex; align-items: flex-end; gap: 9px; padding: 0 14px; box-sizing: border-box; border-radius: 24px; background: #1f2c34; }
+  .field svg { flex: none; margin-bottom: 12px; }
+  .field .txt { flex: 1; padding: 12px 0; font-size: 15.5px; line-height: 1.3; color: #e9edef; }
+  .field .txt:empty::before { content: "Mensagem"; color: #8696a0; }
+  .mic { width: 46px; height: 46px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #00a884; }
+  .mic svg { display: none; } .mic.mic-on .i-mic, .mic.send-on .i-send { display: block; }
+  /* ---------- Final: logo VG formado por partículas + frase ---------- */
+  #finale { position: absolute; inset: 0; pointer-events: none; }
+  #logo, #sweep { position: absolute; left: 50%; top: 41%; width: 420px; height: 420px; margin: -210px 0 0 -210px; }
+  #sweep { background: linear-gradient(105deg, transparent 40%, rgba(255, 250, 225, 0.85) 50%, transparent 60%) 0 0 / 300% 100% no-repeat;
+    -webkit-mask: url(./vg-simbolo.webp) center / contain no-repeat; mask: url(./vg-simbolo.webp) center / contain no-repeat; mix-blend-mode: screen; }
+  /* "Tecnologia" embaixo do símbolo, com o mesmo desenho e a mesma proporção da logo vertical (src/assets/vg-logo-vertical.svg);
+     posição e tamanho calculados em buildParticles */
+  #wordmark { position: absolute; overflow: visible; fill: #fff; }
+  #tagline { position: absolute; left: 0; right: 0; top: 64%; text-align: center; font: 600 58px/1.1 "Inter Tight", sans-serif; letter-spacing: -0.035em; color: var(--ink); }
+
+  #mk { position: absolute; overflow: visible; }
+  /* ---------- Celular em pé ---------- */
+  body.v .copy { left: 60px; right: 60px; width: auto; top: 256px; transform: none; text-align: center; }
+  body.v .copy .l1 { font-size: 66px; } body.v .copy .big { font-size: 146px; }
+  body.v .copy .big > span, body.v .copy .who span { left: 0; right: 0; }
+  body.v .copy .who { margin-top: 8px; font-size: 32px; }
+  body.v #box { width: 830px; height: 660px; margin: -410px 0 0 -415px; }
+  body.v #ask { font-size: 44px; top: 60px; left: 54px; } body.v #ty { font-size: 112px; top: 142px; left: 54px; white-space: normal; width: 740px; line-height: 1.02; }
+  body.v #ty i { height: 96px; vertical-align: -14px; }
+  body.v #opts { font-size: 34px; gap: 34px; bottom: 62px; left: 54px; } body.v #opts span:last-child { display: none; }
+  body.v .fan { left: 50%; top: 53%; }
+  body.v #ag2 { left: 125px; right: 125px; width: auto; top: 1250px; } body.v #ag2 .r { height: 74px; font-size: 34px; } body.v #ag2 .r b { width: 140px; } body.v #ag2 .r .f { left: 130px; }
+  body.v #clk { justify-content: center; }
+  body.v .w3 { font-size: 200px; top: 45%; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="0" height="0" style="position:absolute"><filter id="bx" x="-30%" width="160%" y="-5%" height="110%"><feGaussianBlur id="gbx" stdDeviation="0 0"/></filter><filter id="by" x="-5%" width="110%" y="-30%" height="160%"><feGaussianBlur id="gby" stdDeviation="0 0"/></filter></svg>
+
+  <div class="sc" id="s1"><div id="z1" style="position:absolute;inset:0">
+    <div id="box"><svg class="fr"><path id="fr0" fill="#0b0b0c" stroke="#303034" stroke-width="2"/><path id="fr1" fill="none" stroke="#ffcc00" stroke-width="4"/></svg>
+      <div id="ask">O que a sua empresa precisa?</div>
+      <div id="ty"><span id="tx"></span><i id="car"></i></div>
+      <div id="opts"><span id="o0">Site<i></i></span><span>Sistema</span><span>WhatsApp</span><span>Automação</span></div>
+      <svg id="go" viewBox="0 0 150 150"><path fill="#ffcc00" d="M0 0H150V96L96 150H0Z"/><g id="arw"><path d="M52 98L96 54M58 54H96V92" fill="none" stroke="#111" stroke-width="13" stroke-linecap="butt" stroke-linejoin="miter"/></g></svg>
+    </div></div>
+  </div>
+
+  <div class="sc" id="s2"><div id="z2" style="position:absolute;inset:0">
+    <div class="copy" id="c2"><div class="l1">Sites que</div><div class="big"><span id="w20">apresentam</span><span id="w21">convencem</span><span id="w22" class="y">vendem.</span></div>
+      <div class="who"><span id="h20">Site da Estação Fitness</span><span id="h21">Site da Randi Barbearia</span><span id="h22">Loja da Hudema</span></div></div>
+    <div id="rig">
+      <div id="laptop">
+        <div class="deck" id="deck">
+          <div class="deck-top">
+            <div class="speaker l"></div><div class="speaker r"></div>
+            <div class="keyboard" id="keyboard"></div>
+            <div class="trackpad"></div>
+          </div>
+        </div>
+        <div class="lid" id="lid">
+          <div class="face shell"><img src="./vg-simbolo.webp" alt=""></div>
+          <div class="face screen">
+            
+            <div class="display">
+              <div class="strip" id="st0"><img src="./sites/estacao-d0.jpg"><img src="./sites/estacao-d1.jpg"><img src="./sites/estacao-d2.jpg"></div>
+              <div class="strip" id="st1"><img src="./sites/randi-d0.jpg"><img src="./sites/randi-d1.jpg"><img src="./sites/randi-d3.jpg"></div>
+              <div class="strip" id="st2"><img src="./hudema.webp"></div>
+              <div class="glare2"></div>
+            </div>
+            <div class="chin">VG</div>
+          </div></div></div></div>
+    <div class="fan" id="f0"><img src="./sites/estacao-d1.jpg"></div>
+    <div class="fan" id="f1"><img src="./sites/randi-d0.jpg"></div>
+    <div class="fan" id="f2"><img src="./hudema.webp"></div>
+  </div></div>
+
+  <div class="sc" id="s3"><div id="persp"><div id="app">
+      <div class="tile" id="tSide"><svg class="logo" viewBox="0 0 181 101"><path fill="#FFCC00" d="M0 42L27 42L59 74L133 0L175 42L148 42L133 27L109.5 50.5L130 71L130 53L181 53L133 101L96 64L59 101Z"/></svg><div class="it"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg>Início</div><div class="it on"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Agenda</div><div class="it"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg>Vendas</div><div class="it"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>Estoque</div><div class="it"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 6.6M18 14.5c2 .8 3 2.7 3 5.5"/></svg>Clientes</div><div class="it"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>Financeiro</div></div>
+      <div class="tile" id="tTop"><h6>Agenda de hoje</h6><div class="find"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#77777e" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Buscar cliente</div><div class="av">SE</div></div>
+      <div class="tile kpi" id="tK0" style="left:240px"><span class="sub">Agendamentos hoje</span><b><span id="k1"></span></b><svg class="sp" viewBox="0 0 104 40"><path d="M2 34L20 26L38 30L56 16L74 20L102 5" fill="none" stroke="#ffcc00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tile kpi" id="tK1" style="left:605px"><span class="sub">Vendas do dia</span><b>R$&nbsp;<span id="k2"></span></b><svg class="sp" viewBox="0 0 104 40"><path d="M2 32L22 30L40 20L58 24L78 12L102 8" fill="none" stroke="#ffcc00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tile kpi" id="tK2" style="left:970px"><span class="sub">Clientes atendidos</span><b><span id="k3"></span></b><svg class="sp" viewBox="0 0 104 40"><path d="M2 30L24 22L44 26L62 14L82 16L102 9" fill="none" stroke="#77777e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tile kpi" id="tK3" style="left:1335px"><span class="sub">Horários livres</span><b><span id="k4"></span></b><svg class="sp" viewBox="0 0 104 40"><path d="M2 8L22 14L42 12L60 24L80 26L102 34" fill="none" stroke="#77777e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="tile" id="tAg"><div class="hd"><h6>Terça-feira</h6><span class="sub">3 profissionais</span></div>
+        <div class="cols"><div>Caio</div><div>Rafa</div><div>Lia</div></div>
+        <div id="grid"><div class="hr" style="top:0px"><span>9h</span></div><div class="hr" style="top:70px"><span>10h</span></div><div class="hr" style="top:140px"><span>11h</span></div><div class="hr" style="top:210px"><span>12h</span></div><div class="hr" style="top:280px"><span>13h</span></div><div class="hr" style="top:350px"><span>14h</span></div><div class="hr" style="top:420px"><span>15h</span></div><div class="hr" style="top:490px"><span>16h</span></div><div class="hr" style="top:560px"><span>17h</span></div><div class="ev bl" style="left:4px;top:4px;height:62px">Bruna Alves<small>Corte · 9h</small></div><div class="ev g" style="left:256px;top:39.0px;height:97.0px">Marcos Dias<small>Corte e barba</small></div><div class="ev " style="left:508px;top:4px;height:62px">Paula Reis<small>Escova</small></div><div class="ev c" style="left:4px;top:109.0px;height:97.0px">Carla Souza<small>Coloração · 10h30</small></div><div class="ev bl" style="left:508px;top:109.0px;height:62px">Igor Lima<small>Corte</small></div><div class="ev " style="left:256px;top:214px;height:62px">Almoço<small>12h às 13h</small></div><div class="ev g" id=e1 style="left:508px;top:284px;height:97.0px">Renata Melo<small>Hidratação</small></div><div class="ev bl" style="left:4px;top:284px;height:62px">Diego Nunes<small>Barba</small></div><div class="ev c" id=e2 style="left:256px;top:459.0px;height:97.0px">Lívia Prado<small>Penteado</small></div><div class="ev g" style="left:4px;top:424px;height:62px">Tiago Rocha<small>Corte</small></div><div class="ev bl" style="left:508px;top:459.0px;height:62px">Júlia Campos<small>Corte</small></div><div id="slot" style="left:256px;top:354px;height:62px"></div></div></div>
+      <div class="ev n" id="drag" style="height:62px">Marina Costa<small>Corte · 14h</small></div>
+      <div class="tile" id="tVe"><div class="hd"><h6>Vendas</h6></div>
+        <div class="chart"><svg viewBox="0 0 512 116" preserveAspectRatio="none"><path id="cv" d="M0 96 C40 92 60 70 100 74 S170 52 210 58 S280 30 320 40 S400 26 440 22 S490 10 512 6" fill="none" stroke="#ffcc00" stroke-width="4" stroke-linecap="round"/><path d="M0 115.5H512" stroke="#2a2a2e"/></svg></div>
+        <div class="rows" style="top:206px" id="vr">
+          <div class="rw" id="v0"><span>Marina Costa <em>· Pix</em></span><b>R$ 189,90</b><span class="st">Pago</span></div>
+          <div class="rw" style="top:0"><span>Diego Nunes <em>· Cartão</em></span><b>R$ 55,00</b><span class="st">Pago</span></div>
+          <div class="rw" style="top:48px"><span>Carla Souza <em>· Pix</em></span><b>R$ 230,00</b><span class="st">Pago</span></div>
+          <div class="rw" style="top:96px"><span>Bruna Alves <em>· Pix</em></span><b>R$ 70,00</b><span class="st">Pago</span></div></div></div>
+      <div class="tile" id="tEs"><div class="hd"><h6>Estoque</h6></div>
+        <div class="stk" style="top:76px"><div class="n">Pomada modeladora<b><span id="q1">6</span> un.</b></div><div class="br"><i id="b1" style="width:60%"></i></div></div>
+        <div class="stk" style="top:144px"><div class="n">Shampoo 300 ml<b><span id="q2">14</span> un.</b></div><div class="br"><i id="b2" style="width:82%"></i></div></div>
+        <div class="stk" style="top:212px"><div class="n">Óleo para barba<b id="q3w"><span id="q3">3</span> un.</b></div><div class="br"><i id="b3" style="width:24%"></i></div></div>
+        <div class="stk" id="rep" style="top:286px;height:52px;display:flex;align-items:center;font:600 18px 'Inter Tight',sans-serif;color:#ffcc00"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffcc00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="margin-right:12px"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/></svg>Óleo para barba acabando: hora de repor</div></div>
+      <div id="toast"><svg viewBox="0 0 58 58"><rect width="58" height="58" rx="12" fill="#25d366"/><path transform="translate(11 11) scale(1.5)" fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><div>Nova mensagem no WhatsApp<small>Oi! Tem horário amanhã?</small></div></div>
+</div></div>
+    <div class="copy" id="c3a"><div class="l1">Sistemas</div><div class="big"><span id="w30" class="y">sob medida.</span></div></div>
+    <div class="copy" id="c3b"><div class="l1" id="l3">Tudo num lugar só</div><div class="big"><span id="w31">Agenda</span><span id="w32">Vendas</span><span id="w33">Estoque</span></div></div>
+  </div>
+
+  <div class="sc" id="s4"><div id="z4" style="position:absolute;inset:0">
+    <div class="copy" id="c4a"><div class="l1">Seu WhatsApp responde</div><div class="big"><span id="w40" class="y">na hora.</span></div></div>
+    <div class="copy" id="c4b"><div class="l1">Até às</div><div class="big"><span id="clk"></span></div></div>
+    <div id="ag2"><div class="r"><b>10:00</b>livre</div><div class="r"><b>14:00</b>livre<div class="f" id="fil">Marina, pelo WhatsApp</div></div><div class="r"><b>16:30</b>livre</div></div>
+    <div id="prig"><div id="phone"><div class="pbtn" style="left:-4px; top:150px; height:34px"></div>
+        <div class="pbtn" style="left:-4px; top:205px; height:62px"></div>
+        <div class="pbtn" style="left:-4px; top:280px; height:62px"></div>
+        <div class="pbtn" style="right:-4px; top:225px; height:96px"></div>
+        <div class="pface">
+          <div class="pscreen">
+            <div class="island"></div>
+            <div class="sbar"><span>14:03</span><span>
+              <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 8.9a3.4 3.4 0 0 1 4.8 0zM3.4 6.7a6.6 6.6 0 0 1 9.2 0l-1.5 1.5a4.5 4.5 0 0 0-6.2 0zM1.2 4.5a9.7 9.7 0 0 1 13.6 0l-1.5 1.5a7.6 7.6 0 0 0-10.6 0z"/></svg>
+              <svg viewBox="0 0 27 12"><rect x="0.5" y="0.5" width="23" height="11" rx="3" fill="none" stroke="#e9edef" opacity="0.4"/><rect x="2" y="2" width="17" height="8" rx="1.8"/><rect x="24.5" y="4" width="2" height="4" rx="1" opacity="0.4"/></svg>
+            </span></div>
+            <div class="wa-head">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#aebac1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+              <div class="av"><svg width="22" height="22" viewBox="0 0 24 24" fill="#141414"><path d="M3 9l1.5-5h15L21 9a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12.5V20h5v-5h4v5h5v-7.5a4.6 4.6 0 0 1-3-.9 4.6 4.6 0 0 1-3 1 4.6 4.6 0 0 1-3-1 4.6 4.6 0 0 1-3 .9z"/></svg></div>
+              <div class="who"><b>Sua Empresa</b><small id="wstat">online</small></div>
+              <div class="ico">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#aebac1" stroke-width="2" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#aebac1" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+              </div>
+            </div>
+            <div class="wa-chat"><div class="wa-scroll" id="wscroll"><div class="chip" id="c1">HOJE</div><div class="b out tail" id="m1">Oi! Tem horário amanhã?<span class="meta">23:47 <svg class="tk" viewBox="0 0 18 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3.5 3.5L11 2M7.5 8.5l1 1L16 2"/></svg></span></div><div class="b in tail" id="m2"><div class="bot">Atendimento automático</div>Oi! Tenho sim: 10h, 14h ou 16h30. Qual fica melhor para você?<span class="meta">23:47</span></div><div class="b out tail" id="m3">14h<span class="meta">23:47 <svg class="tk" viewBox="0 0 18 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3.5 3.5L11 2M7.5 8.5l1 1L16 2"/></svg></span></div><div class="b in tail" id="m4">Marcado: amanhã às 14h. Uma hora antes eu te lembro por aqui.<span class="meta">23:47</span></div><div class="b out tail" id="m5">Perfeito, obrigada!<span class="meta">23:47 <svg class="tk" viewBox="0 0 18 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3.5 3.5L11 2M7.5 8.5l1 1L16 2"/></svg></span></div></div></div>
+            <div class="wa-input">
+              <div class="field">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8696a0" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="3"/></svg>
+                <div class="txt" id="win"></div>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8696a0" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7"/></svg>
+              </div>
+              <div class="mic mic-on" id="mic">
+                <svg class="i-mic" width="22" height="22" viewBox="0 0 24 24" fill="#fff"><rect x="8.5" y="2" width="7" height="13" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="11" y="18" width="2" height="4"/></svg>
+                <svg class="i-send" width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M3 20.5V14l9-2-9-2V3.5L22 12z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+  </div></div>
+
+  <div class="sc" id="s5"><div class="w3" id="p0">Aparece.</div><div class="w3" id="p1">Atende.</div><div class="w3 y" id="p2">Vende.</div></div>
+
+  <div id="finale">
+    <svg id="mk" viewBox="0 0 181 101"><defs><clipPath id="roof"><path d="M-20 -20H201V47H121V121H-20Z"/></clipPath><mask id="mm" maskUnits="userSpaceOnUse" x="-20" y="-20" width="221" height="141"><g fill="none" stroke="#fff" stroke-linejoin="miter"><path id="r1" clip-path="url(#roof)" d="M3 31.5L59 87.5L133 13.5L172 52.5" stroke-width="29"/><path id="r2" d="M92 46.5L143 97.5" stroke-width="29"/><path id="r3" d="M116 104L178 42" stroke-width="62"/></g></mask></defs><path fill="#FFCC00" mask="url(#mm)" d="M0 42L27 42L59 74L133 0L175 42L148 42L133 27L109.5 50.5L130 71L130 53L181 53L133 101L96 64L59 101Z"/></svg>
+    <img id="logo" src="./vg-simbolo.webp" alt="">
+    <div id="sweep"></div>
+    <svg id="wordmark" viewBox="0 0 181.00 155.19" aria-label="Tecnologia">
+      <path class="wc" d="M9.05 147.18V125.11H0V121H22.7V125.11H13.65V147.18Z"/>
+      <path class="wc" d="M29.85 147.52Q26.97 147.52 24.67 146.21Q22.37 144.9 21 142.64Q19.64 140.38 19.64 137.57Q19.64 134.76 20.95 132.52Q22.26 130.28 24.46 128.95Q26.67 127.62 29.4 127.62Q32.13 127.62 34.24 128.97Q36.36 130.31 37.59 132.61Q38.83 134.91 38.83 137.83V138.99H24.09Q24.39 140.41 25.21 141.5Q26.03 142.58 27.31 143.2Q28.58 143.82 30.04 143.82Q31.38 143.82 32.6 143.41Q33.81 142.99 34.64 142.21L37.48 144.9Q35.76 146.25 33.93 146.88Q32.09 147.52 29.85 147.52ZM24.05 135.81H34.49Q34.23 134.47 33.48 133.46Q32.73 132.45 31.66 131.87Q30.6 131.29 29.33 131.29Q28.02 131.29 26.91 131.85Q25.81 132.41 25.08 133.42Q24.35 134.43 24.05 135.81Z"/>
+      <path class="wc" d="M50.8 147.52Q47.99 147.52 45.73 146.21Q43.46 144.9 42.14 142.64Q40.81 140.38 40.81 137.57Q40.81 134.73 42.14 132.48Q43.46 130.24 45.73 128.89Q47.99 127.55 50.8 127.55Q53.04 127.55 55.1 128.41Q57.15 129.27 58.65 130.87L55.96 133.79Q54.87 132.6 53.6 132.02Q52.33 131.44 50.91 131.44Q49.3 131.44 47.99 132.24Q46.68 133.04 45.91 134.43Q45.15 135.81 45.15 137.57Q45.15 139.29 45.91 140.69Q46.68 142.1 48.03 142.9Q49.37 143.7 50.98 143.7Q52.37 143.7 53.58 143.14Q54.8 142.58 55.88 141.46L58.54 144.23Q57.04 145.8 55.02 146.66Q53 147.52 50.8 147.52Z"/>
+      <path class="wc" d="M60.82 147.18V127.92H65.2V129.72Q67.4 127.55 70.81 127.55Q73.01 127.55 74.72 128.52Q76.42 129.49 77.39 131.19Q78.36 132.89 78.36 135.18V147.18H73.99V135.85Q73.99 133.75 72.79 132.56Q71.59 131.36 69.57 131.36Q68.15 131.36 67.05 131.94Q65.94 132.52 65.2 133.57V147.18Z"/>
+      <path class="wc" d="M91.15 147.56Q88.31 147.56 86.01 146.23Q83.71 144.9 82.36 142.64Q81.02 140.38 81.02 137.57Q81.02 134.76 82.36 132.5Q83.71 130.24 86.01 128.91Q88.31 127.58 91.15 127.58Q94.03 127.58 96.34 128.91Q98.64 130.24 99.98 132.5Q101.33 134.76 101.33 137.57Q101.33 140.38 99.98 142.64Q98.64 144.9 96.34 146.23Q94.03 147.56 91.15 147.56ZM91.15 143.74Q92.8 143.74 94.13 142.92Q95.46 142.1 96.24 140.69Q97.03 139.29 97.03 137.57Q97.03 135.81 96.24 134.43Q95.46 133.04 94.13 132.22Q92.8 131.4 91.15 131.4Q89.55 131.4 88.2 132.22Q86.85 133.04 86.09 134.43Q85.32 135.81 85.32 137.57Q85.32 139.29 86.09 140.69Q86.85 142.1 88.2 142.92Q89.55 143.74 91.15 143.74Z"/>
+      <path class="wc" d="M104.13 147.18V121L108.51 120.21V147.18Z"/>
+      <path class="wc" d="M121.41 147.56Q118.57 147.56 116.27 146.23Q113.97 144.9 112.62 142.64Q111.28 140.38 111.28 137.57Q111.28 134.76 112.62 132.5Q113.97 130.24 116.27 128.91Q118.57 127.58 121.41 127.58Q124.29 127.58 126.6 128.91Q128.9 130.24 130.24 132.5Q131.59 134.76 131.59 137.57Q131.59 140.38 130.24 142.64Q128.9 144.9 126.6 146.23Q124.29 147.56 121.41 147.56ZM121.41 143.74Q123.06 143.74 124.39 142.92Q125.72 142.1 126.5 140.69Q127.29 139.29 127.29 137.57Q127.29 135.81 126.5 134.43Q125.72 133.04 124.39 132.22Q123.06 131.4 121.41 131.4Q119.81 131.4 118.46 132.22Q117.11 133.04 116.35 134.43Q115.58 135.81 115.58 137.57Q115.58 139.29 116.35 140.69Q117.11 142.1 118.46 142.92Q119.81 143.74 121.41 143.74Z"/>
+      <path class="wc" d="M143.97 155.19Q141.8 155.19 139.78 154.72Q137.76 154.25 136.11 153.35L137.69 149.95Q139.33 150.77 140.85 151.17Q142.36 151.56 143.86 151.56Q146.29 151.56 147.52 150.47Q148.76 149.39 148.76 147.3V145.43Q146.29 147.3 143.18 147.3Q140.53 147.3 138.3 145.99Q136.08 144.68 134.79 142.43Q133.5 140.19 133.5 137.46Q133.5 134.69 134.81 132.46Q136.11 130.24 138.34 128.93Q140.57 127.62 143.33 127.62Q144.83 127.62 146.23 128.07Q147.64 128.52 148.79 129.38V127.92H153.13V147.33Q153.13 151.11 150.78 153.15Q148.42 155.19 143.97 155.19ZM143.82 143.55Q145.35 143.55 146.63 143.03Q147.9 142.51 148.76 141.54V133.42Q147.9 132.48 146.61 131.94Q145.32 131.4 143.86 131.4Q142.14 131.4 140.77 132.2Q139.41 133.01 138.6 134.37Q137.8 135.74 137.8 137.46Q137.8 139.18 138.6 140.56Q139.41 141.95 140.77 142.75Q142.14 143.55 143.82 143.55Z"/>
+      <path class="wc" d="M156.8 147.18V127.92H161.18V147.18ZM158.97 125.19Q157.92 125.19 157.15 124.44Q156.39 123.69 156.39 122.61Q156.39 121.52 157.15 120.78Q157.92 120.03 158.97 120.03Q160.05 120.03 160.8 120.78Q161.55 121.52 161.55 122.61Q161.55 123.69 160.8 124.44Q160.05 125.19 158.97 125.19Z"/>
+      <path class="wc" d="M170.94 147.52Q168.88 147.52 167.29 146.77Q165.7 146.02 164.8 144.7Q163.91 143.37 163.91 141.65Q163.91 138.88 165.98 137.35Q168.06 135.81 171.69 135.81Q174.38 135.81 176.7 136.71V134.99Q176.7 133.12 175.6 132.18Q174.49 131.25 172.32 131.25Q171.05 131.25 169.63 131.62Q168.21 132 166.37 132.86L164.8 129.57Q167.01 128.56 168.99 128.05Q170.98 127.55 173 127.55Q176.81 127.55 178.91 129.38Q181 131.21 181 134.54V147.18H176.7V145.65Q175.46 146.62 174.04 147.07Q172.62 147.52 170.94 147.52ZM168.06 141.54Q168.06 142.81 169.14 143.57Q170.23 144.34 172.02 144.34Q173.41 144.34 174.59 143.95Q175.76 143.55 176.7 142.77V139.7Q175.69 139.22 174.59 138.97Q173.48 138.73 172.17 138.73Q170.26 138.73 169.16 139.48Q168.06 140.23 168.06 141.54Z"/>
+    </svg>
+    <div id="tagline">Sua empresa no <span class="y">próximo nível.</span></div>
+  </div>
+
+  <svg id="cur" viewBox="0 0 54 54"><path d="M8 5L8 42L18 33.5L25 48L32 44.8L25.4 30.8L38.5 30Z" fill="#fff" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/></svg>
+  <svg id="wipe"><polygon id="wA" fill="#ffcc00"/><polygon id="wB" fill="#fff"/></svg>
+</div>
+<script src="./gsap.min.js"></script>
+<script src="./SplitText.min.js"></script>
+<script>
+addEventListener("error", (e) => { window.__err = e.message; });
+addEventListener("unhandledrejection", (e) => { window.__err = String(e.reason?.stack || e.reason); });
+gsap.registerPlugin(SplitText);
+
+const DURATION = 24.6;
+const W = innerWidth, H = innerHeight, vertical = H > W;
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const lerp = (a, b, k) => a + (b - a) * k;
+if (vertical) document.body.classList.add("v");
+
+// ---------- Espessura do notebook e do celular: camadas com o mesmo contorno ----------
+const extrude = (parent, depth, color) => {
+  const html = Array.from({ length: depth }, (_, i) =>
+    `<div class="slab" style="transform: translateZ(${-(i + 1)}px); background:${color(i, depth)}"></div>`).join("");
+  parent.insertAdjacentHTML("afterbegin", html);
+};
+// alumínio escuro: chanfro claro em cima, escurecendo para baixo
+extrude($("#deck"), 16, (i, n) => (i === 0 ? "#55585e" : `hsl(220 4% ${18 - (i / n) * 9}%)`));
+extrude($("#lid"), 7, (i) => (i === 6 ? "#4a4c51" : "#232427"));
+extrude($("#phone"), 9, (i) => (i === 0 || i === 8 ? "#5c5e63" : "#1e1f22"));
+
+// ---------- Teclado ABNT2 com as legendas de verdade ----------
+const KB = [
+  ["esc", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "⏻"],
+  ["'", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", ["⌫", 2]],
+  [["tab", 1.5], "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "´", "[", ["]", 1.5]],
+  [["caps", 1.8], "A", "S", "D", "F", "G", "H", "J", "K", "L", "Ç", "~", ["enter", 2.2]],
+  [["shift", 2.3], "Z", "X", "C", "V", "B", "N", "M", ",", ".", ";", ["shift", 2.7]],
+  [["ctrl", 1.2], ["fn", 1], ["⊞", 1], ["alt", 1.2], ["", 5.4], ["alt gr", 1.2], ["ctrl", 1.2], "ARROWS"],
+];
+const keyHtml = (k) => {
+  if (k === "ARROWS") return `<div class="arrows"><div class="key">←</div><div class="ud"><div class="key">↑</div><div class="key">↓</div></div><div class="key">→</div></div>`;
+  const [label, w] = Array.isArray(k) ? k : [k, 1];
+  const mod = label.length > 1 && !/^F\d/.test(label) && label !== "esc";
+  const id = label === "" ? "space" : label.length === 1 ? `k-${label.toLowerCase()}` : "";
+  return `<div class="key${mod ? " mod" : ""}"${id ? ` data-k="${id}"` : ""} style="flex:${w}">${label}</div>`;
+};
+$("#keyboard").innerHTML = KB.map((r, i) => `<div class="krow${i === 0 ? " fn" : ""}">${r.map(keyHtml).join("")}</div>`).join("");
+const keyOf = (ch) => $(`[data-k="${ch === " " ? "space" : "k-" + ch.normalize("NFD")[0].toLowerCase()}"]`);
+
+
+// ?mask: silhueta do conteúdo em branco sobre preto. O site usa essas silhuetas para as partículas
+// interativas passarem por trás do conteúdo (HeroParticles).
+const MASK = location.search.includes("mask");
+if (MASK) document.head.insertAdjacentHTML("beforeend", "<style>#sweep { visibility: hidden !important; } #stage { filter: grayscale(1) brightness(40); }</style>");
+
+const tl = gsap.timeline({ paused: true, defaults: { duration: 0.5, ease: "power2.out" } });
+const show = (sel, at) => tl.set(sel, { autoAlpha: 1 }, at);
+const gone = (sel, at) => tl.set(sel, { autoAlpha: 0 }, at);
+
+// Borrão de movimento: desfoque só na direção em que a cena corre
+const blurX = (at, dur, px) => tl.fromTo("#gbx", { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: `${px} 0` }, duration: dur * 0.5, ease: "power2.in", immediateRender: false }, at)
+  .to("#gbx", { attr: { stdDeviation: "0 0" }, duration: dur * 0.5, ease: "power2.out" }, at + dur * 0.5);
+const blurY = (at, dur, px) => tl.fromTo("#gby", { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: `0 ${px}` }, duration: dur * 0.5, ease: "power2.in", immediateRender: false }, at)
+  .to("#gby", { attr: { stdDeviation: "0 0" }, duration: dur * 0.5, ease: "power2.out" }, at + dur * 0.5);
+
+// A fita a 45 graus da marca cruza a tela e revela a cena de trás dela
+const wipes = [];
+const wipe = (to, at, dur = 0.62) => { wipes.push([to, at, dur]); show(to, at); };
+const easeW = gsap.parseEase("power2.inOut");
+function drawWipe(t) {
+  let on = false;
+  for (const [to, at, dur] of wipes) {
+    const el = $(to);
+    if (t < at) continue;
+    if (t >= at + dur) { el.style.clipPath = "none"; continue; }
+    on = true;
+    const T = W * (vertical ? 0.34 : 0.2);
+    const c = lerp(-T * 1.6, W + H + 40, easeW((t - at) / dur)); // posição da borda, medida na diagonal
+    el.style.clipPath = `polygon(-9000px 0px, ${c - H}px 0px, ${c}px ${H}px, -9000px ${H}px)`;
+    const band = (a, b) => `${a - H},0 ${b - H},0 ${b},${H} ${a},${H}`;
+    $("#wA").setAttribute("points", band(c - 2, c + T));
+    $("#wB").setAttribute("points", band(c + T * 1.18, c + T * 1.27));
+  }
+  $("#wipe").style.visibility = on ? "visible" : "hidden";
+}
+
+// Palavra grande que sobe de trás da linha, letra por letra; sai para cima
+const chars = {};
+const wordIn = (sel, at, o = {}) => tl.set(sel, { autoAlpha: 1 }, at)
+  .fromTo(chars[sel], { yPercent: 115, rotation: 7 }, { yPercent: 0, rotation: 0, duration: 0.62, ease: "expo.out", stagger: 0.022, ...o }, at);
+const wordOut = (sel, at) => tl.to(chars[sel], { yPercent: -118, duration: 0.3, ease: "power3.in", stagger: 0.012 }, at).set(sel, { autoAlpha: 0 }, at + 0.5);
+const lineIn = (sel, at) => tl.fromTo(sel, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, ease: "expo.out" }, at);
+const lineOut = (sel, at) => tl.to(sel, { y: -30, autoAlpha: 0, duration: 0.25, ease: "power2.in" }, at);
+
+// Ponteiro do mouse
+const cur = (x, y, at, dur, ease = "power3.inOut") => tl.to("#cur", { x, y, duration: dur, ease }, at);
+const press = (at) => tl.to("#cur", { scale: 0.8, duration: 0.09, ease: "power2.in" }, at).to("#cur", { scale: 1, duration: 0.25, ease: "back.out(3)" }, at + 0.09);
+
+// Número que gira até o lugar
+const odo = (sel, from, to, len) => {
+  const f = String(from).padStart(len, " "), n = String(to).padStart(len, " ");
+  $(sel).innerHTML = [...n].map((c, i) => /\d/.test(c) && /\d/.test(f[i])
+    ? `<span class="od"><i data-a="${f[i]}" data-b="${c}">${"01234567890123456789".split("").map((d) => `<u>${d}</u>`).join("")}</i></span>` : `<span class="od">${n[i] === " " ? "" : n[i]}</span>`).join("");
+  gsap.set($$(`${sel} i`), { y: (i, el) => `${-el.dataset.a}em` });
+};
+const roll = (sel, at, dur = 0.9, down = false) => $$(`${sel} i`).forEach((el, i, all) => {
+  const a = +el.dataset.a, b = +el.dataset.b;
+  if (a !== b) tl.fromTo(el, { y: `${-a}em` }, { y: `${-(b > a || down ? b : b + 10)}em`, duration: dur, ease: "expo.inOut", immediateRender: false }, at + (all.length - 1 - i) * 0.05);
+});
+
+function build() {
+  for (const s of ["#w20", "#w21", "#w22", "#w30", "#w31", "#w32", "#w33", "#w40", "#p0", "#p1", "#p2"])
+    chars[s] = SplitText.create(s, { type: "chars", mask: s[1] === "p" ? undefined : "chars", charsClass: "ch" }).chars;
+  for (const k of ["#w32", "#p2"]) (chars[k][1].closest(".ch-mask") || chars[k][1]).classList.add("kern"); // V + e: aproxima
+  // a máscara por letra corta acentos e descendentes: dá folga
+  $$(".ch-mask").forEach((m) => Object.assign(m.style, { padding: "0.1em 0.05em 0.24em", margin: "-0.1em -0.05em -0.24em" }));
+  $(".ch-mask.kern").style.marginLeft = "-0.11em"; chars["#p2"][1].style.marginLeft = "-0.055em";
+  gsap.set(".sc:not(#s1), #finale, #logo, #sweep, #mk, .copy .big > span:not(#clk), .copy .who span", { autoAlpha: 0 });
+  s1(); s2(); s3(); s4(); s5(); s6();
+  tl.set({}, {}, DURATION);
+}
+
+// ---------- 1. O pedido (0 a 3 s) ----------
+const PHRASE = "Um site que venda", TYPE = [0.35, 1.75];
+function s1() {
+  const b = $("#box"), w = b.offsetWidth, h = b.offsetHeight, cut = 54 * ($("#go").clientWidth / 150);
+  const d = `M0 0H${w}V${h - cut}L${w - cut} ${h}H0Z`;
+  $("#fr0").setAttribute("d", d); $("#fr1").setAttribute("d", d);
+  const L = $("#fr1").getTotalLength();
+  const g = $("#go").getBoundingClientRect(), cx = g.left + g.width / 2, cy = g.top + g.height / 2;
+  tl.fromTo("#z1", { scale: 1.0 }, { scale: 1.07, duration: 2.6, ease: "none" }, 0)
+    .set("#z1", { transformOrigin: `${cx}px ${cy}px` }, 0)
+    .fromTo("#fr1", { strokeDasharray: `${L * 0.22} ${L}`, strokeDashoffset: 0 }, { strokeDashoffset: -L * 1.0, duration: 2.5, ease: "power1.inOut" }, 0)
+    .fromTo("#o0 i", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 0.95)
+    .fromTo("#o0", { color: "#6d6d6b" }, { color: "#f5f5f3", duration: 0.2 }, 0.95)
+    .set("#cur", { x: W * (vertical ? 0.62 : 0.5), y: H * (vertical ? 0.78 : 0.86), scale: 1, autoAlpha: 1, transformOrigin: "8px 5px" }, 0);
+  cur(cx - 8, cy + 6, 1.35, 0.95);
+  press(2.38);
+  tl.to("#go", { scale: 0.9, transformOrigin: "50% 50%", duration: 0.09 }, 2.38).to("#go", { scale: 1, duration: 0.2, ease: "back.out(3)" }, 2.47)
+    // a seta dispara a 45 graus e puxa a fita
+    .to("#arw", { x: 150, y: -150, duration: 0.3, ease: "power3.in" }, 2.47)
+    .to("#z1", { scale: 3.6, x: vertical ? -260 : -640, y: vertical ? 300 : 260, duration: 0.6, ease: "power3.in" }, 2.5)
+    .set("#cur", { autoAlpha: 0 }, 2.72);
+  wipe("#s2", 2.6);
+}
+
+// ---------- 2. Sites reais de clientes (3 a 8 s) ----------
+function s2() {
+  const LS = vertical ? 0.98 : 1.1;
+  Object.assign($("#rig").style, vertical ? { left: "50%", top: "60.5%" } : { left: "69.5%", top: "67%" });
+  tl.set("#lid", { rotationX: -72 }, 0)
+    .set("#laptop", { rotationX: -16, rotationY: vertical ? 22 : -34, scale: LS * 0.92, transformPerspective: 3000 }, 0)
+    .set("#rig", { y: 90 }, 0).set(".fan", { autoAlpha: 0 }, 0)
+    .to("#lid", { rotationX: 3, duration: 1.05, ease: "expo.out" }, 2.85)
+    .to("#rig", { y: 0, duration: 1.0, ease: "expo.out" }, 2.85)
+    .to("#laptop", { rotationY: vertical ? -8 : -14, rotationX: -13, scale: LS, duration: 1.3, ease: "expo.out" }, 2.85)
+    .to("#laptop", { rotationY: vertical ? 9 : -4, duration: 3.4, ease: "sine.inOut" }, 4.0);
+  const sh = 475; // altura de uma tela dentro do notebook
+  tl.set("#st1, #st2", { y: 520 }, 0).set("#st0", { y: 0 }, 0)
+    .to("#st0", { y: -sh * 1.02, duration: 1.0, ease: "power3.inOut" }, 3.65)
+    .to("#st1", { y: -sh * 1.0, duration: 0.85, ease: "power3.inOut" }, 5.35);
+  // troca de site: chicote vertical com borrão, junto com a troca da palavra
+  const whip = (a, ay, b, at) => {
+    tl.set(".display > .strip", { filter: "url(#by)" }, at - 0.02).to(a, { y: ay, duration: 0.42, ease: "power3.in" }, at)
+      .fromTo(b, { y: 700 }, { y: 0, duration: 0.55, ease: "expo.out", immediateRender: false }, at + 0.3).set(".display > .strip", { filter: "none" }, at + 0.86);
+    blurY(at, 0.8, 26);
+  };
+  whip("#st0", -sh * 3.2, "#st1", 4.5);
+  whip("#st1", -sh * 3.2, "#st2", 6.0);
+  lineIn("#c2 .l1", 2.95);
+  const swap = (o, i, ho, hi, at) => { if (o) { wordOut(o, at); lineOut(ho, at); } wordIn(i, at + (o ? 0.26 : 0)); lineIn(hi, at + 0.34); };
+  swap(null, "#w20", null, "#h20", 3.1);
+  swap("#w20", "#w21", "#h20", "#h21", 4.55);
+  swap("#w21", "#w22", "#h21", "#h22", 6.05);
+  // as três telas saltam do notebook em leque e atravessam a câmera
+  const X = vertical ? [-120, 0, 120] : [-500, 0, 500], R = [-9, 0, 9], Y = vertical ? [-480, 0, 480] : [30, -20, 30], S = vertical ? [0.98, 1.04, 0.98] : [0.86, 1.04, 0.86];
+  const ord = [0, 2, 1];
+  tl.to("#c2", { x: vertical ? 0 : -220, y: vertical ? -200 : 0, autoAlpha: 0, duration: 0.35, ease: "power3.in" }, 7.05)
+    .to("#rig", { y: 420, autoAlpha: 0, duration: 0.5, ease: "power3.in" }, 7.05);
+  ord.forEach((i, n) => {
+    const at = 7.0 + n * 0.07;
+    tl.set(`#f${i}`, { zIndex: i === 1 ? 5 : 3 }, 0)
+      .fromTo(`#f${i}`, { autoAlpha: 0, x: 0, y: vertical ? 40 : -20, scale: 0.6, rotation: 0 },
+        { autoAlpha: 1, x: X[i] - (vertical ? 0 : W * 0.16), y: Y[i], scale: S[i], rotation: vertical ? R[i] * 0.4 : R[i], duration: 0.75, ease: "back.out(1.5)", immediateRender: false }, at)
+      .to(`#f${i}`, { scale: S[i] * 1.05, duration: 0.5, ease: "none" }, at + 0.75);
+  });
+  ord.forEach((i) => tl.to(`#f${i}`, { scale: S[i] * 1.7, x: `+=${(i - 1) * W * 0.3}`, duration: 0.45, ease: "power3.in" }, 8.0));
+  wipe("#s3", 8.0);
+}
+
+// ---------- 3. O sistema (8 a 14,8 s) ----------
+const PX = 70;
+function s3() {
+  odo("#k1", 17, 18, 2); odo("#k2", "3.292", "3.482", 5); odo("#k3", 11, 12, 2); odo("#k4", 6, 5, 1);
+  const persp = (o) => ({ rotationX: 0, rotationY: 0, rotationZ: 0, ...o });
+  const D = vertical ? persp({ x: 120, y: 700, scale: 0.64, rotationY: 13, rotationX: 8 }) : persp({ x: 850, y: 130, scale: 0.8, rotationY: -15, rotationX: 7 });
+  tl.set("#app", D, 0).set(".ev, .rw, .stk", { transformOrigin: "50% 50%" }, 0).set("#toast, #slot, #rep", { autoAlpha: 0 }, 0);
+  // peças entram de lugares diferentes e travam no lugar, cada vez mais rápido
+  const from = { tSide: [-700, 0, 500, -30], tTop: [200, -600, 300, 12], tAg: [-200, 900, 700, 18], tK0: [-300, -700, 900, -20], tK1: [100, -900, 600, 25], tK2: [500, -700, 900, -14], tK3: [900, -500, 500, 20], tVe: [1100, 200, 700, -24], tEs: [900, 900, 900, 26] };
+  const order = ["tAg", "tSide", "tVe", "tTop", "tEs", "tK0", "tK1", "tK2", "tK3"];
+  let at = 8.2;
+  order.forEach((id, i) => {
+    const [x, y, z, r] = from[id], el = `#${id}`;
+    $(el).insertAdjacentHTML("beforeend", '<i class="cor a"></i><i class="cor b"></i>');
+    tl.fromTo(el, { x, y, z, rotation: r, rotationY: r * 1.6, autoAlpha: 0 }, { x: 0, y: 0, z: 0, rotation: 0, rotationY: 0, autoAlpha: 1, duration: 0.72, ease: "expo.out" }, at)
+      .fromTo(`${el} .cor`, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.5, ease: "power2.in" }, at + 0.32);
+    at += Math.max(0.055, 0.2 - i * 0.022);
+  });
+  tl.from(".ev:not(.n)", { scale: 0.6, autoAlpha: 0, duration: 0.4, stagger: 0.03, ease: "back.out(1.6)" }, 8.75);
+  lineIn("#c3a .l1", 8.35); wordIn("#w30", 8.45);
+  tl.to("#app", { rotationY: vertical ? 8 : -9, x: `+=${vertical ? 0 : -30}`, duration: 1.7, ease: "sine.out" }, 8.4);
+
+  // câmera: enquadra um módulo por vez, os outros quase somem
+  const F = vertical ? { x: 120, y: 640, w: 840, h: 800 } : { x: 760, y: 118, w: 1080, h: 860 };
+  const box = { ag: [240, 242, 860, 758], ve: [1120, 242, 560, 372], es: [1120, 634, 560, 366] };
+  const frame = ([x, y, w, h], maxS) => { const s = Math.min(F.w / w, F.h / h, maxS); return { scale: s, x: F.x + (F.w - w * s) / 2 - x * s, y: F.y + (F.h - h * s) / 2 - y * s, rotationX: 0, rotationY: 0 }; };
+  const dim = (keep, at) => { for (const id of order) tl.to(`#${id}`, { opacity: keep.includes(id) ? 1 : 0.0, duration: 0.35, ease: "power2.inOut" }, at); };
+  lineOut("#c3a .l1", 10.0); wordOut("#w30", 10.0);
+  tl.to("#app", { ...frame(box.ag, 1.3), duration: 0.75, ease: "power3.inOut" }, 10.0); dim(["tAg"], 10.05);
+  lineIn("#l3", 10.35); wordIn("#w31", 10.4);
+  // Agenda: o cliente é encaixado às 14h com o ponteiro; o cartão levanta, o espaço abre e ele trava
+  const gx = 240 + 86, gy = 242 + 108, sx = gx + 252 + 4, sy = gy + 5 * PX + 4;
+  tl.set("#drag", { x: 0, y: 0, left: gx + 2 * 252 - 40, top: gy + 7.1 * PX, autoAlpha: 0, zIndex: 9 }, 0)
+    .fromTo("#drag", { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, 10.55)
+    .to("#drag", { scale: 1.08, rotation: -3, boxShadow: "0 26px 50px rgba(0,0,0,.65)", duration: 0.2 }, 10.95)
+    .to("#drag", { left: sx + 14, top: sy + 6, duration: 0.55, ease: "power3.inOut" }, 11.02)
+    .to("#slot", { autoAlpha: 1, duration: 0.15 }, 11.1)
+    .to("#drag", { left: sx, top: sy, scale: 1, rotation: 0, boxShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.3, ease: "back.out(2.4)" }, 11.62)
+    .to("#slot", { autoAlpha: 0, duration: 0.15 }, 11.7);
+  const A = frame(box.ag, 1.3), P = (x, y) => [A.x + x * A.scale, A.y + y * A.scale];
+  const [ax, ay] = P(gx + 2 * 252 + 120, gy + 7.4 * PX), [bx, by] = P(sx + 175, sy + 34);
+  tl.set("#cur", { x: ax + 160, y: ay + 190, autoAlpha: 0 }, 10.3).to("#cur", { autoAlpha: 1, duration: 0.15 }, 10.55);
+  cur(ax, ay, 10.55, 0.36, "power3.out"); press(10.92);
+  cur(bx, by, 11.02, 0.55); tl.to("#cur", { autoAlpha: 0, duration: 0.15 }, 11.85);
+
+  // Vendas: a venda dela entra, a lista desce, o total gira
+  const V = 11.98;
+  wordOut("#w31", V); wordIn("#w32", V + 0.24);
+  tl.to("#app", { ...frame(box.ve, 1.9), duration: 0.62, ease: "power3.inOut" }, V); dim(["tVe"], V);
+  tl.to("#drag", { opacity: 0, duration: 0.2 }, V + 0.05)
+    .set("#v0", { autoAlpha: 0, y: -40 }, 0)
+    .to("#vr .rw:not(#v0)", { y: 48, duration: 0.45, ease: "power3.inOut" }, V + 0.5)
+    .to("#vr .rw:last-child", { autoAlpha: 0, duration: 0.25 }, V + 0.5)
+    .to("#v0", { autoAlpha: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, V + 0.62)
+    .fromTo("#v0", { backgroundColor: "rgba(255,204,0,.28)" }, { backgroundColor: "rgba(255,204,0,0)", duration: 0.8, immediateRender: false }, V + 0.68);
+  const CL = $("#cv").getTotalLength();
+  tl.set("#cv", { strokeDasharray: CL, strokeDashoffset: CL * 0.5 }, 0).to("#cv", { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, V + 0.3);
+
+  // Estoque: cai uma unidade e o sistema avisa
+  const E = 13.2;
+  wordOut("#w32", E); wordIn("#w33", E + 0.24);
+  tl.to("#app", { ...frame(box.es, 1.9), duration: 0.55, ease: "power3.inOut" }, E); dim(["tEs"], E);
+  tl.to("#b1", { scaleX: 0.84, duration: 0.5, ease: "power3.out" }, E + 0.5).to("#b3", { scaleX: 0.42, duration: 0.5, ease: "power3.out" }, E + 0.6)
+    .to("#b3", { backgroundColor: "#ffcc00", duration: 0.2 }, E + 0.6)
+    .fromTo("#rep", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, E + 0.72);
+
+  // Abre para o sistema inteiro: números giram e chega a mensagem do WhatsApp
+  const O = 14.45;
+  const full = vertical ? { x: 112, y: 660, scale: 0.51 } : { x: 204, y: 104, scale: 0.9 };
+  wordOut("#w33", O - 0.05); lineOut("#l3", O - 0.05);
+  tl.to("#app", { ...full, rotationX: 0, rotationY: 0, duration: 0.6, ease: "power3.inOut" }, O); dim(order, O + 0.1);
+  tl.to("#drag", { opacity: 1, duration: 0.25 }, O + 0.2);
+  roll("#k1", O + 0.35); roll("#k2", O + 0.35, 1.0); roll("#k3", O + 0.35); roll("#k4", O + 0.35, 0.9, true);
+  tl.fromTo("#toast", { autoAlpha: 0, x: 220 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "back.out(1.5)", immediateRender: false }, O + 0.75);
+  // mergulha na mensagem
+  const tx = 1120 + 270, ty = 850 + 63, zs = vertical ? 2.2 : 3.4;
+  tl.set("#persp", { filter: "url(#bx)" }, O + 1.38)
+    .to("#app", { scale: zs, x: W * (vertical ? 0.5 : 0.66) - tx * zs, y: H * 0.52 - ty * zs, duration: 0.5, ease: "power3.in" }, O + 1.4);
+  blurX(O + 1.5, 0.7, 22);
+  wipe("#s4", O + 1.55, 0.6);
+}
+
+// ---------- 4. WhatsApp respondendo de noite (16 a 20,3 s) ----------
+const T4 = 16.0;
+const typing = [[T4 + 0.2, T4 + 0.55, "Oi! Tem horário amanhã?", T4 + 0.62], [T4 + 1.75, T4 + 1.95, "14h", T4 + 2.05], [T4 + 3.1, T4 + 3.4, "Perfeito, obrigada!", T4 + 3.5]];
+const busy = [[T4 + 0.8, T4 + 1.15], [T4 + 2.2, T4 + 2.5]];
+function s4() {
+  const PS = vertical ? 0.9 : 1.04;
+  Object.assign($("#prig").style, vertical ? { left: "50%", top: "46%" } : { left: "68%", top: "50.5%" });
+  $(".sbar span").textContent = "23:47";
+  tl.set("#phone", { rotationY: vertical ? 26 : 38, rotationX: 10, rotationZ: vertical ? -4 : -7, scale: PS * 1.16, y: 160, transformPerspective: 2200 }, 0)
+    .to("#phone", { rotationY: vertical ? 4 : 13, rotationX: 3, rotationZ: vertical ? 0 : 2, scale: PS, y: 0, duration: 1.0, ease: "expo.out" }, T4 + 0.05)
+    .to("#phone", { rotationY: vertical ? -7 : -9, rotationZ: vertical ? 0 : -1, duration: 3.6, ease: "sine.inOut" }, T4 + 0.9)
+    .set(".wa-scroll > *", { autoAlpha: 0, scale: 0.7, y: 16 }, 0).set("#c1", { autoAlpha: 1, scale: 1, y: 0 }, 0)
+    .set(".tk", { color: "rgba(233, 237, 239, 0.6)" }, 0).set("#fil", { scaleX: 0 }, 0);
+  const pop = (s, at) => tl.to(s, { autoAlpha: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.9)" }, at);
+  pop("#m1", T4 + 0.62); pop("#m2", T4 + 1.18); pop("#m3", T4 + 2.05); pop("#m4", T4 + 2.55); pop("#m5", T4 + 3.5);
+  for (const [m, at] of [["#m1", 0.85], ["#m3", 2.25], ["#m5", 3.7]]) tl.to(`${m} .tk`, { color: "#53bdeb", duration: 0.12 }, T4 + at);
+  lineIn("#c4a .l1", T4 + 0.25); wordIn("#w40", T4 + 0.35);
+  lineOut("#c4a .l1", T4 + 2.0); wordOut("#w40", T4 + 2.0);
+  // o relógio corre até as 23:47
+  odo("#clk", "19:05", "23:47", 5);
+  $$("#clk > .od").forEach((e) => Object.assign(e.style, { height: "1.02em", lineHeight: "1" }));
+  lineIn("#c4b .l1", T4 + 2.3);
+  tl.fromTo("#clk", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "expo.out" }, T4 + 2.35);
+  $$("#clk i").forEach((el, i) => { const a = +el.dataset.a, b = +el.dataset.b; tl.fromTo(el, { y: `${-a}em` }, { y: `${-(b >= a ? b : b + 10)}em`, duration: 1.1, ease: "power3.inOut", immediateRender: false }, T4 + 2.45 + (3 - i) * 0.05); });
+  // e a agenda se preenche sozinha no mesmo instante
+  tl.fromTo("#ag2 .r", { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: "expo.out", stagger: 0.07 }, T4 + 0.6)
+    .to("#fil", { scaleX: 1, duration: 0.5, ease: "expo.out" }, T4 + 2.65);
+}
+
+// ---------- 5. Três palavras (20,3 a 21,9 s) ----------
+const T5 = 20.35;
+function s5() {
+  tl.to("#z4", { scale: vertical ? 1.25 : 1.2, x: vertical ? 0 : -160, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, T5 - 0.32)
+    .set("#s5", { autoAlpha: 1 }, T5).set(".w3", { autoAlpha: 0 }, 0);
+  // Aparece: letra por letra, do meio. Atende: entra correndo do lado. Vende: cresce de baixo.
+  tl.set("#p0", { autoAlpha: 1 }, T5).fromTo(chars["#p0"], { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.32, ease: "back.out(2.2)", stagger: { each: 0.025, from: "center" }, immediateRender: false }, T5)
+    .to(chars["#p0"], { x: -W * 1.2, duration: 0.26, ease: "power3.in", stagger: 0.006 }, T5 + 0.5)
+    .set("#p1", { autoAlpha: 1 }, T5 + 0.72).set("#p1", { filter: "url(#bx)" }, T5 + 0.7)
+    .fromTo("#p1", { x: W }, { x: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, T5 + 0.72)
+    .to("#p1", { y: -H * 0.8, duration: 0.24, ease: "power3.in" }, T5 + 1.16);
+  blurX(T5 + 0.6, 0.42, 40);
+  tl.set("#p1", { filter: "none" }, T5 + 0.95)
+    .set("#p2", { autoAlpha: 1 }, T5 + 1.26)
+    .fromTo(chars["#p2"], { yPercent: 130 }, { yPercent: 0, duration: 0.4, ease: "expo.out", stagger: 0.02, immediateRender: false }, T5 + 1.26);
+}
+
+// ---------- 6. O V de "Vende" vira a logo ----------
+const T6 = 22.25;
+function s6() {
+  const lb = $("#logo"), size = lb.offsetWidth, cx = W / 2, cy = parseFloat(getComputedStyle(lb).top) ;
+  // O símbolo ocupa 430 dos 512 da caixa; a palavra usa as medidas da logo vertical (181 de largura, símbolo com 101 de altura)
+  const u = (size * (430 / 512)) / 181, top = cy - (101 / 2) * u, h = 155.19 * u;
+  Object.assign($("#wordmark").style, { left: `${cx - 90.5 * u}px`, top: `${top}px`, width: `${181 * u}px`, height: `${h}px` });
+  Object.assign($("#mk").style, { left: `${cx - 90.5 * u}px`, top: `${top}px`, width: `${181 * u}px`, height: `${101 * u}px` });
+  $("#tagline").style.top = `${top + h + (vertical ? 84 : 56)}px`;
+  const v = chars["#p2"][0], rest = chars["#p2"].slice(1), r = v.getBoundingClientRect();
+  // o V achata e estica até casar com o V da fita; a fita se desenha por cima e segue para formar o G
+  const X0 = cx - 90.5 * u, fs = parseFloat(getComputedStyle($("#p2")).fontSize);
+  tl.to(rest, { x: W * 0.9, duration: 0.28, ease: "power3.in", stagger: 0.012 }, T6 - 0.32)
+    .to(v, { x: X0 + 59 * u - (r.left + r.width / 2), y: top + 71.5 * u - (r.top + r.height / 2), scaleX: (118 * u) / r.width, scaleY: (59 * u) / (0.727 * fs), duration: 0.4, ease: "power3.inOut" }, T6 - 0.26)
+    .set("#finale", { autoAlpha: 1 }, T6 - 0.02).set("#mk", { autoAlpha: 1 }, T6 - 0.02)
+    .to(v, { autoAlpha: 0, duration: 0.08, ease: "none" }, T6 + 0.2);
+  for (const [id, at, dur, ease] of [["#r1", 0, 0.46, "power2.inOut"], ["#r2", 0.36, 0.2, "power1.in"], ["#r3", 0.54, 0.26, "power3.out"]]) {
+    const L = $(id).getTotalLength();
+    tl.set(id, { strokeDasharray: `${L} ${L * 2}`, strokeDashoffset: L, visibility: "hidden" }, 0).set(id, { visibility: "visible" }, T6 + at)
+      .to(id, { strokeDashoffset: 0, duration: dur, ease }, T6 + at);
+  }
+  tl.set("#logo", { autoAlpha: 1 }, T6 + 0.86).set("#mk, #s5", { autoAlpha: 0 }, T6 + 0.95)
+    .fromTo("#mk, #logo", { scale: 1 }, { scale: 1.05, duration: 0.1, ease: "power2.out", immediateRender: false }, T6 + 0.76)
+    .to("#mk, #logo", { scale: 1, duration: 0.45, ease: "power3.out" }, T6 + 0.86);
+  const wm = $$("#wordmark .wc");
+  tl.set(wm, { autoAlpha: 0, y: 14 }, 0).to(wm, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.035 }, T6 + 0.7);
+  const split = SplitText.create("#tagline", { type: "lines, words", mask: "lines" });
+  tl.set(split.words, { yPercent: 120 }, 0).to(split.words, { yPercent: 0, duration: 0.75, ease: "expo.out", stagger: 0.06 }, T6 + 1.0)
+    .set("#sweep", { autoAlpha: 1, backgroundPosition: "100% 0" }, T6 + 1.15)
+    .to("#sweep", { backgroundPosition: "0% 0", duration: 0.8, ease: "power2.inOut" }, T6 + 1.15).set("#sweep", { autoAlpha: 0 }, T6 + 1.96);
+}
+
+// A conversa rola para cima quando a próxima mensagem não cabe
+function addChatScroll() {
+  const room = $(".wa-chat").clientHeight - 24;
+  let y = 0;
+  [["#m1", 0.62], ["#m2", 1.18], ["#m3", 2.05], ["#m4", 2.55], ["#m5", 3.5]].forEach(([s, at]) => {
+    const el = $(s), need = Math.max(0, el.offsetTop + el.offsetHeight - room);
+    if (need > y) { y = need; tl.to("#wscroll", { y: -y, duration: 0.3, ease: "power2.out" }, T4 + at - 0.05); }
+  });
+}
+
+// ---------- O que depende só do tempo: texto digitado, cursor piscando, contagem do estoque ----------
+const keys = [0]; // batidas irregulares, como gente digitando
+{ let s = 7; for (let i = 1; i <= PHRASE.length; i++) { s = (s * 16807) % 2147483647; keys.push(keys[i - 1] + 0.6 + (s % 100) / 110 + (PHRASE[i - 1] === " " ? 0.35 : 0)); } }
+function byTime(t) {
+  const k = Math.max(0, Math.min(1, (t - TYPE[0]) / (TYPE[1] - TYPE[0]))) * keys[PHRASE.length];
+  let n = 0; while (n < PHRASE.length && keys[n + 1] <= k + 1e-6) n++;
+  $("#tx").textContent = PHRASE.slice(0, n);
+  $("#car").style.opacity = t > TYPE[1] && Math.floor(t * 3.2) % 2 ? 0 : 1;
+  $("#q1").textContent = t >= 13.75 ? 5 : 6;
+  $("#q3").textContent = t >= 13.85 ? 1 : 3; $("#q3w").style.color = t >= 13.85 ? "#ffcc00" : "";
+  let txt = "";
+  for (const [a, b, m, send] of typing) if (t >= a && t < send) txt = m.slice(0, Math.round(m.length * Math.min(1, (t - a) / (b - a))));
+  $("#win").textContent = txt;
+  $("#mic").className = `mic ${txt ? "send-on" : "mic-on"}`;
+  const on = busy.some(([a, b]) => t >= a && t < b);
+  $("#wstat").textContent = on ? "digitando…" : "online"; $("#wstat").className = on ? "typing" : "";
+}
+
+// ---------- Interface para o render ----------
+window.__duration = DURATION;
+window.__seek = (t) => { tl.seek(t, false); byTime(t); drawWipe(t); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); };
+(async () => {
+  await Promise.all(["400 20px Inter Tight","500 20px Inter Tight","600 20px Inter Tight","800 20px Inter Tight","400 20px Inter","600 20px Inter","400 20px JetBrains Mono"].map((f)=>document.fonts.load(f.replace(/px (.*)/,"px '$1'")))); await document.fonts.ready;
+  await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
+  build(); addChatScroll();
+  // GSAP 3.15 não renderiza os .set() do tempo 0 numa timeline pausada: passa pelo fim e volta ao início
+  tl.progress(1, true).progress(0, true);
+  await window.__seek(0);
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

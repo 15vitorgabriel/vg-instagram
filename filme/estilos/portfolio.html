@@ -1,44 +1,132 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/kit.css">
-<!-- POV: a pessoa pede "só um sitezinho" e recebe isto. Cada cliente troca a cor do filme inteiro. -->
+<!-- "Faz só um sitezinho pra mim?": o que o sitezinho diz da empresa, por que o visual fala primeiro e o que a VG entrega no lugar. Cada cliente troca a cor do filme inteiro. -->
 <style>
- #palco { background: #f1eee6; color: #111; } #pov { position: absolute; left: 60px; right: 60px; top: 240px; font-size: 112px; z-index: 12; }
- #feio { position: absolute; left: 130px; top: 760px; width: 820px; height: 640px; background: #fff; border: 2px solid #999; box-shadow: 0 20px 50px rgba(0,0,0,.16); font-family: "Times New Roman", Tinos, serif; z-index: 12; } #feio .bar { height: 54px; background: #d8d8d8; border-bottom: 2px solid #aaa; font: 400 26px/54px Arial, sans-serif; padding-left: 18px; color: #333; } #feio h1 { font: 700 68px/1.05 "Times New Roman", Tinos, serif; text-align: center; margin: 36px 20px 18px; color: #0000cc; } #feio p { font-size: 36px; text-align: center; line-height: 1.4; } #feio a { color: #0000ee; text-decoration: underline; }
- .cli { position: absolute; inset: 0; perspective: 1700px; overflow: hidden; z-index: 14; } .cli .nome { position: absolute; left: 60px; right: 40px; top: 250px; font: 800 168px/0.9 "Inter Tight"; letter-spacing: -0.05em; } .cli .tipo { position: absolute; left: 66px; font: 600 50px/1 "Inter Tight"; letter-spacing: -0.02em; }
+ #palco { background: #f1eee6; color: #111; } .papel { background: #f1eee6; }
+ #pov { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 134px; z-index: 12; } #pov span { display: inline-block; }
+ .feio { position: absolute; width: 820px; height: 640px; background: #fff; border: 2px solid #999; box-shadow: 0 20px 50px rgba(0,0,0,.16); font-family: "Times New Roman", Tinos, serif; color: #111; overflow: hidden; }
+ .feio .bar { height: 54px; background: #d8d8d8; border-bottom: 2px solid #aaa; font: 400 26px/54px Arial, sans-serif; padding-left: 18px; color: #333; } .feio .bar i { position: absolute; right: 0; top: 0; width: 62px; height: 54px; background: #c75050; color: #fff; font: 700 30px/52px Arial, sans-serif; text-align: center; }
+ .feio h1 { font: 700 68px/1.05 "Times New Roman", Tinos, serif; text-align: center; margin: 26px 20px 14px; color: #0000cc; } .feio p { font-size: 34px; text-align: center; line-height: 1.35; } .feio a { color: #0000ee; text-decoration: underline; }
+ .feio .foto { position: absolute; left: 60px; bottom: 34px; width: 250px; height: 170px; border: 2px solid #aaa; background: #eee; font: 400 24px/1.2 Arial, sans-serif; color: #777; padding: 14px; } .feio .faixa { position: absolute; right: 50px; bottom: 60px; width: 400px; height: 110px; background: #ffff00; border: 4px double #f00; color: #f00; font: 700 42px/100px "Times New Roman", Tinos, serif; text-align: center; }
+ /* a ordem em que o cliente conhece a empresa */
+ .li { position: absolute; left: 0; right: 0; height: 330px; border-top: 6px solid #111; padding: 0 60px; display: flex; align-items: center; gap: 44px; background: #f1eee6; } .li > b { font: 800 210px/1 "Inter Tight"; letter-spacing: -0.07em; width: 200px; flex: none; } .li > span { font: 800 104px/0.95 "Inter Tight"; letter-spacing: -0.045em; } #l1 { align-items: flex-start; padding-top: 58px; } #l1 > span { width: 440px; } .li .mini { position: absolute; left: 130px; top: 300px; width: 820px; height: 640px; transform-origin: 0 0; } .li .mini .feio { left: 0; top: 0; }
+ /* 50 milésimos */
+ #c3 { background: #000; color: #fff; } #c3 .t0 { position: absolute; left: 60px; right: 40px; top: 560px; font-size: 200px; } #n50 { position: absolute; left: 0; right: 0; top: 400px; text-align: center; font: 800 430px/0.95 "Inter Tight"; letter-spacing: -0.07em; color: #ffcc00; font-variant-numeric: tabular-nums; } #n50s { position: absolute; left: 60px; right: 60px; top: 900px; text-align: center; font: 700 92px/1 "Inter Tight"; letter-spacing: -0.04em; } #n50f { position: absolute; left: 90px; right: 90px; top: 1040px; text-align: center; font: 500 40px/1.3 "Inter Tight"; color: #a8a8a8; }
+ #flash { position: absolute; inset: 0; background: #fff; display: grid; place-items: center; } #flash .feio { position: relative; transform: scale(1.28); }
+ #olho { position: absolute; inset: 0; width: 100%; height: 100%; }
+ /* largado */
+ #t4 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 128px; } #ig { position: absolute; left: 60px; right: 20px; top: 1160px; font-size: 108px; } #ig em { font-style: normal; color: #d2261d; }
+ #ptr { position: absolute; width: 110px; left: 0; top: 0; z-index: 14; }
+ #c5 { background: #ffcc00; } #c5 .h { position: absolute; left: 56px; right: 20px; top: 360px; font-size: 178px; line-height: 0.98; }
+ /* site de verdade, montado em cima da página da Randi */
+ #c6 { background: #161616; color: #fff; } #t6 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 128px; } #t6 span { display: inline-block; } #nav6 { position: absolute; left: 40px; top: 560px; width: 1000px; height: 690px; background: #fff; overflow: hidden; } #nav6 .bar { height: 65px; background: #2a2a2a; color: #cfcfcf; font: 500 28px/65px "Inter Tight"; padding-left: 26px; } #pg { position: absolute; left: 0; top: 65px; width: 1440px; height: 900px; transform-origin: 0 0; transform: scale(.6944); background: #fbfaf7; } #pg img { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; } #pg svg { position: absolute; inset: 0; } #verde { position: absolute; left: 200px; top: 157px; width: 435px; height: 648px; border-radius: 22px 0 0 22px; }
+ #rot6 { position: absolute; left: 60px; top: 1262px; font: 700 64px/1 "Inter Tight"; letter-spacing: -0.03em; color: #ffcc00; }
+ #risco { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+ .cli { position: absolute; inset: 0; perspective: 1700px; overflow: hidden; } .cli .nome { position: absolute; left: 60px; right: 40px; top: 250px; font: 800 168px/0.9 "Inter Tight"; letter-spacing: -0.05em; } .cli .tipo { position: absolute; left: 66px; font: 600 50px/1 "Inter Tight"; letter-spacing: -0.02em; }
  .mundo { position: absolute; left: 540px; top: 1130px; width: 0; height: 0; transform-style: preserve-3d; } .tl { position: absolute; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.38); } .tl img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; } .tl.m { border-radius: 46px; border: 12px solid #0c0c0c; background: #0c0c0c; }
  #e { background: #0a0e1a; color: #ffd800; } #r { background: #0e3320; color: #f3e3bd; } #hu { background: #ff6a13; color: #160b04; }
- #fim { background: #f1eee6; z-index: 20; } #fim .h { position: absolute; left: 60px; right: 40px; top: 640px; font-size: 210px; }
- #fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 40; }
+ /* trabalho sério, passo a passo */
+ #c8 { background: #f1eee6; } #t8 { position: absolute; left: 60px; top: 236px; font-size: 128px; } .ps { position: absolute; left: 150px; right: 56px; height: 200px; display: flex; align-items: center; justify-content: space-between; font: 800 136px/1 "Inter Tight"; letter-spacing: -0.05em; } .ps svg { width: 230px; height: 170px; overflow: visible; } .ps svg * { fill: none; stroke: #111; stroke-width: 9; stroke-linejoin: miter; } .ps svg .a { fill: #ffcc00; stroke: #111; } #tr8 { position: absolute; left: 60px; top: 440px; width: 34px; height: 860px; background: #111; transform-origin: 0 0; } .no { position: absolute; left: 46px; width: 62px; height: 62px; background: #ffcc00; border: 8px solid #111; }
 </style></head><body><div id="palco">
- <div class="h" id="pov">POV: você pediu “só um sitezinho”.</div>
- <div id="feio"><div class="bar">meu site</div><h1>Bem vindo ao nosso site</h1><p>Site em construção<br>Você é o visitante número <b>00012</b><br><a>clique aqui</a> para falar com a gente</p></div>
+ <div class="cheio papel" id="c1"><div class="h" id="pov">“Faz só um sitezinho pra mim?”</div></div>
+ <div class="cheio papel" id="c2">
+  <div class="li" id="l1" style="top:240px"><b>1º</b><span>Vê o seu site</span><div class="mini"></div></div>
+  <div class="li" id="l2" style="top:570px"><b>2º</b><span>Pergunta o preço</span></div>
+  <div class="li" id="l3" style="top:900px;border-bottom:6px solid #111"><b>3º</b><span>Fala com você</span></div></div>
+ <div class="cheio" id="c3"><div class="h t0">Ele julga rápido.</div><div id="n50">0,05</div><div id="n50s">segundo</div><div id="n50f">é o tempo para julgar o visual de um site.<br>Universidade Carleton, Canadá, 2006</div><div id="flash"></div>
+  <svg id="olho" viewBox="0 0 1080 1920"><path id="o1" fill="#f1eee6"/><path id="o2" fill="#f1eee6"/></svg></div>
+ <div class="cheio papel" id="c4"><div class="h" id="t4">Site largado</div><div id="j4"></div><div class="h" id="ig">= <em>serviço largado?</em></div><div id="ptr"></div></div>
+ <div class="cheio" id="c5"><div class="h"><div class="ln"><span>A imagem</span></div><div class="ln"><span>da empresa</span></div><div class="ln"><span>fala antes</span></div><div class="ln"><span>de você.</span></div></div></div>
+ <div class="cheio" id="c6"><div class="h" id="t6"><div class="ln"><span>Site de verdade,</span></div><div class="ln"><span style="color:#ffcc00">do zero.</span></div></div>
+  <div id="nav6"><div class="bar">suaempresa.com.br</div><div id="pg"><svg viewBox="0 0 1440 900" fill="none" stroke="#9aa0a6" stroke-width="5" stroke-dasharray="16 12" id="arame"><rect x="180" y="16" width="200" height="44"/><rect x="540" y="22" width="480" height="30"/><rect x="1155" y="16" width="114" height="40"/><rect x="200" y="157" width="1038" height="648"/><path d="M635 157V805M635 157L1238 805M1238 157L635 805"/><rect x="250" y="365" width="330" height="265"/></svg><div id="verde" style="background:#123c22"></div><img id="im1" src="../fotos/randi-d0.jpg" style="clip-path:inset(157px 202px 95px 635px)"><img id="im2" src="../fotos/randi-d0.jpg"></div></div><div id="rot6"></div><div id="p6" style="position:absolute;width:110px;left:0;top:0"></div></div>
+ <div class="cheio papel" id="c6a" style="background:#161616"><div id="j6"></div><svg id="risco" viewBox="0 0 1080 1920"><path d="M-80 1420L1160 380" stroke="#ffcc00" stroke-width="120"/></svg></div>
  <div class="cli" id="e"><div class="nome">Estação Fitness</div><div class="tipo" style="top:570px;color:#fff">Academia, em Curitiba</div><div class="mundo"></div></div>
  <div class="cli" id="r"><div class="nome">Randi Barbearia</div><div class="tipo" style="top:570px;color:#d9a441">Barbearia, em Curitiba</div><div class="mundo"></div></div>
  <div class="cli" id="hu"><div class="nome">Hudema</div><div class="tipo" style="top:420px">Loja oficial de arrancada</div><div class="mundo"></div></div>
- <div class="cheio" id="fim"><div class="h">Site zinho?</div></div>
- <svg id="fx"><polygon id="p1"/><polygon id="p2"/></svg>
+ <div class="cheio" id="c8"><div class="h" id="t8">É trabalho sério.</div><div id="tr8"></div>
+  <div class="no" id="n0" style="top:496px"></div><div class="ps" id="s0" style="top:426px">Entende.<svg viewBox="0 0 230 170"><path pathLength="1" d="M5 5H225V130H110L70 165V130H5Z"/><path pathLength="1" d="M45 48H185M45 88H140"/></svg></div>
+  <div class="no" id="n1" style="top:712px"></div><div class="ps" id="s1" style="top:642px">Projeta.<svg viewBox="0 0 230 170"><path pathLength="1" d="M5 5H225V165H5Z"/><path pathLength="1" d="M5 40H225M100 40V165"/></svg></div>
+  <div class="no" id="n2" style="top:928px"></div><div class="ps" id="s2" style="top:858px">Testa.<svg viewBox="0 0 230 170"><path pathLength="1" d="M5 25H150V135H5Z"/><path pathLength="1" d="M165 5H225V165H165Z"/><path pathLength="1" d="M40 82L70 110L118 52" style="stroke:#0f9d63;stroke-width:16"/></svg></div>
+  <div class="no" id="n3" style="top:1144px"></div><div class="ps" id="s3" style="top:1074px">Fica junto.<svg viewBox="0 0 230 170" style="width:180px"><path pathLength="1" d="M20 130A85 72 0 1 1 115 160"/><path pathLength="1" d="M112 128L112 160L150 160" style="opacity:0"/><path pathLength="1" d="M75 88L108 118L165 52" style="stroke-width:16"/></svg></div></div>
 </div><script src="../lib/gsap.min.js"></script><script src="../lib/palavra.js"></script><script src="../lib/kit.js"></script><script>
-Filme({ duracao: 15.6, trilha: "motor", volume: 0.62, entraTrilha: 1.62, montar(tl, f) {
-  window.__capa = 5.25;
+Filme({ trilha: "motor", volume: 0.5, montar(tl, f) {
+  const FEIO = (solto = "") => `<div class="feio" ${solto}><div class="bar">meu site<i>X</i></div><h1 class="pc">Bem vindo ao nosso site</h1><p class="pc">Site em construção<br>Você é o visitante número <b>00012</b><br><a>clique aqui</a> para falar com a gente</p><div class="foto pc">imagem não encontrada</div><div class="faixa pc">PROMOÇÃO!!!</div></div>`;
+  const T = f.roteiro(0.1, [["st1", 0.4], ["st2", 0.3], ["st3", 0.35], ["st4", 0.35], ["st5", 0.35], ["st6", 0.35], ["st7", 0.4], ["st8", 0.35], ["st9", 0.45]]), em = f.em;
+  f.legendas({ sem: ["st1", "st5", "st9"] });
+
+  // 1. o pedido e o sitezinho se montando torto
+  $("#c1").insertAdjacentHTML("beforeend", FEIO('style="left:130px;top:690px"')); $("#pov").innerHTML = $("#pov").textContent.split(" ").map((w) => `<span>${w}</span>`).join(" ");
+  $$("#pov span").forEach((w, i) => { if (i) tl.fromTo(w, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, T.st1.i + VOZ.st1.palavras[i][1] - 0.05); });
+  $$("#c1 .pc").forEach((p, i) => { const t = 0.12 + i * 0.36; tl.fromTo(p, { autoAlpha: 0, y: -90, rotation: i % 2 ? 9 : -8 }, { autoAlpha: 1, y: 0, rotation: [0, 0, -4, 3][i], duration: 0.3, ease: "bounce.out" }, t); f.som("pop", t + 0.12, 0.45, 0.7 + i * 0.12); });
+  tl.fromTo("#c1 .feio", { rotation: -2 }, { rotation: 1.3, duration: 2.2, ease: "sine.inOut" }, 0);
+
+  // 2. a ordem: site, preço, conversa
+  const B = T.st2.i - 0.12; $("#c2 .mini").innerHTML = FEIO(); f.corta(B, "#c2", 0); tl.set("#c1", { autoAlpha: 0 }, B + 0.01);
+  const linha = (id, t, de = 1) => { tl.fromTo(id, { autoAlpha: 0, x: 1100 * de }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "expo.out" }, t); f.som("vup", t, 0.45); };
+  linha("#l1", B); tl.fromTo("#l1", { backgroundColor: "#f1eee6" }, { backgroundColor: "#ffcc00", duration: 0.12 }, em("st2", "primeira")).fromTo("#l1 b", { scale: 1 }, { scale: 1.18, duration: 0.1, yoyo: true, repeat: 1 }, em("st2", "primeira")); f.som("toctoc", em("st2", "primeira"), 0.5);
+  linha("#l3", em("st2", "Antes de falar") - 0.1, -1); linha("#l2", em("st2", "antes de saber") - 0.1);
+  tl.set("#l1", { height: 990 }, 0).fromTo("#l1 .mini", { rotation: 3, y: 60 }, { rotation: -2, y: 0, duration: 2.4, ease: "power2.out" }, B).to("#l1", { height: 330, duration: 0.45, ease: "power3.inOut" }, em("st2", "Antes de falar") - 0.3).to("#l1 .mini", { left: 742, top: 54, scale: 0.34, rotation: 4, duration: 0.45, ease: "power3.inOut" }, em("st2", "Antes de falar") - 0.3);
+  tl.to("#l2 b, #l2 span, #l3 b, #l3 span", { opacity: 0.32, duration: 0.25 }, T.st2.f - 0.25);
+
+  // 3. cinquenta milésimos e a piscada
+  const C = T.st3.i - 0.1; f.corta(C, "#c3", 0.9); $("#flash").innerHTML = FEIO();
+  tl.set("#n50, #n50s, #n50f, #flash", { autoAlpha: 0 }, 0).fromTo("#c3 .t0", { scale: 1.12, transformOrigin: "0 50%" }, { scale: 1, duration: 0.4, ease: "expo.out" }, C);
+  const N = em("st3", "cinquenta"), Me = em("st3", "Um estudo") - 0.06, rn = acaso(9); tl.set("#c3 .t0", { autoAlpha: 0 }, Me).set("#n50", { autoAlpha: 1, color: "#fff" }, Me).set("#n50s", { autoAlpha: 1 }, Me).set("#n50, #n50s", { autoAlpha: 0 }, N - 0.32).set("#n50", { color: "#ffcc00" }, N - 0.2);
+  const giro = Array.from({ length: 60 }, () => "0," + String(10 + Math.floor(rn() * 89))); f.quadro((t) => { $("#n50").textContent = t < N - 0.3 ? giro[Math.floor(t * 15) % 60] : "0,05"; $("#n50s").textContent = t < N - 0.3 ? "de segundo?" : "segundo"; }); for (let t = Me; t < N - 0.35; t += 0.134) f.som("tecla", t, 0.4, 1.1);
+  tl.set("#c3 .t0", { autoAlpha: 0 }, N - 0.34).set("#flash", { autoAlpha: 1 }, N - 0.3).set("#flash", { autoAlpha: 0 }, N - 0.23).set("#n50", { autoAlpha: 1 }, N).fromTo("#n50", { scale: 1.3 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, N).fromTo("#n50s", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.3 }, em("st3", "milésimos")).fromTo("#n50f", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, em("st3", "de segundo") + 0.1);
+  f.som("clique", N - 0.3, 0.9); f.som("baque", N, 0.8);
+  const P = em("st3", "piscada") - 0.05; // pálpebras
+  f.quadro((t) => { const d = t - P, k = d < 0 || d > 0.44 ? 0 : d < 0.13 ? d / 0.13 : d < 0.2 ? 1 : 1 - (d - 0.2) / 0.24, y = 960 * k, c = 420 * k; $("#o1").setAttribute("d", `M0 -10H1080V${y - c * 0.35}Q540 ${y + c * 0.35} 0 ${y - c * 0.35}Z`); $("#o2").setAttribute("d", `M0 1930H1080V${1920 - y + c * 0.35}Q540 ${1920 - y - c * 0.35} 0 ${1920 - y + c * 0.35}Z`); $("#olho").style.visibility = k ? "visible" : "hidden"; });
+  f.som("toctoc", P + 0.1, 0.5, 0.7);
+
+  // 4. largado: as peças caem, o cliente fecha
+  const E = T.st4.i - 0.12; $("#j4").innerHTML = FEIO('id="f4" style="left:130px;top:430px"'); $("#ptr").innerHTML = SETA; f.fita(E, "#c4", "#111", "#ffcc00", 0.45);
+  const La = em("st4", "largado"); $$("#f4 .pc").forEach((p, i) => { tl.to(p, { rotation: [-7, 5, 24, -16][i], y: [14, 26, 60, 44][i], x: [-14, 10, 20, -16][i], duration: 0.35, ease: "bounce.out" }, La + i * 0.09); f.som("toctoc", La + 0.1 + i * 0.09, 0.4, 0.8 + i * 0.1); }); tl.to("#f4", { rotation: -4, duration: 0.4, ease: "back.out(3)" }, La + 0.1);
+  tl.fromTo("#ig", { autoAlpha: 0, x: -120 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "expo.out" }, em("st4", "seu serviço")); f.som("erro", em("st4", "também"), 0.35);
+  const X = em("st4", "embora"); tl.set("#ptr", { autoAlpha: 0 }, 0).set("#ptr", { autoAlpha: 1 }, X - 0.62).fromTo("#ptr", { x: 700, y: 1500 }, { x: 893, y: 412, duration: 0.55, ease: "power3.inOut" }, X - 0.62).to("#ptr", { scale: 0.8, duration: 0.06, yoyo: true, repeat: 1 }, X - 0.03).to("#f4", { scale: 0, rotation: 6, duration: 0.24, ease: "back.in(1.6)" }, X + 0.08).to("#ig, #ptr", { autoAlpha: 0, duration: 0.12 }, X + 0.16);
+  f.som("clique", X - 0.01, 0.9); f.som("vup", X + 0.1, 0.5, 0.7); tl.set("#t4", { autoAlpha: 0 }, X + 0.2);
+  $("#c4").insertAdjacentHTML("beforeend", '<div class="h" id="foi" style="position:absolute;left:60px;right:40px;top:640px;font-size:210px">Foi embora.</div>'); tl.fromTo("#foi", { autoAlpha: 0, scale: 0.9, transformOrigin: "0 50%" }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "expo.out" }, X + 0.3);
+
+  // 5. a frase
+  const G = T.st5.i - 0.1; f.corta(G, "#c5", 0.9); [["#c5 .ln:nth-child(1) span", G + 0.04], ["#c5 .ln:nth-child(2) span", em("st5", "da sua")], ["#c5 .ln:nth-child(3) span", em("st5", "fala")], ["#c5 .ln:nth-child(4) span", em("st5", "de você")]].forEach(([s, t]) => { tl.fromTo(s, { yPercent: 115 }, { yPercent: 0, duration: 0.3, ease: "expo.out" }, t - 0.05); f.som("toctoc", t, 0.35); });
+  tl.to("#c5 .h", { scale: 1.05, transformOrigin: "0 50%", duration: T.st6.i - G, ease: "none" }, G);
+
+  // 6. sem sitezinho: a fita risca e entra o site feito em cima da empresa
+  const H = T.st6.i - 0.12; $("#j6").innerHTML = FEIO('id="f6" style="left:130px;top:560px"'); f.fita(H, "#c6a", "#161616", "#fff", 0.45);
+  const S = em("st6", "sitezinho"), Lr = 1700; tl.set("#risco path", { strokeDasharray: Lr, strokeDashoffset: Lr }, 0).to("#risco path", { strokeDashoffset: 0, duration: 0.28, ease: "power3.in" }, S - 0.02).to("#f6", { rotation: 5, scale: 0.94, duration: 0.2 }, S + 0.24); f.som("vup", S - 0.02, 0.7); f.som("baque", S + 0.24, 0.8);
+  const V = em("st6", "Faz site") - 0.12; f.corta(V, "#c6", 0); tl.set("#c6a", { autoAlpha: 0 }, V).fromTo("#c6a", { y: 0 }, { y: 0, duration: 0.01 }, V);
+  tl.fromTo("#t6 .ln:nth-child(1) span", { yPercent: 115 }, { yPercent: 0, duration: 0.35, ease: "expo.out" }, V).fromTo("#t6 .ln:nth-child(2) span", { yPercent: 115 }, { yPercent: 0, duration: 0.35, ease: "expo.out" }, em("st6", "do zero") - 0.05)
+    .fromTo("#nav6", { y: 900 }, { y: 0, duration: 0.5, ease: "expo.out" }, V + 0.05).set("#verde, #im1, #im2, #rot6", { autoAlpha: 0 }, 0);
+  $$("#arame > *").forEach((e, i) => { tl.set(e, { autoAlpha: 0 }, 0).set(e, { autoAlpha: 1 }, V + 0.5 + i * 0.36); f.som("tecla", V + 0.5 + i * 0.36, 0.5, 0.9 + i * 0.05); });
+  const rot = (t, x) => tl.set("#rot6", { autoAlpha: 0, textContent: x }, t).fromTo("#rot6", { x: -60 }, { autoAlpha: 1, x: 0, duration: 0.22, immediateRender: false }, t);
+  const cor = em("st6", "a sua cor"), ft = em("st6", "as suas fotos"), jt = em("st6", "o seu jeito");
+  ["#c0392b", "#1f4fd8", "#e08a00", "#123c22"].forEach((c, i) => tl.set("#verde", { autoAlpha: 1, backgroundColor: c }, cor + i * 0.13)); f.som("pop", cor, 0.5); f.som("pop", cor + 0.13, 0.5, 1.15); f.som("pop", cor + 0.26, 0.5, 1.3); f.som("baque", cor + 0.39, 0.4);
+  tl.set("#im1", { autoAlpha: 1 }, ft).fromTo("#im1", { clipPath: "inset(157px 1238px 95px 635px)" }, { clipPath: "inset(157px 202px 95px 635px)", duration: 0.32, ease: "power3.inOut" }, ft); f.som("vup", ft, 0.5);
+  tl.set("#im2", { autoAlpha: 1 }, jt).fromTo("#im2", { clipPath: "inset(0px 0px 900px 0px)" }, { clipPath: "inset(0px 0px 0px 0px)", duration: 0.35, ease: "power2.inOut" }, jt).set("#arame", { autoAlpha: 0 }, jt + 0.35); $("#p6").innerHTML = SETA;
+  tl.set("#p6", { autoAlpha: 0 }, 0).fromTo("#p6", { autoAlpha: 1, x: 980, y: 1300 }, { x: 868, y: 640, duration: 0.42, ease: "power3.inOut", immediateRender: false }, jt + 0.2).set("#p6", { autoAlpha: 1 }, jt + 0.2).to("#p6", { scale: 0.78, duration: 0.06, yoyo: true, repeat: 1 }, jt + 0.66).to("#nav6", { scale: 1.9, transformOrigin: "84% 14%", duration: 0.5, ease: "power3.inOut" }, jt + 0.72).to("#p6", { x: 850, y: 650, scale: 1.4, duration: 0.5, ease: "power3.inOut" }, jt + 0.72); f.som("clique", jt + 0.68, 0.9); f.som("plim", jt + 0.74, 0.4);
+  rot(cor - 0.02, "A sua cor"); rot(ft - 0.02, "As suas fotos"); rot(jt - 0.02, "O seu jeito de vender");
+  tl.to("#rot6", { autoAlpha: 0, duration: 0.12 }, jt + 0.7);
+
+  // 7. os clientes, cada um no seu mundo
   const tela = (m, img, x, y, z, w, ry, rx = 0, rz = 0) => { const h = m ? w * 2.164 : w * 0.625, e = document.createElement("div"); e.className = "tl" + (m ? " m" : ""); Object.assign(e.style, { width: w + "px", height: h + "px", left: -w / 2 + "px", top: -h / 2 + "px", transform: `translate3d(${x}px,${y}px,${z}px) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${rz}deg)` }); e.innerHTML = `<img src="../fotos/${img}">`; return e; };
   const poe = (id, l) => l.forEach((a) => $(`#${id} .mundo`).append(tela(...a)));
   poe("e", [[0, "estacao-d1.jpg", -60, 20, 0, 940, 14], [1, "estacao-m0.jpg", 330, 190, 330, 330, -16], [0, "estacao-d2.jpg", 330, -330, -700, 1000, -18], [1, "estacao-m2.jpg", -430, 330, -300, 330, 22], [0, "estacao-d0.jpg", -380, 560, -1100, 1100, 20]]);
   poe("r", [[0, "randi-d0.jpg", 40, 0, 0, 960, -14], [1, "randi-m0.jpg", -340, 200, 330, 340, 18], [0, "randi-d3.jpg", -330, -330, -700, 1000, 20], [1, "randi-m3.jpg", 420, 330, -280, 340, -22], [0, "randi-d1.jpg", 420, 560, -1100, 1100, -18]]);
   poe("hu", [[0, "hudema-d0.webp", 0, 0, 120, 1010, 12, 4, -3], [0, "hudema-d0.webp", -420, -470, -900, 1000, 26, 0, 4], [0, "hudema-d0.webp", 430, 560, -900, 1000, -26, 0, -4]]);
-  // a fita troca o mundo de cada cliente
-  const F = [["#e", 1.62, "#ffd800"], ["#r", 4.05, "#d9a441"], ["#hu", 6.4, "#160b04"], ["#fim", 8.35, "#ffcc00"]], band = (a, b) => `${a - 1920},0 ${b - 1920},0 ${b},1920 ${a},1920`;
-  F.forEach(([s, t]) => { tl.set(s, { autoAlpha: 0 }, 0).set(s, { autoAlpha: 1 }, t); f.som("vuush", t - 0.08, 0.55); });
-  f.quadro((t) => { let on = false; for (const [s, a, cor] of F) { const el = $(s), k = Math.max(0, Math.min(1, (t - a) / 0.55)); if (t < a) continue; if (k >= 1) { el.style.clipPath = "none"; continue; } on = true; const e = k * k * (3 - 2 * k), c = -460 + e * 3500; el.style.clipPath = `polygon(-9000px 0,${c - 1920}px 0,${c}px 1920px,-9000px 1920px)`; $("#p1").setAttribute("points", band(c - 2, c + 330)); $("#p1").setAttribute("fill", cor); $("#p2").setAttribute("points", band(c + 380, c + 410)); $("#p2").setAttribute("fill", "#fff"); } $("#fx").style.visibility = on ? "visible" : "hidden"; });
-  // abertura: o sitezinho, o clique e o tranco
-  tl.fromTo("#feio", { rotation: -1.5 }, { rotation: 1.2, duration: 1.4, ease: "sine.inOut" }, 0).to("#feio", { x: 14, duration: 0.05, repeat: 7, yoyo: true }, 1.15).to("#feio", { y: 1500, rotation: 34, duration: 0.42, ease: "power3.in" }, 1.5);
-  f.som("clique", 0.55, 0.7); f.som("clique", 0.78, 0.7); f.som("erro", 1.1, 0.35); f.som("sobe", 0.35, 0.4);
-  const voo = (id, a, b, de, ate) => { const m = $(`#${id} .mundo`); tl.fromTo(m, de, { ...ate, duration: b - a + 0.55, ease: "power1.out", immediateRender: false }, a); const l = letras(`#${id} .nome`); tl.fromTo(l, { yPercent: 70, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.4, ease: "expo.out", stagger: 0.018, immediateRender: false }, a + 0.28).fromTo(`#${id} .tipo`, { autoAlpha: 0, x: -50 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, a + 0.62); };
-  voo("e", 1.62, 4.05, { z: -900, rotationY: -46, rotationX: 10, x: 260 }, { z: 60, rotationY: 13, rotationX: -3, x: 0 });
-  voo("r", 4.05, 6.4, { z: -900, rotationY: 46, rotationX: 10, x: -260 }, { z: 60, rotationY: -13, rotationX: -3, x: 0 });
-  voo("hu", 6.4, 8.35, { z: -1300, rotationZ: 16, rotationY: -20 }, { z: 60, rotationZ: 0, rotationY: 8 });
-  f.som("baque", 1.95, 0.5); f.som("baque", 4.4, 0.5); f.som("baque", 6.75, 0.5);
-  const h = $("#fim .h"); h.innerHTML = "Sitezinho?".split("").map((c) => `<span class="z" style="display:inline-block">${c}</span>`).join("");
-  tl.fromTo("#fim .z", { yPercent: 90, autoAlpha: 0, rotation: 12 }, { yPercent: 0, autoAlpha: 1, rotation: 0, duration: 0.45, ease: "back.out(2)", stagger: 0.03 }, 8.7).to("#fim .z", { y: -30, duration: 0.12, stagger: 0.03, yoyo: true, repeat: 1 }, 9.7);
-  for (let i = 0; i < 9; i++) f.som("pop", 8.72 + i * 0.045, 0.3, 0.8 + i * 0.08);
-  f.fecho(10.95);
+  const t1 = T.st7.i - 0.2, t2 = em("st7", "Barbearia com") - 0.25, t3 = em("st7", "Loja de") - 0.25, t4 = T.st8.i - 0.15;
+  f.fita(t1, "#e", "#ffd800"); f.fita(t2, "#r", "#d9a441"); f.fita(t3, "#hu", "#160b04"); tl.set("#c6", { autoAlpha: 0 }, t1 + 0.6);
+  const voo = (id, a, b, de, ate) => { const m = $(`#${id} .mundo`); tl.fromTo(m, de, { ...ate, duration: b - a + 0.55, ease: "power1.out", immediateRender: false }, a); const l = letras(`#${id} .nome`); tl.fromTo(l, { yPercent: 70, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.4, ease: "expo.out", stagger: 0.018, immediateRender: false }, a + 0.24).fromTo(`#${id} .tipo`, { autoAlpha: 0, x: -50 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, a + 0.5); f.som("baque", a + 0.33, 0.45); };
+  voo("e", t1, t2, { z: -900, rotationY: -46, rotationX: 10, x: 260 }, { z: 60, rotationY: 13, rotationX: -3, x: 0 });
+  voo("r", t2, t3, { z: -900, rotationY: 46, rotationX: 10, x: -260 }, { z: 60, rotationY: -13, rotationX: -3, x: 0 });
+  voo("hu", t3, t4, { z: -1300, rotationZ: 16, rotationY: -20 }, { z: 60, rotationZ: 0, rotationY: 8 });
+  tl.set("#e", { autoAlpha: 0 }, t2 + 0.6).set("#r", { autoAlpha: 0 }, t3 + 0.6);
+
+  // 8. trabalho sério
+  f.fita(t4, "#c8", "#ffcc00", "#111"); tl.set("#hu", { autoAlpha: 0 }, t4 + 0.6);
+  const ps = [em("st8", "entende"), em("st8", "projeta"), em("st8", "testa"), em("st8", "continua junto")]; tl.fromTo("#tr8", { scaleY: 0 }, { scaleY: 0.12, duration: 0.3 }, t4 + 0.4);
+  ps.forEach((t, i) => { tl.to("#tr8", { scaleY: [0.12, 0.37, 0.62, 0.87][i] + (i === 3 ? 0.13 : 0), duration: 0.25, ease: "power2.inOut" }, t - 0.12).fromTo(`#n${i}`, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, t).set(`#s${i}`, { autoAlpha: 0 }, 0).fromTo(`#s${i}`, { autoAlpha: 0, x: 90 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "expo.out" }, t - 0.03).fromTo(`#s${i} svg path`, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, stagger: 0.12, ease: "power2.inOut" }, t + 0.08); f.som("toctoc", t, 0.45, 0.9 + i * 0.1); });
+
+  // 9. chamada e assinatura
+  f.chamada(T.st9.i - 0.12, { linhas: ["Um site à", "altura da sua", "empresa."], corpo: 168, tLink: em("st9", "Chama") - 0.05, fita: ["#ffcc00", "#fff"] });
+  const Z = T.st9.f + 0.45; f.fecho(Z); f.trilha(T.st2.i - 0.1); f.fim(Z + 4.75); window.__capa = T.st1.f + 0.2;
 } });
 </script></body></html>

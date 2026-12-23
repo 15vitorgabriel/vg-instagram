@@ -1,72 +1,89 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/kit.css">
-<!-- Suspense: uma barra que trava em 99%. O gancho é a espera. Fundo branco, uma barra e nada mais. -->
+<!-- Suspense: uma barra que trava em 99%. O gancho é a espera; depois, por que o cliente vai embora, o que pesa num site e como a VG faz. A barra volta no final e enche de uma vez. -->
 <style>
  #palco { background: #fff; color: #111; }
- #desafio { position: absolute; left: 70px; right: 70px; top: 290px; font-size: 92px; }
- #carga { position: absolute; left: 70px; right: 70px; top: 790px; }
- #num { font: 800 330px/0.9 "Inter Tight"; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
- #trilho { height: 74px; border: 7px solid #111; margin-top: 34px; padding: 8px; } #cheia { height: 100%; width: 100%; background: #111; transform-origin: 0 50%; }
- #lg { margin-top: 26px; font: 500 42px/1 "Inter Tight"; color: #6a6a6a; }
- #c2 { background: #000; color: #fff; } #sete { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font: 800 900px/0.86 "Inter Tight"; letter-spacing: -0.06em; color: #ffcc00; }
- #seg { position: absolute; left: 0; right: 0; top: 1130px; text-align: center; font-size: 150px; }
- #sub { position: absolute; left: 90px; right: 90px; top: 1300px; text-align: center; font: 500 50px/1.2 "Inter Tight"; color: #b5b5b5; }
- #c3 { background: #e9e9e6; } #tit3 { position: absolute; left: 70px; right: 70px; top: 240px; font-size: 128px; color: #111; }
- #cel { position: absolute; left: 50%; top: 520px; width: 560px; height: 1180px; margin-left: -280px; border-radius: 74px; background: #111; padding: 16px; zoom: 1.22; } #tela { position: relative; width: 100%; height: 100%; border-radius: 60px; overflow: hidden; background: #fff; }
- .pg { position: absolute; inset: 0; } #url { position: absolute; left: 24px; right: 24px; top: 66px; height: 62px; border-radius: 14px; background: #ececea; font: 500 26px/62px "Inter Tight"; padding: 0 22px; color: #444; z-index: 3; }
- #cron { position: absolute; left: 0; right: 0; top: 440px; text-align: center; font: 700 150px/1 "Inter Tight"; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: #111; }
- #cronl { position: absolute; left: 0; right: 0; top: 610px; text-align: center; font: 500 30px/1 "Inter Tight"; color: #8a8a8a; }
- #fio { position: absolute; left: 0; top: 140px; height: 6px; width: 100%; background: #2f6bff; transform-origin: 0 50%; }
- .res { position: absolute; left: 26px; right: 26px; height: 190px; border-bottom: 2px solid #ececea; } .res small { display: block; font: 500 23px/1 "Inter Tight"; color: #5f6368; } .res b { display: block; margin: 14px 0 16px; font: 600 35px/1.1 "Inter Tight"; color: #1a3fb8; } .res i { display: block; height: 15px; background: #e3e3e0; margin-bottom: 11px; }
- #conc { background: #0f7a4b; color: #fff; } #conc .t { position: absolute; left: 34px; right: 34px; top: 200px; font: 800 74px/0.98 "Inter Tight"; letter-spacing: -0.04em; } #conc .b { position: absolute; left: 34px; top: 470px; padding: 24px 34px; background: #fff; color: #0f7a4b; font: 700 32px/1 "Inter Tight"; } #conc .f { position: absolute; left: 0; right: 0; bottom: 0; height: 430px; background: #0b5c38; }
- #dedo { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: rgba(20,20,20,.28); border: 4px solid rgba(20,20,20,.5); z-index: 8; }
- #fonte { position: absolute; left: 70px; right: 70px; top: 400px; font: 500 40px/1.2 "Inter Tight"; color: #5b5b58; }
- #c4 { background: #ffcc00; color: #111; } #c4 .h { position: absolute; left: 70px; right: 60px; top: 560px; font-size: 172px; }
+ #c1 { background: #fff; } #desafio { position: absolute; left: 70px; right: 70px; top: 262px; font-size: 104px; }
+ #carga { position: absolute; left: 70px; right: 70px; top: 720px; } .num { font: 800 330px/0.9 "Inter Tight"; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+ .trilho { height: 74px; border: 7px solid currentColor; margin-top: 34px; padding: 8px; } .trilho i { display: block; height: 100%; width: 100%; background: currentColor; transform-origin: 0 50%; }
+ #c2 { background: #000; color: #fff; } #nao { position: absolute; left: 60px; right: 30px; top: 500px; font-size: 250px; } #sete { position: absolute; left: 0; right: 0; top: 270px; text-align: center; font: 800 860px/0.86 "Inter Tight"; letter-spacing: -0.06em; color: #ffcc00; } #seg { position: absolute; left: 0; right: 0; top: 1060px; text-align: center; font-size: 170px; }
+ /* quem fica e quem vai */
+ #c3 { background: #161616; color: #fff; } #t3 { position: absolute; left: 60px; right: 30px; top: 236px; font-size: 128px; } #cron { position: absolute; right: 64px; top: 236px; font: 800 128px/1 "Inter Tight"; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: #ffcc00; }
+ #cem { position: absolute; left: 60px; top: 420px; width: 960px; height: 700px; } .cl { position: absolute; width: 48px; height: 74px; border: 6px solid #fff; border-radius: 10px; } .cl::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 6px; height: 5px; background: #fff; }
+ #p53 { position: absolute; left: 60px; top: 600px; font: 800 440px/0.9 "Inter Tight"; letter-spacing: -0.07em; color: #ffcc00; } #p53b { position: absolute; left: 66px; right: 40px; top: 1010px; font: 700 78px/1.02 "Inter Tight"; letter-spacing: -0.035em; } #p53f { position: absolute; left: 66px; top: 1200px; font: 500 38px/1.3 "Inter Tight"; color: #a5a5a5; }
+ /* o toque no próximo da lista */
+ #c4 { background: #e9e9e6; } #t4 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 128px; } .cel { position: absolute; left: 50%; top: 440px; width: 640px; height: 1400px; margin-left: -320px; border-radius: 84px; background: #111; padding: 18px; } .tela { position: relative; width: 100%; height: 100%; border-radius: 68px; overflow: hidden; background: #fff; }
+ .pg { position: absolute; inset: 0; background: #fff; } .url { position: absolute; left: 26px; right: 26px; top: 74px; height: 70px; border-radius: 14px; background: #ececea; font: 500 30px/70px "Inter Tight"; padding: 0 24px; color: #444; z-index: 3; }
+ .res { position: absolute; left: 30px; right: 30px; height: 216px; border-bottom: 2px solid #ececea; } .res small { display: block; font: 500 26px/1 "Inter Tight"; color: #5f6368; } .res b { display: block; margin: 16px 0 18px; font: 600 42px/1.1 "Inter Tight"; color: #1a3fb8; } .res i { display: block; height: 17px; background: #e3e3e0; margin-bottom: 12px; }
+ #conc { background: #0f7a4b; color: #fff; } #conc .t { position: absolute; left: 40px; right: 34px; top: 210px; font: 800 96px/0.98 "Inter Tight"; letter-spacing: -0.045em; } #conc .b { position: absolute; left: 40px; top: 560px; padding: 28px 38px; background: #fff; color: #0f7a4b; font: 700 42px/1 "Inter Tight"; }
+ #roda { position: absolute; left: 50%; top: 560px; width: 110px; height: 110px; margin-left: -55px; } #dedo { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: rgba(20,20,20,.28); border: 4px solid rgba(20,20,20,.5); z-index: 8; }
+ /* o peso */
+ #c5 { background: #ff5a36; color: #111; } #t5 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 128px; } .cx { position: absolute; background: #111; color: #fff; font: 700 54px/1 "Inter Tight"; letter-spacing: -0.03em; display: grid; place-items: center; border: 5px solid #111; } .cx img { width: 100%; height: 100%; object-fit: cover; } .cx.b { background: #fff; color: #111; } #base { position: absolute; left: 120px; right: 120px; height: 26px; top: 1310px; background: #111; }
+ /* do zero */
+ #c6 { background: #ffcc00; color: #111; } #t6 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 128px; } #carga2 { position: absolute; left: 60px; right: 60px; top: 560px; } #carga2 .num { font-size: 300px; } #c6 .cel { top: 540px; }
+ /* o teste */
+ #c7 { background: #fff; } .ps { position: absolute; inset: 0; } .ps .h { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 150px; } #chave { position: absolute; left: 60px; right: 60px; top: 700px; height: 260px; background: #111; color: #fff; font: 700 96px/260px "Inter Tight"; letter-spacing: -0.04em; padding-left: 56px; } #chave u { position: absolute; right: 50px; top: 70px; width: 230px; height: 120px; border: 8px solid #fff; } #chave s { position: absolute; right: 158px; top: 78px; width: 104px; height: 104px; background: #ffcc00; }
+ #barra7 { position: absolute; left: 60px; right: 60px; top: 720px; height: 180px; border: 8px solid #111; font: 600 76px/160px "Inter Tight"; letter-spacing: -0.03em; padding-left: 44px; } .cont { position: absolute; inset: 0; display: grid; place-items: center; font: 800 1050px/1 "Inter Tight"; letter-spacing: -0.06em; padding-bottom: 260px; }
 </style></head><body><div id="palco">
- <div class="cheio" id="c1"><div class="h" id="desafio">Duvido você esperar chegar em 100%.</div><div id="carga"><div id="num">0%</div><div id="trilho"><div id="cheia"></div></div><div id="lg">carregando</div></div></div>
- <div class="cheio" id="c2"><div id="sete">7</div><div class="h" id="seg">segundos.</div><div id="sub">por uma barra que nunca ia terminar</div></div>
- <div class="cheio" id="c3"><div class="h" id="tit3">Seu cliente não espera 3.</div><div id="cel"><div id="tela">
-   <div class="pg" id="g1"><div id="url">suaempresa.com.br</div><div id="fio"></div><div id="cron">0,0</div><div id="cronl">segundos olhando para o branco</div></div>
-   <div class="pg" id="g2" style="background:#fff"><div id="url">seu serviço perto de mim</div><div class="res" style="top:180px"><small>suaempresa.com.br</small><b style="color:#9b9b9b">Sua empresa</b><i></i><i style="width:70%"></i></div><div class="res" id="rc" style="top:404px"><small>concorrente.com.br</small><b>O concorrente</b><i></i><i style="width:80%"></i></div><div class="res" style="top:628px"><small>outro.com.br</small><b>Outra opção</b><i></i><i style="width:60%"></i></div></div>
-   <div class="pg" id="conc"><div class="t">Oi! Já abriu.</div><div class="b">Chamar agora</div><div class="f"></div></div>
-   <div id="dedo"></div></div></div></div>
- <div class="cheio" id="c4"><div class="h" id="f4">Site rápido segura quem chegou.</div></div>
+ <div class="cheio" id="c1"><div class="h" id="desafio">Duvido você esperar chegar em 100%.</div><div id="carga"><div class="num" id="num">0%</div><div class="trilho" id="trilho"><i id="cheia"></i></div></div></div>
+ <div class="cheio" id="c2"><div class="h" id="nao">Não vai chegar.</div><div id="sete">7</div><div class="h" id="seg">segundos.</div></div>
+ <div class="cheio" id="c3"><div class="h" id="t3">Seu cliente:</div><div id="cron">0,0 s</div><div id="cem"></div><div id="p53">53%</div><div id="p53b">das visitas no celular vão embora</div><div id="p53f">quando a página passa de 3 segundos. Google, 2016</div></div>
+ <div class="cheio" id="c4"><div class="h" id="t4">Ele não avisa.</div><div class="cel" id="cel"><div class="tela">
+   <div class="pg" id="g1"><div class="url">suaempresa.com.br</div><svg id="roda" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#d5d5d2" stroke-width="12"/><path d="M50 10A40 40 0 0 1 90 50" fill="none" stroke="#777" stroke-width="12"/></svg></div>
+   <div class="pg" id="g2"><div class="url">seu serviço perto de mim</div><div class="res" style="top:190px"><small>suaempresa.com.br</small><b style="color:#9b9b9b">Sua empresa</b><i></i><i style="width:70%"></i></div><div class="res" id="rc" style="top:440px"><small>concorrente.com.br</small><b>O concorrente</b><i></i><i style="width:80%"></i></div><div class="res" style="top:690px"><small>outro.com.br</small><b>Outra opção</b><i></i><i style="width:60%"></i></div></div>
+   <div class="pg" id="conc"><div class="t">Oi! Já abriu.</div><div class="b">Chamar agora</div></div><div id="dedo"></div></div></div></div>
+ <div class="cheio" id="c5"><div class="h" id="t5">O que pesa:</div><div id="base"></div></div>
+ <div class="cheio" id="c6"><div class="h" id="t6"><div class="ln"><span>Do zero. Só com</span></div><div class="ln"><span>o que precisa.</span></div></div><div id="carga2"><div class="num" id="num2">0%</div><div class="trilho"><i id="cheia2"></i></div></div><div class="cel" id="cel6"><div class="tela"><img src="../fotos/estacao-m0.jpg" style="width:100%;display:block"></div></div></div>
+ <div class="cheio" id="c7"><div class="ps" id="q1"><div class="h">Faz o teste:</div><div id="chave">Wi-Fi<u></u><s></s></div></div><div class="ps" id="q2"><div class="h">Abre o seu site</div><div id="barra7"></div></div><div class="cont" id="k1" style="background:#fff">1</div><div class="cont" id="k2" style="background:#111;color:#fff">2</div><div class="cont" id="k3" style="background:#ff5a36">3</div></div>
 </div><script src="../lib/gsap.min.js"></script><script src="../lib/palavra.js"></script><script src="../lib/kit.js"></script><script>
-Filme({ duracao: 21.6, trilha: "casa", volume: 0.42, entraTrilha: 14.35, montar(tl, f) {
+Filme({ trilha: "casa", volume: 0.36, montar(tl, f) {
   if (D.desafio) $("#desafio").textContent = D.desafio;
-  window.__capa = 5.0;
-  tl.set("#c2, #c3, #c4", { autoAlpha: 0 }, 0);
-  // porcentagem: corre, desacelera e trava em 99 (ainda dá uma recuada)
+  window.__capa = 5.3; const A = 7.0, em = f.em; // a barra dura 7 segundos: é o que o narrador diz depois
+  f.roteiro(0.12, [["cg1"]]); f.roteiro(A - VOZ.cg2.d - 0.35, [["cg2"]]);
+  const T = f.roteiro(A + 0.12, [["cg3", 0.4], ["cg4", 0.35], ["cg5", 0.35], ["cg6", 0.35], ["cg7", 0.4], ["cg8", 0.35]]);
+  f.legendas({ sem: ["cg1", "cg3"] });
+  // 1. porcentagem: corre, desacelera e trava em 99 (ainda dá uma recuada)
   const P = [[0, 3], [0.35, 31], [0.7, 58], [1.0, 71], [1.4, 84], [1.9, 91], [2.5, 95], [3.1, 97], [3.7, 98], [4.3, 99], [5.35, 98], [6.0, 99], [6.99, 99]];
-  const pc = (t) => { let v = P[0][1]; for (let i = 0; i < P.length - 1; i++) if (t >= P[i][0]) v = i < 4 ? P[i][1] + (P[i + 1][1] - P[i][1]) * Math.min(1, (t - P[i][0]) / (P[i + 1][0] - P[i][0])) : P[i][1]; if (t >= 6.99) v = 99; return Math.round(v); };
-  f.quadro((t) => { if (t > 7.1) return; const v = pc(t); $("#num").textContent = v + "%"; $("#cheia").style.transform = `scaleX(${v / 100})`; $("#lg").textContent = t > 6.0 ? "quase" : "carregando" + ".".repeat(1 + Math.floor(t * 3) % 3); });
-  let ant = 3; for (let t = 0; t < 6.99; t += 1 / 30) { const v = pc(t); if (v !== ant && (v > 80 || Math.floor(v / 6) !== Math.floor(ant / 6))) v < ant ? f.som("boing", t, 0.8) : f.som("tecla", t, 0.55, 0.8 + v / 160); ant = v; }
-  tl.to("#trilho", { x: 9, duration: 0.05, repeat: 7, yoyo: true }, 6.45).to("#num", { scale: 1.04, transformOrigin: "0 60%", duration: 0.5, ease: "power1.in" }, 6.45);
-  f.som("sobe", 5.62, 0.45);
-  // corte seco
-  const A = 7.0; f.mostra("#c2", A); f.som("baque", A, 1);
-  f.voz("espera1", A + 0.1);
-  tl.fromTo("#sete", { scale: 1.6 }, { scale: 1, duration: 0.35, ease: "expo.out" }, A + 0.78 - 0.1).fromTo("#sete", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.02 }, A + 0.68);
-  f.som("baque", A + 0.7, 0.7);
-  tl.fromTo("#seg", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, A + 1.15)
-    .fromTo("#sub", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "expo.out" }, A + 1.75)
-    .to("#sete", { rotation: 24, y: 1500, duration: 0.55, ease: "power3.in" }, A + 3.3).to("#seg, #sub", { y: 900, autoAlpha: 0, duration: 0.4, ease: "power3.in" }, A + 3.38);
-  f.som("vup", A + 3.4, 0.4);
-  const B = 10.75; f.mostra("#c3", B); f.voz("espera2", B + 0.15);
-  tl.fromTo("#cel", { y: 1100, rotation: 7 }, { y: 0, rotation: 0, duration: 0.6, ease: "expo.out" }, B)
-    .fromTo("#tit3", { autoAlpha: 0, x: -80 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "expo.out" }, B + 0.25)
-    .set("#g2, #conc", { autoAlpha: 0 }, 0).fromTo("#fio", { scaleX: 0.02 }, { scaleX: 0.42, duration: 1.7, ease: "power4.out" }, B + 0.1);
-  f.quadro((t) => { const c = Math.max(0, Math.min(3, (t - B - 0.1) * 1.72)); $("#cron").textContent = c.toFixed(1).replace(".", ","); $("#cron").style.color = c >= 3 ? "#e0322b" : "#111"; });
-  for (let i = 0; i < 6; i++) f.som("tecla", B + 0.15 + i * 0.29, 0.4, 1.3);
-  const C = B + 1.95; f.voz("espera3", C);
-  tl.fromTo("#dedo", { autoAlpha: 0, x: -20, y: 620, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.14 }, C - 0.1).to("#dedo", { x: 380, duration: 0.32, ease: "power2.in" }, C + 0.05)
-    .to("#g1", { x: 560, duration: 0.36, ease: "power2.inOut" }, C + 0.1).set("#g2", { autoAlpha: 1 }, C + 0.1).fromTo("#g2", { x: -170 }, { x: 0, duration: 0.36, ease: "power2.inOut" }, C + 0.1)
-    .to("#dedo", { x: 210, y: 470, duration: 0.42, ease: "power3.inOut" }, C + 0.62).to("#dedo", { scale: 0.76, duration: 0.08 }, C + 1.1).to("#dedo", { scale: 1, autoAlpha: 0, duration: 0.2 }, C + 1.2)
-    .to("#rc", { backgroundColor: "#eef2ff", duration: 0.06 }, C + 1.1).set("#conc", { autoAlpha: 1 }, C + 1.24).fromTo("#conc", { clipPath: "inset(38% 0% 40% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.26, ease: "expo.out" }, C + 1.24)
-    .fromTo("#conc .t, #conc .b", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, stagger: 0.07, ease: "back.out(1.8)" }, C + 1.28);
-  f.som("vup", C + 0.08, 0.5); f.som("clique", C + 1.12, 0.9); f.som("plim", C + 1.26, 0.5);
-  const E4 = 14.95; f.mostra("#c4", E4); f.som("baque", E4, 0.9); tl.fromTo("#c4", { clipPath: "polygon(0 0,0 0,0 0,0 0)" }, { clipPath: "polygon(0% 0%, 310% 0%, 0% 180%, 0% 180%)", duration: 0.4, ease: "power3.in" }, E4 - 0.02);
-  $("#f4").innerHTML = $("#f4").textContent.split(" ").map((w) => `<span style="display:inline-block;overflow:hidden;padding:.06em .04em .16em 0;margin-bottom:-.16em"><span class="pw" style="display:inline-block">${w}</span></span>`).join(" ");
-  tl.fromTo("#f4 .pw", { yPercent: 115 }, { yPercent: 0, duration: 0.45, ease: "expo.out", stagger: 0.09 }, E4 + 0.22);
-  f.fecho(17.05);
+  const pc = (t) => { let v = P[0][1]; for (let i = 0; i < P.length - 1; i++) if (t >= P[i][0]) v = i < 4 ? P[i][1] + (P[i + 1][1] - P[i][1]) * Math.min(1, (t - P[i][0]) / (P[i + 1][0] - P[i][0])) : P[i][1]; return Math.round(v); };
+  f.quadro((t) => { if (t > 7.1) return; const v = pc(t); $("#num").textContent = v + "%"; $("#cheia").style.transform = `scaleX(${v / 100})`; });
+  let ant = 3; for (let t = 0; t < 6.99; t += 1 / 30) { const v = pc(t); if (v !== ant && (v > 80 || Math.floor(v / 6) !== Math.floor(ant / 6))) v < ant ? f.som("boing", t, 0.6) : f.som("tecla", t, 0.4, 0.8 + v / 160); ant = v; }
+  tl.to("#trilho", { x: 9, duration: 0.05, repeat: 7, yoyo: true }, 6.45).to("#num", { scale: 1.04, transformOrigin: "0 60%", duration: 0.5, ease: "power1.in" }, 6.45); f.som("sobe", 5.62, 0.35);
+  // 2. sete segundos
+  f.corta(A, "#c2", 1); const S = em("cg3", "sete") - 0.06; tl.set("#sete, #seg", { autoAlpha: 0 }, 0).fromTo("#nao", { scale: 1.2, transformOrigin: "0 50%" }, { scale: 1, duration: 0.35, ease: "expo.out", immediateRender: false }, A).set("#nao", { autoAlpha: 0 }, S - 0.02).set("#sete", { autoAlpha: 1 }, S).fromTo("#sete", { scale: 1.6 }, { scale: 1, duration: 0.35, ease: "expo.out" }, S).fromTo("#seg", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "expo.out" }, em("cg3", "segundos"));
+  f.som("baque", S, 0.8); tl.to("#sete", { rotation: -14, duration: 0.6, ease: "elastic.out(1,0.3)" }, em("cg3", "barra")).to("#c2 > *", { y: -40, duration: 0.3 }, T.cg3.f + 0.1);
+  // 3. cem clientes esperando, 53 vão embora
+  const B = T.cg4.i - 0.15; f.fita(B, "#c3", "#ffcc00"); const cem = $("#cem"), r = acaso(5), ord = Array.from({ length: 100 }, (_, i) => i).sort(() => r() - 0.5);
+  for (let i = 0; i < 100; i++) cem.insertAdjacentHTML("beforeend", `<div class="cl" style="left:${(i % 10) * 101}px;top:${Math.floor(i / 10) * 91 - 20}px"></div>`);
+  const cl = $$(".cl"); tl.fromTo(cl, { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.2, stagger: 0.006, ease: "back.out(2)" }, B + 0.3);
+  const c0 = em("cg4", "quando a página"), c3 = em("cg4", "três segundos", true); f.quadro((t) => { const s = Math.max(0, Math.min(3, ((t - c0) / (c3 - c0)) * 3)); $("#cron").textContent = s.toFixed(1).replace(".", ",") + " s"; $("#cron").style.color = s >= 3 ? "#ff5a36" : "#ffcc00"; });
+  for (let i = 0; i < 6; i++) f.som("tecla", c0 + i * ((c3 - c0) / 6), 0.35, 1.3); f.som("erro", c3, 0.3);
+  const M = em("cg4", "mais da metade"), Em = em("cg4", "embora") - 0.35; ord.slice(0, 53).forEach((k, i) => { const t = M + i * 0.022; tl.to(cl[k], { borderColor: "#ff5a36", duration: 0.05 }, t).to(cl[k], { y: 1500, rotation: (r() - 0.5) * 160, duration: 0.6, ease: "power2.in" }, t + 0.1); if (i % 6 === 0) f.som("pop", t, 0.35, 1.3 - i * 0.01); });
+  tl.set("#p53, #p53b, #p53f", { autoAlpha: 0 }, 0).to(cem, { autoAlpha: 0.13, duration: 0.25 }, Em - 0.15).set("#p53", { autoAlpha: 1 }, Em).fromTo("#p53", { scale: 1.4, transformOrigin: "0 60%" }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, Em).fromTo("#p53b, #p53f", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.1 }, Em + 0.12); f.som("baque", Em, 0.8);
+  // 4. volta e toca no próximo
+  const C = T.cg5.i - 0.12; f.corta(C, "#c4", 0.7); tl.fromTo("#cel", { y: 700, rotation: 6 }, { y: 0, rotation: 0, duration: 0.5, ease: "expo.out" }, C).set("#g2, #conc, #dedo", { autoAlpha: 0 }, 0).fromTo("#roda", { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 900, duration: 2.5, ease: "none" }, C);
+  const vo = em("cg5", "Volta"), to = em("cg5", "toca"), ve = em("cg5", "quem vende");
+  tl.fromTo("#dedo", { autoAlpha: 0, x: -20, y: 700, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.14, immediateRender: false }, vo - 0.16).to("#dedo", { x: 420, duration: 0.32, ease: "power2.in" }, vo).to("#g1", { x: 620, duration: 0.36, ease: "power2.inOut" }, vo + 0.05).set("#g2", { autoAlpha: 1 }, vo + 0.05).fromTo("#g2", { x: -190 }, { x: 0, duration: 0.36, ease: "power2.inOut" }, vo + 0.05)
+    .to("#dedo", { x: 240, y: 510, duration: 0.36, ease: "power3.inOut" }, to - 0.1).to("#dedo", { scale: 0.76, duration: 0.08 }, to + 0.38).to("#rc", { backgroundColor: "#e3eaff", duration: 0.06 }, to + 0.38).to("#dedo", { scale: 1, autoAlpha: 0, duration: 0.2 }, to + 0.5).set("#conc", { autoAlpha: 1 }, ve - 0.1).fromTo("#conc", { clipPath: "inset(32% 0% 46% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.26, ease: "expo.out" }, ve - 0.1).fromTo("#conc .t, #conc .b", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, stagger: 0.08, ease: "back.out(1.8)" }, ve);
+  tl.set("#t4", { textContent: "Ele não avisa." }, 0).set("#t4", { textContent: "Perdeu a venda." }, ve - 0.1).fromTo("#t4", { x: -60 }, { x: 0, duration: 0.25, immediateRender: false }, ve - 0.1); f.som("vup", vo + 0.05, 0.5); f.som("clique", to + 0.4, 0.9); f.som("plim", ve, 0.5); f.som("caixa", em("cg5", "concorrente"), 0.4);
+  // 5. o peso cai em cima da página
+  const G = T.cg6.i - 0.15; f.fita(G, "#c5", "#111", "#fff"); const fo = em("cg6", "foto"), mo = em("cg6", "modelo"), ch = em("cg6", "cheio");
+  const cx = [[fo, 160, 1010, 760, 300, "", '<svg viewBox="0 0 760 300" style="position:absolute;inset:0;width:100%;height:100%"><rect width="760" height="300" fill="#8fd0ff"/><rect x="560" y="46" width="74" height="74" fill="#ffcc00"/><path d="M0 300L210 90L400 300Z" fill="#1d6b3f"/><path d="M260 300L470 130L640 300Z" fill="#0f4a2a"/></svg><span style="position:relative;background:#111;padding:14px 26px 18px">foto gigante</span>', -1], [mo, 210, 856, 660, 150, "b", "modelo pronto", 1.5], [ch, 130, 722, 400, 130, "", "carrossel", -2], [ch + 0.24, 560, 726, 380, 126, "b", "pop-up", 2.5], [ch + 0.48, 240, 596, 440, 122, "b", "plugin 1", -1.5], [ch + 0.7, 540, 480, 380, 114, "", "plugin 2", 4], [ch + 0.92, 190, 474, 330, 112, "", "plugin 3", -5]];
+  cx.forEach(([t, x, y, w, h, c, html, rt], i) => { $("#c5").insertAdjacentHTML("beforeend", `<div class="cx ${c}" id="cx${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${html}</div>`); tl.set(`#cx${i}`, { autoAlpha: 0 }, 0).set(`#cx${i}`, { autoAlpha: 1 }, t - 0.05).fromTo(`#cx${i}`, { y: -1300, rotation: rt * 5 }, { y: 0, rotation: rt, duration: 0.32, ease: "power3.in", immediateRender: false }, t - 0.05).to("#c5 .cx, #base", { y: "+=9", duration: 0.05, yoyo: true, repeat: 1 }, t + 0.28); f.som(i ? "toctoc" : "baque", t + 0.26, i ? 0.6 : 0.9, 0.75); });
+  tl.to("#base", { scaleX: 1.12, duration: 0.3 }, ch + 1.2); const ng = em("cg6", "ninguém usa"); tl.to("#c5 .cx", { x: 8, duration: 0.05, yoyo: true, repeat: 9 }, ng);
+  tl.set("#t5", { textContent: "Por que demora?" }, G).fromTo("#t5", { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.3 }, G + 0.3).fromTo("#base", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, G + 0.35).set("#t5", { textContent: "O que pesa:" }, fo - 0.15);
+  $("#c5").insertAdjacentHTML("beforeend", '<div id="cul" style="position:absolute;left:60px;right:30px;top:640px;font:800 210px/0.9 \'Inter Tight\';letter-spacing:-.06em">Culpa<br>de quem?</div>'); tl.set("#cul", { autoAlpha: 0 }, 0).fromTo("#cul", { autoAlpha: 0, scale: 1.3, transformOrigin: "0 50%" }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power4.in", immediateRender: false }, em("cg6", "culpa") - 0.12).to("#cul", { y: 900, autoAlpha: 0, duration: 0.25, ease: "power3.in" }, fo - 0.1); f.som("toctoc", em("cg6", "culpa"), 0.5);
+  // 6. do zero: a mesma barra, agora de uma vez
+  const H = T.cg7.i - 0.15; f.fita(H, "#c6", "#111", "#fff"); const ab = em("cg7", "Abre rápido"), mos = em("cg7", "mostra");
+  tl.fromTo("#t6 .ln:nth-child(1) span", { yPercent: 115 }, { yPercent: 0, duration: 0.35, ease: "expo.out" }, H + 0.3).fromTo("#t6 .ln:nth-child(2) span", { yPercent: 115 }, { yPercent: 0, duration: 0.35, ease: "expo.out" }, em("cg7", "só com"));
+  const k6 = (t) => Math.max(0, Math.min(1, (t - ab - 0.1) / 0.3)); f.quadro((t) => { const v = Math.round(100 * k6(t) ** 1.5); $("#num2").textContent = v + "%"; $("#cheia2").style.transform = `scaleX(${v / 100})`; }); tl.fromTo("#carga2", { autoAlpha: 0, y: 90 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, em("cg7", "nasce") - 0.1);
+  f.som("sobe", ab - 0.35, 0.3, 1.6); f.som("plim", ab + 0.4, 0.8); f.som("baque", ab + 0.4, 0.5); tl.to("#num2", { scale: 1.08, transformOrigin: "0 60%", duration: 0.1, yoyo: true, repeat: 1 }, ab + 0.4);
+  tl.to("#carga2", { autoAlpha: 0, duration: 0.1 }, mos - 0.12).fromTo("#cel6", { y: 1800, rotation: 8 }, { y: 0, rotation: -3, duration: 0.5, ease: "expo.out" }, mos - 0.12).to("#cel6", { rotation: 2, y: -30, duration: 1.6, ease: "sine.inOut" }, mos + 0.4); f.som("vup", mos - 0.1, 0.5);
+  // 7. o teste
+  const K = T.cg8.i - 0.12, w = em("cg8", "wi-fi"), o = em("cg8", "abre o"), c = em("cg8", "conta até"), tres = em("cg8", "três"); f.corta(K, "#c7", 0.6); tl.set("#q2, .cont", { autoAlpha: 0 }, 0);
+  tl.fromTo("#q1 .h", { x: -60 }, { x: 0, duration: 0.3, ease: "expo.out" }, K).fromTo("#chave", { autoAlpha: 0, y: 120 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "expo.out" }, K + 0.2).to("#chave s", { x: -110, backgroundColor: "#8a8a8a", duration: 0.12 }, w + 0.12).to("#chave", { color: "#8a8a8a", duration: 0.12 }, w + 0.12); f.som("clique", w + 0.14, 1);
+  tl.set("#q2", { autoAlpha: 1 }, o - 0.05).set("#q1", { autoAlpha: 0 }, o - 0.05); const u = "suaempresa.com.br"; f.quadro((t) => { $("#barra7").textContent = u.slice(0, Math.max(0, Math.round(((t - o) / 0.75) * u.length))) + (Math.floor(t * 4) % 2 ? "|" : ""); }); for (let i = 0; i < 8; i++) f.som("tecla", o + i * 0.09, 0.4, 0.9 + (i % 3) * 0.12);
+  const n1 = c + 0.1, pas = (T.cg8.i + VOZ.cg8.palavras.find((p) => /^Não/.test(p[0]))[1] - 0.05 - n1) / 3; [1, 2, 3].forEach((n, i) => { const t = n1 + i * pas; tl.set(`#k${n}`, { autoAlpha: 1 }, t).fromTo(`#k${n}`, { fontSize: 1250 }, { fontSize: 1050, duration: 0.2, ease: "expo.out", immediateRender: false }, t); f.som("baque", t, 0.6, 1 + i * 0.12); });
+  // 8. chamada e assinatura
+  f.chamada(em("cg8", "Não abriu") - 0.1, { fundo: "#fff", tinta: "#111", linhas: ["Não abriu?", "Chama a", "gente."], corpo: 196, topo: 282, tLink: em("cg8", "o link") - 0.25 }); 
+  const Z = T.cg8.f + 0.6; f.fecho(Z); f.trilha(B); f.fim(Z + 4.75);
 } });
 </script></body></html>
