@@ -1,1 +1,1 @@
-a b 
+v-portfolio v-perguntas v-barulho v-mapa v-abertura v-carregando
