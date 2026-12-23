@@ -24,7 +24,8 @@ const pastaVoz = (estilo, id) => [id && path.join("voz", id), path.join("voz", e
 
 async function abrir(estilo, dados, id) {
   const falas = path.join(here, "filme", pastaVoz(estilo, id), "falas.json"), voz = existsSync(falas) ? JSON.parse(readFileSync(falas, "utf8")) : {};
-  voz.assinatura = JSON.parse(readFileSync(path.join(here, "filme/voz/assinatura.json"), "utf8"));
+  // o fecho é o da mesma gravação da narração, para ser a mesma voz; o geral só entra quando o filme não tem o seu
+  voz.assinatura = JSON.parse(readFileSync([path.join(here, "filme", pastaVoz(estilo, id), "assinatura.json"), path.join(here, "filme/voz/assinatura.json")].find(existsSync), "utf8"));
   const perfil = path.join(os.tmpdir(), `vg-filme-${process.pid}`), porta = 9400 + (process.pid % 500);
   const proc = spawn(BROWSER, ["--headless=new", "--hide-scrollbars", "--mute-audio", "--allow-file-access-from-files", "--no-first-run",
     ...(process.platform === "linux" ? ["--no-sandbox", "--font-render-hinting=none"] : []),

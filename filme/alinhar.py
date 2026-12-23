@@ -91,6 +91,7 @@ for k, nome in enumerate(nomes):
     pedacos, ini = [], i
     for s, e in tira: pedacos.append((ini, s)); ini = e
     pedacos.append((ini, f))
+    pedacos = [(s, e) for s, e in pedacos if e > s] or [(i, max(f, i + 5))]
     fade = np.linspace(0, 1, 96, dtype=np.float32); partes = []
     for s, e in pedacos: y = x[s * J : e * J].copy(); y[:96] *= fade; y[-96:] *= fade[::-1]; partes.append(y)
     y = np.concatenate(partes)

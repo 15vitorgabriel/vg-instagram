@@ -650,7 +650,7 @@ function s5() {
   tl.to("#z4", { scale: vertical ? 1.25 : 1.2, x: vertical ? 0 : -160, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, T5 - 0.32)
     .set("#s5", { autoAlpha: 1 }, T5).set(".w3", { autoAlpha: 0 }, 0);
   // Aparece: letra por letra, do meio. Atende: entra correndo do lado. Vende: cresce de baixo.
-  tl.set("#p0", { autoAlpha: 1 }, T5).fromTo(chars["#p0"], { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.32, ease: "back.out(2.2)", stagger: { each: 0.025, from: "center" }, immediateRender: false }, T5)
+  tl.set(chars["#p0"], { scale: 0, autoAlpha: 0 }, T5 - 0.02).set("#p0", { autoAlpha: 1 }, T5).fromTo(chars["#p0"], { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.32, ease: "back.out(2.2)", stagger: { each: 0.025, from: "center" }, immediateRender: false }, T5)
     .to(chars["#p0"], { x: -W * 1.2, duration: 0.26, ease: "power3.in", stagger: 0.006 }, T5 + 0.5)
     .set("#p1", { autoAlpha: 1 }, T5 + 0.72).set("#p1", { filter: "url(#bx)" }, T5 + 0.7)
     .fromTo("#p1", { x: W }, { x: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, T5 + 0.72)

@@ -95,7 +95,7 @@ Formatos para girar: suspense (algo vai acontecer), tela viva (busca, conversa, 
    - `f.fita(tempo, "#cena", cor)` troca de cena com a fita da marca; `f.corta(tempo, "#cena")` é corte seco; `f.chamada(tempo, {...})` é o convite do WhatsApp; `f.fim(tempo)` diz a duração.
    - Escreva números e siglas por extenso ("cinquenta milésimos"). Nome que o narrador erra entra em `FALA`, no `filme/narrar.mjs` (Randi se fala "Rândi").
    - Chiado: rode `python filme/conferir.py` nas falas e `python filme/conferir.py video.mp4` no vídeo pronto. O dono já reclamou duas vezes.
-4. Fecho: `f.fecho(tempo, {...})` desenha a logo e fala a assinatura. Todo filme termina assim, com as cores do estilo. A frase é de impacto e a gravação é uma só para todos (`filme/voz/assinatura.wav`).
+4. Fecho: `f.fecho(tempo, {...})` desenha a logo e fala a assinatura. Todo filme termina assim, com as cores do estilo. A frase é de impacto e é gravada **na mesma chamada da narração** (o `narrar.mjs` já coloca no fim do roteiro e guarda em `filme/voz/ID/assinatura.wav`): gravada em separado, parece outra pessoa, e o dono reprovou três vezes. `filme/voz/assinatura.wav` é só a reserva.
 5. Área segura: nada de texto acima de 220 px, abaixo de 1470 px (a legenda ocupa de 1368 a 1465: deixe livre) ou a menos de 35 px da lateral. `window.__capa` é o segundo que vira capa: escolha um quadro que funcione cortado no centro da grade.
 6. Site de cliente: fotografe hoje com `node filme/fotografar.mjs filme/fotos nome=https://site`. Não use foto antiga.
 7. Confira: `node filme.mjs --quadros estilo 0 0.5 1 2 ...` e olhe os quadros um por um; depois `node filme.mjs AAAA-MM-DD`.

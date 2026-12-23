@@ -30,7 +30,8 @@ Filme({ trilha: "motor", volume: 0.42, async montar(tl, f) {
     [[a4, 3.0], [em("ab4", "barbearia") - 0.05, 4.55], [em("ab4", "e-commerce") - 0.05, 6.05], [T.ab4.f + 0.05, 7.0], [a5, 7.9], [em("ab5", "monta") - 0.1, 8.5], [em("ab5", "do jeito") + 0.1, 10.0], [em("ab5", "vendas") - 0.1, 11.95], [em("ab5", "estoque") + 0.05, 13.2], [T.ab5.f + 0.35, 14.4], [a6 + 0.25, 15.0], [em("ab6", "o WhatsApp") - 0.05, 15.92], [em("ab6", "respondendo") + 0.1, 17.2], [em("ab6", "marcando"), 18.4], [T.ab6.f + 0.45, 20.1], [T.ab8.i + 0.6, 20.3]],
     [[T.ab8.f + 0.1, 20.3], [a7 - 0.05, 20.36], [em("ab7", "Atende") - 0.05, 21.07], [em("ab7", "Vende") - 0.05, 21.6], [VE + 0.7, 22.25], [VE + 3.04, 24.59], [99, 24.59]]]; W.document.querySelector("#tagline").style.display = "none"; // a frase é a daqui, no tempo da voz
   const acha = (t) => { let s = M[0]; for (const m of M) if (t >= m[0][0]) s = m; if (t >= s.at(-1)[0]) return s.at(-1)[1]; const i = s.findIndex((p, k) => k && t < p[0]), [a, b] = [s[i - 1], s[i]]; return a[1] + ((t - a[0]) / (b[0] - a[0])) * (b[1] - a[1]); };
-  f.quadro((t) => W.__seek(acha(t)));
+  // atrás de "quem é a VG" o celular some: sem isso ele aparece num relance quando a fita abre
+  const z4 = W.document.querySelector("#z4"); f.quadro((t) => { W.__seek(acha(t)); z4.style.display = t > T.ab8.i + 0.6 ? "none" : ""; });
   for (const [n, t, v, tom] of SONS) for (const s of M) { const i = s.findIndex((p, k) => k && t >= s[k - 1][1] && t < p[1]); if (i > 0) { const [a, b] = [s[i - 1], s[i]]; const tt = a[0] + ((t - a[1]) / (b[1] - a[1])) * (b[0] - a[0]); f.som(n, tt, v * (Math.abs(tt - T.ab5.i) < 0.45 ? 0.12 : 0.75), tom); break; } /* "Falta" começa sem efeito em cima */ }
   tl.fromTo("#q", { scale: 1.16, transformOrigin: "50% 46%" }, { scale: 1, duration: T.ab2.f, ease: "power1.out" }, 0);
   tl.to("#q", { y: -100, duration: 0.6, ease: "power2.inOut" }, T.ab6.i).set("#q", { y: 0 }, T.ab8.f - 0.5);

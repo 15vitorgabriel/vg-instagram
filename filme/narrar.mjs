@@ -21,6 +21,13 @@ if (existsSync(env)) for (const l of readFileSync(env, "utf8").split(/\r?\n/)) {
 const FALA = { Randi: "Rândi" }, pronuncia = (t) => Object.entries(FALA).reduce((x, [a, b]) => x.replaceAll(a, b), t);
 const ESTILO = "Narrador brasileiro de vídeo curto para redes sociais. Português do Brasil, sotaque neutro, nunca de Portugal. Voz masculina grave, segura e próxima, como o dono de uma empresa séria explicando para outro empresário por que aquilo importa. Natural, ritmo vivo, sem tom de propaganda. A sigla VG se fala 'vê gê'. Entre um parágrafo e outro, faça uma pausa clara de um segundo.";
 
+// o fecho vai na mesma chamada, no fim do roteiro: gravado em outro dia ele parece outra pessoa (o dono reclamou três vezes)
+const FECHO = "VG Tecnologia! Sua empresa no próximo nível!";
+function separarFecho(pasta) {
+  const arq = path.join(pasta, "falas.json"), d = JSON.parse(readFileSync(arq, "utf8")); if (!d.assinatura) return;
+  writeFileSync(path.join(pasta, "assinatura.json"), JSON.stringify(d.assinatura, null, 1)); delete d.assinatura; writeFileSync(arq, JSON.stringify(d, null, 1));
+}
+
 function cortar(entrada, falas, pasta) {
   const r = spawnSync(FFMPEG, ["-v", "error", "-i", entrada, "-f", "s16le", "-ac", "1", "-ar", String(R), "-"], { maxBuffer: 1 << 28 });
   if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr}`);
@@ -57,15 +64,15 @@ else {
   const ler = (x) => JSON.parse(readFileSync(path.join(raiz, "posts", `${x}.json`), "utf8")), falta = (x) => { const p = ler(x); return p.filme && p.falas && Object.keys(p.falas).some((k) => !existsSync(path.join(aqui, "voz", x, `${k}.wav`))); };
   if (id === "--proximo") { const hoje = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); id = readdirSync(path.join(raiz, "posts")).map((f) => f.slice(0, -5)).sort().find((p) => p.slice(0, 10) >= hoje && falta(p)); if (!id) { console.log("nenhum filme na fila esperando voz"); process.exit(0); } }
   if (!process.env.GEMINI_API_KEY) throw new Error("falta GEMINI_API_KEY");
-  const post = ler(id), pasta = path.join(aqui, "voz", id), pcm = path.join(raiz, `voz-${process.pid}.pcm`), wav = `${pcm}.wav`;
+  const post = ler(id), falas = { ...post.falas, assinatura: FECHO }, pasta = path.join(aqui, "voz", id), pcm = path.join(raiz, `voz-${process.pid}.pcm`), wav = `${pcm}.wav`;
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.TTS_MODEL || "gemini-3.8-flash-tts"}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-    body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: `## Transcript:\n${pronuncia(Object.values(post.falas).join("\n\n"))}`, speechMetadata: { style: `Style: ${post.direcao || ESTILO}` } }] }], generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: post.locutor || "Charon" } } } } }) });
+    body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: `## Transcript:\n${pronuncia(Object.values(falas).join("\n\n"))}`, speechMetadata: { style: `Style: ${post.direcao || ESTILO}` } }] }], generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: post.locutor || "Charon" } } } } }) });
   const b = await r.json(), p = b.candidates?.[0]?.content?.parts?.find((x) => x.inlineData);
   if (!r.ok || !p) throw new Error(`sem áudio: ${JSON.stringify(b.error?.message ?? b).slice(0, 300)}`);
   writeFileSync(pcm, Buffer.from(p.inlineData.data, "base64"));
   spawnSync(FFMPEG, ["-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", pcm, wav]);
-  const roteiro = `${pcm}.json`; writeFileSync(roteiro, JSON.stringify(post.falas));
+  const roteiro = `${pcm}.json`; writeFileSync(roteiro, JSON.stringify(falas));
   const py = (a) => ["python3", "python"].some((c) => spawnSync(c, a, { stdio: "inherit" }).status === 0);
   if (process.platform === "linux") py(["-m", "pip", "install", "-q", "--break-system-packages", "faster-whisper", "numpy"]);
-  try { if (!py([path.join(aqui, "alinhar.py"), wav, roteiro, pasta])) cortar(wav, post.falas, pasta); rmSync(roteiro, { force: true }); } finally { rmSync(pcm, { force: true }); rmSync(wav, { force: true }); }
+  try { if (!py([path.join(aqui, "alinhar.py"), wav, roteiro, pasta])) cortar(wav, falas, pasta); separarFecho(pasta); rmSync(roteiro, { force: true }); } finally { rmSync(pcm, { force: true }); rmSync(wav, { force: true }); }
 }
