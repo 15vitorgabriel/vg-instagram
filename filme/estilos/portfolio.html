@@ -11,7 +11,7 @@
  .li { position: absolute; left: 0; right: 0; height: 330px; border-top: 6px solid #111; padding: 0 60px; display: flex; align-items: center; gap: 44px; background: #f1eee6; } .li > b { font: 800 210px/1 "Inter Tight"; letter-spacing: -0.07em; width: 200px; flex: none; } .li > span { font: 800 104px/0.95 "Inter Tight"; letter-spacing: -0.045em; } #l1 { align-items: flex-start; padding-top: 58px; } #l1 > span { width: 440px; } .li .mini { position: absolute; left: 130px; top: 300px; width: 820px; height: 640px; transform-origin: 0 0; } .li .mini .feio { left: 0; top: 0; }
  /* 50 milésimos */
  #c3 { background: #000; color: #fff; } #c3 .t0 { position: absolute; left: 60px; right: 40px; top: 560px; font-size: 200px; } #n50 { position: absolute; left: 0; right: 0; top: 400px; text-align: center; font: 800 430px/0.95 "Inter Tight"; letter-spacing: -0.07em; color: #ffcc00; font-variant-numeric: tabular-nums; } #n50s { position: absolute; left: 60px; right: 60px; top: 900px; text-align: center; font: 700 92px/1 "Inter Tight"; letter-spacing: -0.04em; } #n50f { position: absolute; left: 90px; right: 90px; top: 1040px; text-align: center; font: 500 40px/1.3 "Inter Tight"; color: #a8a8a8; }
- #flash { position: absolute; inset: 0; background: #fff; display: grid; place-items: center; } #flash .feio { position: relative; transform: scale(1.28); }
+
  #olho { position: absolute; inset: 0; width: 100%; height: 100%; }
  /* largado */
  #t4 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 128px; } #ig { position: absolute; left: 60px; right: 20px; top: 1160px; font-size: 108px; } #ig em { font-style: normal; color: #d2261d; }
@@ -32,7 +32,7 @@
   <div class="li" id="l1" style="top:240px"><b>1º</b><span>Vê o seu site</span><div class="mini"></div></div>
   <div class="li" id="l2" style="top:570px"><b>2º</b><span>Pergunta o preço</span></div>
   <div class="li" id="l3" style="top:900px;border-bottom:6px solid #111"><b>3º</b><span>Fala com você</span></div></div>
- <div class="cheio" id="c3"><div class="h t0">Ele julga rápido.</div><div id="n50">0,05</div><div id="n50s">segundo</div><div id="n50f">é o tempo para julgar o visual de um site.<br>Universidade Carleton, Canadá, 2006</div><div id="flash"></div>
+ <div class="cheio" id="c3"><div class="h t0">Ele julga rápido.</div><div id="n50">0,05</div><div id="n50s">segundo</div><div id="n50f">é o tempo para julgar o visual de um site.<br>Universidade Carleton, Canadá, 2006</div>
   <svg id="olho" viewBox="0 0 1080 1920"><path id="o1" fill="#f1eee6"/><path id="o2" fill="#f1eee6"/></svg></div>
  <div class="cheio papel" id="c4"><div class="h" id="t4">Site largado</div><div id="j4"></div><div class="h" id="ig">= <em>serviço largado?</em></div><div id="ptr"></div></div>
  <div class="cheio" id="c5"><div class="h"><div class="ln"><span>A imagem</span></div><div class="ln"><span>da empresa</span></div><div class="ln"><span>fala antes</span></div><div class="ln"><span>de você.</span></div></div></div>
@@ -68,12 +68,12 @@ Filme({ trilha: "motor", volume: 0.5, montar(tl, f) {
   tl.to("#l2 b, #l2 span, #l3 b, #l3 span", { opacity: 0.32, duration: 0.25 }, T.st2.f - 0.25);
 
   // 3. cinquenta milésimos e a piscada
-  const C = T.st3.i - 0.1; f.corta(C, "#c3", 0.9); $("#flash").innerHTML = FEIO();
-  tl.set("#n50, #n50s, #n50f, #flash", { autoAlpha: 0 }, 0).fromTo("#c3 .t0", { scale: 1.12, transformOrigin: "0 50%" }, { scale: 1, duration: 0.4, ease: "expo.out" }, C);
-  const N = em("st3", "cinquenta"), Me = em("st3", "Um estudo") - 0.06, rn = acaso(9); tl.set("#c3 .t0", { autoAlpha: 0 }, Me).set("#n50", { autoAlpha: 1, color: "#fff" }, Me).set("#n50s", { autoAlpha: 1 }, Me).set("#n50, #n50s", { autoAlpha: 0 }, N - 0.32).set("#n50", { color: "#ffcc00" }, N - 0.2);
-  const giro = Array.from({ length: 60 }, () => "0," + String(10 + Math.floor(rn() * 89))); f.quadro((t) => { $("#n50").textContent = t < N - 0.3 ? giro[Math.floor(t * 15) % 60] : "0,05"; $("#n50s").textContent = t < N - 0.3 ? "de segundo?" : "segundo"; }); for (let t = Me; t < N - 0.35; t += 0.134) f.som("tecla", t, 0.4, 1.1);
-  tl.set("#c3 .t0", { autoAlpha: 0 }, N - 0.34).set("#flash", { autoAlpha: 1 }, N - 0.3).set("#flash", { autoAlpha: 0 }, N - 0.23).set("#n50", { autoAlpha: 1 }, N).fromTo("#n50", { scale: 1.3 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, N).fromTo("#n50s", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.3 }, em("st3", "milésimos")).fromTo("#n50f", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, em("st3", "de segundo") + 0.1);
-  f.som("clique", N - 0.3, 0.9); f.som("baque", N, 0.8);
+  const C = T.st3.i - 0.1; f.corta(C, "#c3", 0.9);
+  tl.set("#n50, #n50s, #n50f", { autoAlpha: 0 }, 0).fromTo("#c3 .t0", { scale: 1.12, transformOrigin: "0 50%" }, { scale: 1, duration: 0.4, ease: "expo.out" }, C);
+  const N = em("st3", "cinquenta"), Me = em("st3", "Um estudo") - 0.06, rn = acaso(9); tl.set("#c3 .t0", { autoAlpha: 0 }, Me).set("#n50", { autoAlpha: 1, color: "#fff" }, Me).set("#n50s", { autoAlpha: 1 }, Me).set("#n50s", { autoAlpha: 0 }, N).set("#n50", { color: "#ffcc00" }, N);
+  const giro = Array.from({ length: 60 }, () => "0," + String(10 + Math.floor(rn() * 89))); f.quadro((t) => { $("#n50").textContent = t < N ? giro[Math.floor(t * 15) % 60] : "0,05"; $("#n50s").textContent = t < N ? "de segundo?" : "segundo"; }); for (let t = Me; t < N - 0.08; t += 0.134) f.som("tecla", t, 0.4, 1.1);
+  tl.fromTo("#n50", { scale: 1.3 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, N).fromTo("#n50s", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.3 }, em("st3", "milésimos")).fromTo("#n50f", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, em("st3", "de segundo") + 0.1);
+  f.som("baque", N, 0.9);
   const P = em("st3", "piscada") - 0.05; // pálpebras
   f.quadro((t) => { const d = t - P, k = d < 0 || d > 0.44 ? 0 : d < 0.13 ? d / 0.13 : d < 0.2 ? 1 : 1 - (d - 0.2) / 0.24, y = 960 * k, c = 420 * k; $("#o1").setAttribute("d", `M0 -10H1080V${y - c * 0.35}Q540 ${y + c * 0.35} 0 ${y - c * 0.35}Z`); $("#o2").setAttribute("d", `M0 1930H1080V${1920 - y + c * 0.35}Q540 ${1920 - y - c * 0.35} 0 ${1920 - y + c * 0.35}Z`); $("#olho").style.visibility = k ? "visible" : "hidden"; });
   f.som("toctoc", P + 0.1, 0.5, 0.7);

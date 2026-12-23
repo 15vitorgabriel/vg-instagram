@@ -46,10 +46,10 @@ function Filme({ duracao, trilha, volume = 0.5, entraTrilha = 0, saiTrilha, mont
     },
     // Legenda de todas as falas, em pedaços curtos, com a palavra dita acesa. É texto solto, sem faixa atrás (o dono
     // reprovou a faixa): a cor sai sozinha do fundo da cena. forte: falas em cima de fundo cheio de coisa, saem maiores. sem: falas cujo texto já está escrito na tela
-    legendas({ sem = [], forte = [], y = 1368, max = 25 } = {}) {
+    legendas({ sem = [], forte = [], y = 1368, max: mx = 25, curta = {} } = {}) {
       const L = [];
       for (const nome of Object.keys(f.T)) {
-        if (sem.includes(nome)) continue;
+        if (sem.includes(nome)) continue; const max = curta[nome] || mx;
         const frases = [[]]; VOZ[nome].palavras.forEach((p, i, a) => { frases.at(-1).push(p); if (/[.,:?!]$/.test(p[0]) && i < a.length - 1) frases.push([]); });
         for (let i = 0; i < frases.length - 1; i++) { const t = (x) => x.map((p) => p[0]).join(" ").length; if (t(frases[i]) + t(frases[i + 1]) < max - 2 && t(frases[i]) < 9) { frases[i].push(...frases.splice(i + 1, 1)[0]); i--; } } // palavra sozinha gruda na próxima
         for (const fr of frases) {
@@ -60,14 +60,14 @@ function Filme({ duracao, trilha, volume = 0.5, entraTrilha = 0, saiTrilha, mont
       }
       L.sort((a, b) => a.i - b.i); L.forEach((l, k) => { const px = L[k + 1]; l.f = px && px.i - l.f < 0.5 ? px.i : l.f + 0.3; });
       $("#palco").insertAdjacentHTML("beforeend", `<div id="lg0" style="top:${y}px"><span></span></div>`);
-      const cx = $("#lg0"), sp = $("#lg0 span"); let atual = -1;
-      // fundo da cena que está na frente: o primeiro elemento grande com cor. Fundo confuso? Ponha data-legenda="rgb(17,17,17)" na cena
-      const fundoAgora = () => { for (const e of document.elementsFromPoint(540, 1530)) { if (e.offsetWidth < 500 || e.offsetHeight < 900) continue; const c = (e.dataset.legenda || getComputedStyle(e).backgroundColor).match(/[\d.]+/g).map(Number); if (c.length < 4 || c[3] > 0.5) return c; } return [0, 0, 0]; };
+      const cx = $("#lg0"), sp = $("#lg0 span"); let atual = -1, alt = y;
+      // fundo da cena que está na frente: o primeiro elemento grande com cor. Fundo confuso? Ponha data-legenda="rgb(17,17,17)" na cena. Imagem embaixo da legenda? data-ly="395" muda a altura dela naquela cena
+      const fundoAgora = () => { alt = y; for (const e of document.elementsFromPoint(540, 1530)) { if (e.offsetWidth < 500 || e.offsetHeight < 900) continue; const c = (e.dataset.legenda || getComputedStyle(e).backgroundColor).match(/[\d.]+/g).map(Number); if (c.length < 4 || c[3] > 0.5) { alt = +e.closest("[data-ly]")?.dataset.ly || y; return c; } } return [0, 0, 0]; };
       const cores = ([r, g, b]) => { const claro = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255, tinta = claro > 0.62 || (r > 200 && b < 90); return { halo: `rgb(${r},${g},${b})`, base: tinta ? "rgba(17,17,17,.6)" : "#fff", acesa: tinta ? "#111" : "#ffcc00" }; };
       f.quadro((t) => {
         const k = L.findIndex((l) => t >= l.i - 0.04 && t < l.f - 0.04); cx.style.visibility = k < 0 ? "hidden" : "visible"; if (k < 0) return;
-        if (k !== atual) { atual = k; sp.className = L[k].forte ? "forte" : ""; sp.innerHTML = L[k].b.map((p) => `<b>${p[0]}</b>`).join(" "); }
-        const l = L[k], c = cores(fundoAgora()); let on = 0; l.b.forEach((p, i) => { if (t >= l.t0 + p[1] - 0.04) on = i; }); sp.style.webkitTextStrokeColor = c.halo; [...sp.children].forEach((e, i) => (e.style.color = i === on ? c.acesa : c.base));
+        if (k !== atual) { atual = k; sp.className = L[k].forte ? "forte" : ""; sp.innerHTML = `<i>${L[k].b.map((p) => p[0]).join(" ")}</i>` + L[k].b.map((p) => `<b>${p[0]}</b>`).join(" "); }
+        const l = L[k], c = cores(fundoAgora()); let on = 0; l.b.forEach((p, i) => { if (t >= l.t0 + p[1] - 0.04) on = i; }); cx.style.top = alt + "px"; const hl = sp.firstChild; hl.style.webkitTextStrokeColor = hl.style.color = c.halo; [...sp.children].slice(1).forEach((e, i) => (e.style.color = i === on ? c.acesa : c.base));
         sp.style.transform = `translateY(${(1 - Math.min(1, (t - l.i + 0.07) / 0.1)) * 16}px)`;
       });
     },
@@ -103,7 +103,7 @@ function Filme({ duracao, trilha, volume = 0.5, entraTrilha = 0, saiTrilha, mont
       tl.fromTo("#wm path", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.03 }, t + 0.75);
       // a frase entra junto com a voz, e "próximo nível" bate com ela
       const V0 = t + 0.35, A = VOZ.assinatura?.palavras, sua = V0 + (A?.[2][1] ?? 1.0) - 0.06, hit = V0 + (A?.[5][1] ?? 1.7) - 0.04;
-      tl.fromTo("#fecho p", { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, sua).set("#fecho p span", { display: "inline-block", autoAlpha: 0 }, 0).set("#fecho p span", { autoAlpha: 1 }, hit).fromTo("#fecho p span", { scale: 1.7, transformOrigin: "0% 60%" }, { scale: 1, duration: 0.2, ease: "power4.in", immediateRender: false }, hit)
+      tl.fromTo("#fecho p", { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, sua).set("#fecho p span", { display: "inline-block", transformOrigin: "0% 60%", autoAlpha: 0 }, 0).set("#fecho p span", { autoAlpha: 1 }, hit).fromTo("#fecho p span", { scale: 1.22 }, { scale: 1, duration: 0.2, ease: "power4.in", immediateRender: false }, hit)
         .fromTo("#fecho svg", { scale: 1 }, { scale: 1.05, duration: hit + 0.2 - t, ease: "none" }, t).to("#fecho svg", { scale: 1.16, duration: 0.09, ease: "power2.out" }, hit + 0.2).to("#fecho svg", { scale: 1.08, duration: 0.6, ease: "elastic.out(1,0.4)" }, hit + 0.29).to("#fecho p", { scale: 1.07, transformOrigin: "50% 50%", duration: 0.09, yoyo: true, repeat: 1 }, hit + 0.2);
       f.som("vup", t, 0.5); f.som("baque", t + 0.62, 0.7); f.som("sobe", hit - 0.95, 0.45, 1.3); f.som("baque", hit + 0.18, 1.3, 0.85); f.som("baque", hit + 0.2, 0.8, 0.6);
       if (voz) f.voz("assinatura", V0, 1.12);
