@@ -14,7 +14,8 @@ const CANAL = "6b2be16101be4a856cc8f6eb";
 const { BUFFER_API_KEY, MEDIA_BASE_URL } = process.env;
 const [arg, urlTeste] = process.argv.slice(2);
 const teste = arg === "--testar";
-if (!teste && !/^\d{4}-\d{2}-\d{2}(-[a-z0-9]+)?$/.test(arg ?? "")) throw new Error("uso: node publish-tiktok.mjs AAAA-MM-DD | --testar URL");
+const situacao = arg === "--situacao";
+if (!teste && !situacao && !/^\d{4}-\d{2}-\d{2}(-[a-z0-9]+)?$/.test(arg ?? "")) throw new Error("uso: node publish-tiktok.mjs AAAA-MM-DD | --testar URL");
 if (!BUFFER_API_KEY) {
   if (teste) throw new Error("o secret BUFFER_API_KEY não está cadastrado");
   console.log("TikTok: sem BUFFER_API_KEY, pulando"); process.exit(0);
@@ -52,10 +53,18 @@ if (teste) {
   process.exit(0);
 }
 
+// --situacao <id>: pergunta ao Buffer se o envio saiu, sem publicar nada
+if (situacao) {
+  const { post } = await gql(`query Ver($input: PostInput!) { post(input: $input) { status externalLink error { message } } }`, { input: { id: urlTeste } });
+  console.log(`TikTok: status ${post.status}; link ${post.externalLink ?? "-"}; erro ${post.error?.message ?? "-"}`);
+  process.exit(0);
+}
+
 const logFile = path.join(here, "tiktok.json");
 const log = existsSync(logFile) ? JSON.parse(readFileSync(logFile, "utf8")) : {};
 if (log[arg]) { console.log(`TikTok: ${arg} já publicado`); process.exit(0); }
 const dados = JSON.parse(readFileSync(path.join(here, "posts", `${arg}.json`), "utf8"));
+if (dados.aprovado !== true) throw new Error(`${arg} não tem o ok do dono`);
 if (!(dados.video || dados.reel || dados.filme) || dados.story) { console.log(`TikTok: ${arg} não é vídeo, pulando`); process.exit(0); }
 if (!MEDIA_BASE_URL) throw new Error("falta MEDIA_BASE_URL");
 const post = await criar(dados.caption, `${MEDIA_BASE_URL.replace(/\/$/, "")}/${arg}/reel.mp4`, { mode: "shareNow" });

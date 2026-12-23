@@ -1,28 +1,56 @@
-# Testa a ligação com o TikTok (Buffer) sem publicar: cria um rascunho e apaga.
+# TikTok (Buffer) na mão: testar sem publicar (video), publicar um post aprovado que ficou de fora (data)
+# ou ver se um envio saiu (envio).
 name: Testar TikTok
 
 on:
   workflow_dispatch:
     inputs:
       video:
-        description: "URL pública de um vídeo MP4"
-        required: true
+        description: "Teste: URL pública de um MP4 (cria rascunho e apaga)"
+        required: false
+      data:
+        description: "Publicar: data do post já aprovado (o vídeo precisa estar no ar no Pages)"
+        required: false
+      envio:
+        description: "Conferir: id do envio no Buffer"
+        required: false
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency: post
 
 jobs:
   testar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Criar rascunho e apagar
+      - name: Rodar
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          MEDIA_BASE_URL: https://15vitorgabriel.github.io/vg-instagram
           VIDEO: ${{ inputs.video }}
+          DATA: ${{ inputs.data }}
+          ENVIO: ${{ inputs.envio }}
         run: |
-          curl -sfIL "$VIDEO" >/dev/null || { echo "o vídeo não está no ar: $VIDEO"; exit 1; }
-          node publish-tiktok.mjs --testar "$VIDEO"
+          if [ -n "$ENVIO" ]; then node publish-tiktok.mjs --situacao "$ENVIO"
+          elif [ -n "$DATA" ]; then
+            curl -sfIL "$MEDIA_BASE_URL/$DATA/reel.mp4" >/dev/null || { echo "o vídeo não está no ar"; exit 1; }
+            node publish-tiktok.mjs "$DATA"
+          else node publish-tiktok.mjs --testar "$VIDEO"; fi
+      - name: Salvar registro
+        if: inputs.data != ''
+        run: |
+          [ -f tiktok.json ] || exit 0
+          git config user.name "vg-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tiktok.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Publicado no TikTok: ${{ inputs.data }}"
+          for i in 1 2 3 4 5; do git push && exit 0; git pull --rebase -q; sleep 4; done
+          exit 1
