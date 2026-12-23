@@ -19,6 +19,10 @@ on:
         description: "Só testar: monta o post no Instagram sem publicar"
         type: boolean
         default: false
+      na_hora:
+        description: "Deixar tudo pronto e publicar na hora marcada do post (disparar um pouco antes)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -117,6 +121,7 @@ jobs:
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          NA_HORA: ${{ inputs.na_hora && '1' || '' }}
           MEDIA_BASE_URL: ${{ steps.pages.outputs.page_url || steps.pages2.outputs.page_url || steps.pages3.outputs.page_url }}
         run: |
           MEDIA_BASE_URL="${MEDIA_BASE_URL%/}"

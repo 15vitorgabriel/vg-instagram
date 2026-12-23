@@ -102,6 +102,12 @@ if (video) {
 }
 await ready(creation);
 if (check) { console.log(`${date}: container ${creation} pronto, NÃO publicado (--check)`); process.exit(0); }
+// NA_HORA: o post já está montado no Instagram; espera a hora marcada (campo "hora", padrão 18h de Brasília) e publica em ponto
+if (process.env.NA_HORA) {
+  const falta = new Date(`${date.slice(0, 10)}T${String(post.hora ?? 18).padStart(2, "0")}:00:00-03:00`) - Date.now();
+  if (falta > 5 * 3600e3) throw new Error("falta tempo demais para a hora do post: dispare mais perto");
+  if (falta > 0) { console.log(`${date}: pronto, esperando ${Math.round(falta / 60000)} min até a hora marcada`); await sleep(falta); }
+}
 const { id } = await call(`${IG_USER_ID}/media_publish`, { creation_id: creation });
 
 log[date] = { id, at: new Date().toISOString() };
