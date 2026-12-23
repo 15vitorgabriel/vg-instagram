@@ -1,0 +1,23 @@
+{
+ "IG_ACCESS_TOKEN": {
+  "eu": "(#100) Tried accessing nonexisting field (category)",
+  "paginas": []
+ },
+ "FB_PAGE_TOKEN": {
+  "tipo": "PAGE",
+  "app": "VG Posts",
+  "valida": true,
+  "expira": 0,
+  "escopos": [
+   "pages_show_list",
+   "business_management",
+   "instagram_manage_insights",
+   "pages_read_engagement",
+   "pages_manage_posts",
+   "public_profile"
+  ],
+  "eu": "VG Tecnologia",
+  "categoria": "Information Technology Company",
+  "paginas": "(#100) Tried accessing nonexisting field (accounts)"
+ }
+}
