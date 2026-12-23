@@ -21,8 +21,10 @@ jobs:
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           while read -r s; do [ -n "$s" ] && node avulsa/fecho/gravar.mjs "$s"; done < avulsa/fecho/roda.txt
+          pip install -q faster-whisper numpy
+          for s in $(cat avulsa/fecho/roda.txt); do python3 filme/alinhar.py avulsa/fecho/$s.flac avulsa/fecho/$s.json avulsa/fecho/$s || echo "corte falhou: $s"; done
           git config user.name "vg-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add avulsa/fecho/*.flac
+          git add avulsa/fecho
           git commit -m "Voz do fecho gravada"
           git push origin HEAD:voz-fecho
