@@ -1,0 +1,28 @@
+# Testa a ligação com o TikTok (Buffer) sem publicar: cria um rascunho e apaga.
+name: Testar TikTok
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "URL pública de um vídeo MP4"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Criar rascunho e apagar
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          VIDEO: ${{ inputs.video }}
+        run: |
+          curl -sfIL "$VIDEO" >/dev/null || { echo "o vídeo não está no ar: $VIDEO"; exit 1; }
+          node publish-tiktok.mjs --testar "$VIDEO"
