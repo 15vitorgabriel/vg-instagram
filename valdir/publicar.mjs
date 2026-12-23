@@ -1,6 +1,6 @@
-// Posta os vídeos do Valdir Resolve no Instagram e na Página do Facebook ao mesmo tempo.
+// Posta os vídeos do Valdir Resolve no Instagram, na Página do Facebook e no TikTok (pelo Buffer) ao mesmo tempo.
 //   node valdir/publicar.mjs           -> prepara os posts de hoje, espera a hora e publica
-//   node valdir/publicar.mjs --testar  -> manda o vídeo para os dois e PARA antes de publicar
+//   node valdir/publicar.mjs --testar  -> manda o vídeo para as redes e PARA antes de publicar
 // Cada post é um arquivo em valdir/posts/ (data, hora, aprovado, video, capa_ms, legenda). Só sai com "aprovado": true.
 // O vídeo fica num ramo próprio do repositório (campo "video"), no arquivo video.mp4, e vai direto daqui para a Meta.
 // O que já saiu fica em valdir/publicado.json, gravado logo depois de cada rede, para nunca sair duas vezes.
@@ -28,6 +28,23 @@ async function enviar(url, video) {
   if (!res.ok || /"success":\s*false/.test(txt)) throw new Error(`envio do vídeo: ${txt.slice(0, 400)}`);
 }
 
+// TikTok sai pelo Buffer (a API do próprio TikTok só postaria em privado). Mesma chave da VG, mas só neste canal, o do Valdir.
+const CANAL = "6b2c06dd01be4a856ccbe024", CHAVE = (process.env.BUFFER_API_KEY ?? "").trim();
+async function buffer(query, variables) {
+  const res = await fetch("https://api.buffer.com", { method: "POST", headers: { Authorization: `Bearer ${CHAVE}`, "Content-Type": "application/json" }, body: JSON.stringify({ query, variables }) });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || body.errors) throw new Error(`Buffer ${res.status}: ${JSON.stringify(body.errors ?? body).slice(0, 600)}`);
+  return body.data;
+}
+const endereco = (p) => `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/${p.video}/video.mp4`;
+async function criarNoBuffer(p, extra) {
+  const video = { url: endereco(p), ...(p.capa_ms ? { metadata: { thumbnailOffset: p.capa_ms } } : {}) };
+  const { createPost } = await buffer(`mutation Criar($input: CreatePostInput!) { createPost(input: $input) { __typename ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }`,
+    { input: { text: p.legenda, channelId: CANAL, schedulingType: "automatic", assets: [{ video }], ...extra } });
+  if (!createPost.post) throw new Error(`Buffer recusou: ${createPost.message ?? createPost.__typename}`);
+  return createPost.post;
+}
+
 const registro = () => (existsSync(LOG) ? JSON.parse(readFileSync(LOG, "utf8")) : {});
 async function anotar(id, rede, valor) {
   const r = registro(); (r[id] ??= {})[rede] = { id: valor, em: new Date().toISOString() };
@@ -47,7 +64,7 @@ const redes = {
       const comum = { media_type: "REELS", caption: p.legenda, share_to_feed: "true", ...(p.capa_ms ? { thumb_offset: String(p.capa_ms) } : {}) };
       // Caminho 1: o Instagram busca o vídeo no endereço público do ramo. Caminho 2: envio direto daqui.
       let c;
-      if (tentativa !== 2) c = await api(`${INSTA}/media`, { ...comum, video_url: `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/${p.video}/video.mp4` });
+      if (tentativa !== 2) c = await api(`${INSTA}/media`, { ...comum, video_url: endereco(p) });
       else {
         c = await api(`${INSTA}/media`, { ...comum, upload_type: "resumable" });
         try { await enviar(c.uri ?? `https://rupload.facebook.com/ig-api-upload/v21.0/${c.id}`, video); }
@@ -91,6 +108,36 @@ const redes = {
       return "ainda processando";
     },
   },
+  tiktok: {
+    async jaSaiu(p) {
+      const org = (await buffer("query { account { organizations { id } } }")).account.organizations[0].id;
+      const { posts } = await buffer(`query Ver($input: PostsInput!) { posts(first: 20, input: $input) { edges { node { id text status } } } }`, { input: { organizationId: org, filter: { channelIds: [CANAL] } } });
+      return posts.edges.map((e) => e.node).find((n) => igual(n.text, p.legenda) && !["draft", "error"].includes(n.status))?.id;
+    },
+    // Confere o canal antes da hora; no teste, cria um rascunho igual ao post de verdade e apaga
+    async preparar(p) {
+      const { channel } = await buffer("query Canal($input: ChannelInput!) { channel(input: $input) { name service isDisconnected } }", { input: { id: CANAL } });
+      if (channel.name !== "valdirresolve" || channel.service !== "tiktok" || channel.isDisconnected) throw new Error(`canal do TikTok errado ou desconectado: ${JSON.stringify(channel)}`);
+      if (testar) {
+        const r = await criarNoBuffer(p, { mode: "addToQueue", saveToDraft: true });
+        try { console.log("tiktok: rascunho", JSON.stringify((await buffer("query Ver($input: PostInput!) { post(input: $input) { status channelId error { message } assets { __typename mimeType source thumbnail } } }", { input: { id: r.id } })).post)); }
+        catch (e) { console.log(`tiktok: rascunho sem detalhe: ${e.message}`); }
+        const d = await buffer("mutation Apagar($input: DeletePostInput!) { deletePost(input: $input) { __typename } }", { input: { id: r.id } });
+        console.log(`tiktok: rascunho apagado (${d.deletePost.__typename})`);
+      }
+      return CANAL;
+    },
+    publicar: async (p) => (await criarNoBuffer(p, { mode: "shareNow" })).id,
+    async link(id) {
+      for (let i = 0; i < 75; i++) {
+        const { post } = await buffer("query Ver($input: PostInput!) { post(input: $input) { status externalLink error { message } } }", { input: { id } });
+        if (post.status === "sent") return post.externalLink ?? "(sem link ainda)";
+        if (post.status === "error") throw new Error(`o TikTok recusou: ${post.error?.message}`);
+        await dorme(4000);
+      }
+      return "ainda processando";
+    },
+  },
 };
 
 const quando = (p) => new Date(`${p.data}T${p.hora}:00-03:00`).getTime();
@@ -104,6 +151,7 @@ const fila = posts.filter((p) => Object.keys(redes).some((r) => !feito[p.id]?.[r
 if (!fila.length) { console.log("nada para postar agora"); process.exit(0); }
 
 let falhou = false;
+if (!CHAVE) { delete redes.tiktok; console.log("tiktok: sem BUFFER_API_KEY, pulando"); }
 for (const p of fila) {
   git("fetch", "-q", "--depth", "1", "origin", p.video);
   const video = git("show", "FETCH_HEAD:video.mp4");
