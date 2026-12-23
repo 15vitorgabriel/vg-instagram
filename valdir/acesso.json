@@ -21,7 +21,9 @@
   "escopos": [
    "pages_show_list",
    "business_management",
+   "instagram_basic",
    "instagram_manage_insights",
+   "instagram_content_publish",
    "pages_read_engagement",
    "pages_manage_posts",
    "public_profile"
@@ -31,5 +33,45 @@
   "eu": "VG Tecnologia",
   "categoria": "Information Technology Company",
   "paginas": "(#100) Tried accessing nonexisting field (accounts)"
+ },
+ "VALDIR_PAGE_TOKEN": {
+  "tipo": "PAGE",
+  "app": "VG Posts",
+  "valida": true,
+  "expira": 0,
+  "escopos": [
+   "pages_show_list",
+   "business_management",
+   "instagram_basic",
+   "instagram_manage_insights",
+   "instagram_content_publish",
+   "pages_read_engagement",
+   "pages_manage_posts",
+   "public_profile"
+  ],
+  "ig": "Unsupported get request. Object with ID '17841480450872907' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+  "id": "1554191691102427",
+  "eu": "Valdir Resolve",
+  "categoria": "Digital creator",
+  "paginas": "(#100) Tried accessing nonexisting field (accounts)"
+ },
+ "VALDIR": {
+  "pagina": "Valdir Resolve",
+  "publicada": true,
+  "insta": "valdirresolve",
+  "cota": [
+   {
+    "quota_usage": 0,
+    "config": {
+     "quota_total": 100,
+     "quota_duration": 86400
+    }
+   }
+  ],
+  "reels": "ok",
+  "tipo": "PAGE",
+  "expira": "não expira",
+  "acesso_dados_ate": 1805809788,
+  "dono": "1554191691102427"
  }
 }
