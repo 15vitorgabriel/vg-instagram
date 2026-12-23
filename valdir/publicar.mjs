@@ -118,7 +118,10 @@ for (const p of fila) {
     }
     if (!p[nome]) falhou = true;
   }));
-  if (testar) { console.log(`${p.id}: TESTE, nada foi publicado`); continue; }
+  if (testar) {
+    for (const [n, r] of Object.entries(redes)) console.log(`${n}: trava de repetição ok, ${(await r.jaSaiu(p)) ? "JÁ ESTÁ publicado" : "ainda não publicado"}`);
+    console.log(`${p.id}: TESTE, nada foi publicado (programado para ${new Date(quando(p)).toISOString()})`); continue;
+  }
   const falta = quando(p) - Date.now();
   if (falta > 0) { console.log(`esperando ${Math.round(falta / 60000)} min até ${p.hora}`); await dorme(falta); }
   const saiu = await Promise.all(Object.entries(redes).filter(([n]) => p[n]).map(async ([nome, r]) => {
