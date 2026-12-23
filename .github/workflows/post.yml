@@ -37,7 +37,10 @@ jobs:
     runs-on: ubuntu-latest
     environment: github-pages
     steps:
+      # sempre a versão mais nova do branch: uma rodada que ficou na fila precisa enxergar o que a anterior já publicou
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       # reel.mjs usa o WebSocket nativo do Node 22 para controlar o Chrome
       - uses: actions/setup-node@v4
         with:
@@ -149,7 +152,11 @@ jobs:
           git config user.name "vg-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add published.json 2>/dev/null || true; git add facebook.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "Publicado: ${{ steps.ids.outputs.ids }}" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "Publicado: ${{ steps.ids.outputs.ids }}"
+          # se alguém salvou algo no meio tempo, junta e tenta de novo: sem esse registro o post sairia repetido
+          for i in 1 2 3 4 5; do git push && exit 0; git pull --rebase -q; sleep 4; done
+          exit 1
 
       # Locução do próximo reel, feita com antecedência e guardada no repositório (assets/voz/ID): o plano grátis do
       # Gemini só dá 10 falas por dia, então o dia do reel não pode depender da cota.
