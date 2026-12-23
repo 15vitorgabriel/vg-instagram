@@ -1,0 +1,72 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/kit.css">
+<!-- Suspense: uma barra que trava em 99%. O gancho é a espera. Fundo branco, uma barra e nada mais. -->
+<style>
+ #palco { background: #fff; color: #111; }
+ #desafio { position: absolute; left: 70px; right: 70px; top: 290px; font-size: 92px; }
+ #carga { position: absolute; left: 70px; right: 70px; top: 790px; }
+ #num { font: 800 330px/0.9 "Inter Tight"; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+ #trilho { height: 74px; border: 7px solid #111; margin-top: 34px; padding: 8px; } #cheia { height: 100%; width: 100%; background: #111; transform-origin: 0 50%; }
+ #lg { margin-top: 26px; font: 500 42px/1 "Inter Tight"; color: #6a6a6a; }
+ #c2 { background: #000; color: #fff; } #sete { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font: 800 900px/0.86 "Inter Tight"; letter-spacing: -0.06em; color: #ffcc00; }
+ #seg { position: absolute; left: 0; right: 0; top: 1130px; text-align: center; font-size: 150px; }
+ #sub { position: absolute; left: 90px; right: 90px; top: 1300px; text-align: center; font: 500 50px/1.2 "Inter Tight"; color: #b5b5b5; }
+ #c3 { background: #e9e9e6; } #tit3 { position: absolute; left: 70px; right: 70px; top: 240px; font-size: 128px; color: #111; }
+ #cel { position: absolute; left: 50%; top: 520px; width: 560px; height: 1180px; margin-left: -280px; border-radius: 74px; background: #111; padding: 16px; zoom: 1.22; } #tela { position: relative; width: 100%; height: 100%; border-radius: 60px; overflow: hidden; background: #fff; }
+ .pg { position: absolute; inset: 0; } #url { position: absolute; left: 24px; right: 24px; top: 66px; height: 62px; border-radius: 14px; background: #ececea; font: 500 26px/62px "Inter Tight"; padding: 0 22px; color: #444; z-index: 3; }
+ #cron { position: absolute; left: 0; right: 0; top: 440px; text-align: center; font: 700 150px/1 "Inter Tight"; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: #111; }
+ #cronl { position: absolute; left: 0; right: 0; top: 610px; text-align: center; font: 500 30px/1 "Inter Tight"; color: #8a8a8a; }
+ #fio { position: absolute; left: 0; top: 140px; height: 6px; width: 100%; background: #2f6bff; transform-origin: 0 50%; }
+ .res { position: absolute; left: 26px; right: 26px; height: 190px; border-bottom: 2px solid #ececea; } .res small { display: block; font: 500 23px/1 "Inter Tight"; color: #5f6368; } .res b { display: block; margin: 14px 0 16px; font: 600 35px/1.1 "Inter Tight"; color: #1a3fb8; } .res i { display: block; height: 15px; background: #e3e3e0; margin-bottom: 11px; }
+ #conc { background: #0f7a4b; color: #fff; } #conc .t { position: absolute; left: 34px; right: 34px; top: 200px; font: 800 74px/0.98 "Inter Tight"; letter-spacing: -0.04em; } #conc .b { position: absolute; left: 34px; top: 470px; padding: 24px 34px; background: #fff; color: #0f7a4b; font: 700 32px/1 "Inter Tight"; } #conc .f { position: absolute; left: 0; right: 0; bottom: 0; height: 430px; background: #0b5c38; }
+ #dedo { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: rgba(20,20,20,.28); border: 4px solid rgba(20,20,20,.5); z-index: 8; }
+ #fonte { position: absolute; left: 70px; right: 70px; top: 400px; font: 500 40px/1.2 "Inter Tight"; color: #5b5b58; }
+ #c4 { background: #ffcc00; color: #111; } #c4 .h { position: absolute; left: 70px; right: 60px; top: 560px; font-size: 172px; }
+</style></head><body><div id="palco">
+ <div class="cheio" id="c1"><div class="h" id="desafio">Duvido você esperar chegar em 100%.</div><div id="carga"><div id="num">0%</div><div id="trilho"><div id="cheia"></div></div><div id="lg">carregando</div></div></div>
+ <div class="cheio" id="c2"><div id="sete">7</div><div class="h" id="seg">segundos.</div><div id="sub">por uma barra que nunca ia terminar</div></div>
+ <div class="cheio" id="c3"><div class="h" id="tit3">Seu cliente não espera 3.</div><div id="cel"><div id="tela">
+   <div class="pg" id="g1"><div id="url">suaempresa.com.br</div><div id="fio"></div><div id="cron">0,0</div><div id="cronl">segundos olhando para o branco</div></div>
+   <div class="pg" id="g2" style="background:#fff"><div id="url">seu serviço perto de mim</div><div class="res" style="top:180px"><small>suaempresa.com.br</small><b style="color:#9b9b9b">Sua empresa</b><i></i><i style="width:70%"></i></div><div class="res" id="rc" style="top:404px"><small>concorrente.com.br</small><b>O concorrente</b><i></i><i style="width:80%"></i></div><div class="res" style="top:628px"><small>outro.com.br</small><b>Outra opção</b><i></i><i style="width:60%"></i></div></div>
+   <div class="pg" id="conc"><div class="t">Oi! Já abriu.</div><div class="b">Chamar agora</div><div class="f"></div></div>
+   <div id="dedo"></div></div></div></div>
+ <div class="cheio" id="c4"><div class="h" id="f4">Site rápido segura quem chegou.</div></div>
+</div><script src="../lib/gsap.min.js"></script><script src="../lib/palavra.js"></script><script src="../lib/kit.js"></script><script>
+Filme({ duracao: 21.6, trilha: "casa", volume: 0.42, entraTrilha: 14.35, montar(tl, f) {
+  if (D.desafio) $("#desafio").textContent = D.desafio;
+  window.__capa = 5.0;
+  tl.set("#c2, #c3, #c4", { autoAlpha: 0 }, 0);
+  // porcentagem: corre, desacelera e trava em 99 (ainda dá uma recuada)
+  const P = [[0, 3], [0.35, 31], [0.7, 58], [1.0, 71], [1.4, 84], [1.9, 91], [2.5, 95], [3.1, 97], [3.7, 98], [4.3, 99], [5.35, 98], [6.0, 99], [6.99, 99]];
+  const pc = (t) => { let v = P[0][1]; for (let i = 0; i < P.length - 1; i++) if (t >= P[i][0]) v = i < 4 ? P[i][1] + (P[i + 1][1] - P[i][1]) * Math.min(1, (t - P[i][0]) / (P[i + 1][0] - P[i][0])) : P[i][1]; if (t >= 6.99) v = 99; return Math.round(v); };
+  f.quadro((t) => { if (t > 7.1) return; const v = pc(t); $("#num").textContent = v + "%"; $("#cheia").style.transform = `scaleX(${v / 100})`; $("#lg").textContent = t > 6.0 ? "quase" : "carregando" + ".".repeat(1 + Math.floor(t * 3) % 3); });
+  let ant = 3; for (let t = 0; t < 6.99; t += 1 / 30) { const v = pc(t); if (v !== ant && (v > 80 || Math.floor(v / 6) !== Math.floor(ant / 6))) v < ant ? f.som("boing", t, 0.8) : f.som("tecla", t, 0.55, 0.8 + v / 160); ant = v; }
+  tl.to("#trilho", { x: 9, duration: 0.05, repeat: 7, yoyo: true }, 6.45).to("#num", { scale: 1.04, transformOrigin: "0 60%", duration: 0.5, ease: "power1.in" }, 6.45);
+  f.som("sobe", 5.62, 0.45);
+  // corte seco
+  const A = 7.0; f.mostra("#c2", A); f.som("baque", A, 1);
+  f.voz("espera1", A + 0.1);
+  tl.fromTo("#sete", { scale: 1.6 }, { scale: 1, duration: 0.35, ease: "expo.out" }, A + 0.78 - 0.1).fromTo("#sete", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.02 }, A + 0.68);
+  f.som("baque", A + 0.7, 0.7);
+  tl.fromTo("#seg", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, A + 1.15)
+    .fromTo("#sub", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "expo.out" }, A + 1.75)
+    .to("#sete", { rotation: 24, y: 1500, duration: 0.55, ease: "power3.in" }, A + 3.3).to("#seg, #sub", { y: 900, autoAlpha: 0, duration: 0.4, ease: "power3.in" }, A + 3.38);
+  f.som("vup", A + 3.4, 0.4);
+  const B = 10.75; f.mostra("#c3", B); f.voz("espera2", B + 0.15);
+  tl.fromTo("#cel", { y: 1100, rotation: 7 }, { y: 0, rotation: 0, duration: 0.6, ease: "expo.out" }, B)
+    .fromTo("#tit3", { autoAlpha: 0, x: -80 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "expo.out" }, B + 0.25)
+    .set("#g2, #conc", { autoAlpha: 0 }, 0).fromTo("#fio", { scaleX: 0.02 }, { scaleX: 0.42, duration: 1.7, ease: "power4.out" }, B + 0.1);
+  f.quadro((t) => { const c = Math.max(0, Math.min(3, (t - B - 0.1) * 1.72)); $("#cron").textContent = c.toFixed(1).replace(".", ","); $("#cron").style.color = c >= 3 ? "#e0322b" : "#111"; });
+  for (let i = 0; i < 6; i++) f.som("tecla", B + 0.15 + i * 0.29, 0.4, 1.3);
+  const C = B + 1.95; f.voz("espera3", C);
+  tl.fromTo("#dedo", { autoAlpha: 0, x: -20, y: 620, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.14 }, C - 0.1).to("#dedo", { x: 380, duration: 0.32, ease: "power2.in" }, C + 0.05)
+    .to("#g1", { x: 560, duration: 0.36, ease: "power2.inOut" }, C + 0.1).set("#g2", { autoAlpha: 1 }, C + 0.1).fromTo("#g2", { x: -170 }, { x: 0, duration: 0.36, ease: "power2.inOut" }, C + 0.1)
+    .to("#dedo", { x: 210, y: 470, duration: 0.42, ease: "power3.inOut" }, C + 0.62).to("#dedo", { scale: 0.76, duration: 0.08 }, C + 1.1).to("#dedo", { scale: 1, autoAlpha: 0, duration: 0.2 }, C + 1.2)
+    .to("#rc", { backgroundColor: "#eef2ff", duration: 0.06 }, C + 1.1).set("#conc", { autoAlpha: 1 }, C + 1.24).fromTo("#conc", { clipPath: "inset(38% 0% 40% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.26, ease: "expo.out" }, C + 1.24)
+    .fromTo("#conc .t, #conc .b", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, stagger: 0.07, ease: "back.out(1.8)" }, C + 1.28);
+  f.som("vup", C + 0.08, 0.5); f.som("clique", C + 1.12, 0.9); f.som("plim", C + 1.26, 0.5);
+  const E4 = 14.95; f.mostra("#c4", E4); f.som("baque", E4, 0.9); tl.fromTo("#c4", { clipPath: "polygon(0 0,0 0,0 0,0 0)" }, { clipPath: "polygon(0% 0%, 310% 0%, 0% 180%, 0% 180%)", duration: 0.4, ease: "power3.in" }, E4 - 0.02);
+  $("#f4").innerHTML = $("#f4").textContent.split(" ").map((w) => `<span style="display:inline-block;overflow:hidden;padding:.06em .04em .16em 0;margin-bottom:-.16em"><span class="pw" style="display:inline-block">${w}</span></span>`).join(" ");
+  tl.fromTo("#f4 .pw", { yPercent: 115 }, { yPercent: 0, duration: 0.45, ease: "expo.out", stagger: 0.09 }, E4 + 0.22);
+  f.fecho(17.05);
+} });
+</script></body></html>

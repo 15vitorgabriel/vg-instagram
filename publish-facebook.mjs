@@ -25,7 +25,7 @@ if (log[date]) { console.log(`Facebook: ${date} já publicado`); process.exit(0)
 const post = JSON.parse(readFileSync(path.join(here, "posts", `${date}.json`), "utf8"));
 const base = MEDIA_BASE_URL.replace(/\/$/, "");
 const images = (post.slides ?? []).map((_, i) => `${base}/${date}/${i + 1}.jpg`);
-const video = (post.video || post.reel) && `${base}/${date}/reel.mp4`;
+const video = (post.video || post.reel || post.filme) && `${base}/${date}/reel.mp4`;
 
 async function call(endpoint, params = {}, { url } = {}) {
   const res = await fetch(url ?? `${API}/${endpoint}`, { method: "POST", headers: { Authorization: `Bearer ${FB_PAGE_TOKEN}` }, body: new URLSearchParams(params) });

@@ -1,0 +1,68 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/kit.css">
+<!-- Mapa em 3D: o cliente procura, os alfinetes caem nos vizinhos e a sua empresa fica apagada, até entrar no mapa. -->
+<style>
+ #palco { background: #dfe7dc; color: #111; } #cena { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 30%; overflow: hidden; }
+ #chao { position: absolute; left: 50%; top: 43%; width: 3200px; height: 3200px; margin: -1600px 0 0 -1600px; transform-style: preserve-3d; } #chao > svg { position: absolute; inset: 0; }
+ .bl { position: absolute; transform-style: preserve-3d; } .bl div { position: absolute; }
+ .mk { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; } #pinos { position: absolute; inset: 0; overflow: hidden; } .pino { position: absolute; left: 0; top: 0; width: 0; height: 0; } .pino .p { position: absolute; left: -75px; bottom: 0; width: 150px; height: 190px; transform-origin: 50% 100%; } .pino .n { position: absolute; left: 50%; bottom: 196px; transform: translateX(-50%); white-space: nowrap; background: #fff; font: 700 40px/1 "Inter Tight"; padding: 16px 20px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+ .pino .s { position: absolute; left: -46px; top: -14px; width: 92px; height: 28px; border-radius: 50%; background: rgba(0,0,0,.24); }
+ #busca { position: absolute; left: 50px; right: 50px; top: 236px; height: 132px; background: #fff; border-radius: 24px; display: flex; align-items: center; gap: 26px; padding: 0 34px; font: 500 50px/1 "Inter Tight"; letter-spacing: -0.02em; box-shadow: 0 12px 40px rgba(20,40,20,.22); z-index: 20; } #busca i { width: 4px; height: 58px; background: #2f6bff; margin-left: -20px; }
+ #leg { position: absolute; left: 50px; right: 50px; top: 1190px; font-size: 128px; z-index: 21; } #leg span { position: absolute; left: 0; top: 0; right: 0; background: #111; color: #fff; padding: 22px 30px 34px; box-decoration-break: clone; width: max-content; max-width: 980px; }
+ #sua { position: absolute; font: 700 44px/1 "Inter Tight"; white-space: nowrap; }
+</style></head><body><div id="palco"><div id="cena"><div id="chao"></div></div><div id="pinos"></div>
+ <div id="busca"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span id="q"></span><i></i></div>
+ <div class="h" id="leg"><span id="l0">A duas quadras de você.</span><span id="l1">Achou 4 empresas.</span><span id="l2" style="background:#e0322b">A sua não apareceu.</span><span id="l3" style="background:#ffcc00;color:#111">Perfil no Google + site bem feito.</span><span id="l4">Agora você está no mapa.</span></div>
+</div><script src="../lib/gsap.min.js"></script><script src="../lib/palavra.js"></script><script src="../lib/kit.js"></script><script>
+Filme({ duracao: 16.4, trilha: "leve", volume: 0.42, montar(tl, f) {
+  window.__capa = 5.0;
+  const r = acaso(17), ch = $("#chao"), Q = 400, RUA = 74; // quadras de 400, ruas de 74
+  let s = '<svg viewBox="0 0 3200 3200"><rect width="3200" height="3200" fill="#fbfbf8"/>'; const blocos = [];
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) {
+    const x = i * Q + RUA / 2, y = j * Q + RUA / 2, w = Q - RUA, k = `${i},${j}`, parque = ["2,2", "5,4", "6,1", "1,5"].includes(k);
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="14" fill="${parque ? "#b9dfb0" : (i + j) % 2 ? "#e9ebe4" : "#eef0ea"}"/>`;
+    if (parque) for (let n = 0; n < 9; n++) s += `<circle cx="${x + 40 + r() * (w - 80)}" cy="${y + 40 + r() * (w - 80)}" r="${20 + r() * 16}" fill="#93c98a"/>`;
+    else for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) if (r() > 0.16) blocos.push([x + 20 + a * (w / 2 - 4), y + 20 + b * (w / 2 - 4), w / 2 - 36, w / 2 - 36, 40 + r() * 110, k + a + b]);
+  }
+  s += '<path d="M-50 2650 C600 2500 900 2950 1500 2830 S2500 2550 3300 2760 L3300 3000 C2600 2800 2100 3080 1500 3080 S600 2760 -50 2900Z" fill="#a9d3f2"/><path d="M-50 640 L3260 2210" stroke="#f9dd8f" stroke-width="66"/><path d="M-50 640 L3260 2210" stroke="#fff2c4" stroke-width="50"/>';
+  s += '<path id="rota" d="M1200 2000 H1600 V1600 H1860" fill="none" stroke="#2f6bff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  ch.innerHTML = s;
+  const predio = (x, y, w, h, z, cor, id = "") => { const [a, b, c] = cor; ch.insertAdjacentHTML("beforeend", `<div class="bl" ${id ? `id="${id}"` : ""} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div style="width:${w}px;height:${h}px;background:${a};transform:translateZ(${z}px)"></div><div style="width:${w}px;height:${z}px;top:${h}px;background:${b};transform-origin:0 0;transform:rotateX(90deg)"></div><div style="width:${z}px;height:${h}px;left:${w}px;background:${c};transform-origin:0 0;transform:rotateY(-90deg)"></div><div style="width:${z}px;height:${h}px;left:0;background:${c};transform-origin:0 0;transform:rotateY(-90deg)"></div></div>`); };
+  const SX = 1880, SY = 1465; // a sua empresa
+  for (const [x, y, w, h, z] of blocos) { if (Math.hypot(x + w / 2 - SX, y + h / 2 - SY) < 170) continue; if (y > 2440 && y < 3000) continue; const d = (y - 640) - (x) * 0.474; if (d > -200 && d < 90) continue; predio(x, y, w, h, z, ["#ffffff", "#d5d9cf", "#c6cbc0"]); }
+  predio(SX - 80, SY - 70, 160, 140, 96, ["#c9ccc6", "#a9ada5", "#9a9e96"], "minha");
+  const marca = (id, x, y, z = 0) => ch.insertAdjacentHTML("beforeend", `<div class="mk" id="m-${id}" style="left:${x}px;top:${y}px;transform:translateZ(${z}px)"></div>`);
+  const pino = (id, x, y, cor, nome, tinta = "#fff", z = 0) => { marca(id, x, y, z); $("#pinos").insertAdjacentHTML("beforeend", `<div class="pino" id="${id}"><div class="s"></div><div class="v"><div class="p"><svg width="150" height="190" viewBox="0 0 150 190"><path d="M75 188C75 188 10 118 10 72A65 65 0 0 1 140 72C140 118 75 188 75 188Z" fill="${cor}" stroke="#fff" stroke-width="5"/><circle cx="75" cy="72" r="27" fill="${tinta}"/></svg></div><div class="n">${nome}</div></div></div>`); };
+  pino("a0", 1290, 1290, "#e0322b", "Empresa 1"); pino("a1", 2280, 1680, "#e0322b", "Empresa 2"); pino("a2", 1560, 1090, "#e0322b", "Empresa 3"); pino("a3", 2200, 1180, "#e0322b", "Empresa 4");
+  pino("eu", SX, SY, "#ffcc00", "Sua empresa", "#111", 96); pino("cli", 1200, 2000, "#2f6bff", "Cliente");
+  marca("cinza", SX, SY, 96); $("#pinos").insertAdjacentHTML("beforeend", `<div class="pino" id="cinza"><div class="v"><div class="n" style="bottom:26px;background:#8e928b;color:#eceee8">Sua empresa</div></div></div>`);
+  const alt = {}, CHAO = { y: 0 };
+  // câmera do mapa: gira, inclina e corre; os alfinetes ficam sempre de pé e de frente
+  const cam = { x: 1330, y: 1900, z: 250, rx: 46, rz: -24 };
+  f.quadro(() => { ch.style.transform = `translateZ(${cam.z}px) rotateX(${cam.rx}deg) rotateZ(${cam.rz}deg) translate(${1600 - cam.x}px,${1600 - cam.y}px)`; $$(".pino").forEach((p) => { const c = $("#m-" + p.id).getBoundingClientRect(), k = Math.min(1.5, Math.max(0.55, (c.width + c.height) / 17)); p.style.transform = `translate(${c.left + c.width / 2}px,${c.top + c.height / 2}px) scale(${k})`; $(".v", p).style.transform = `translateY(${(alt[p.id] || CHAO).y / k}px)`; }); });
+  const Q0 = D.busca || "restaurante perto de mim";
+  f.quadro((t) => { $("#q").textContent = Q0.slice(0, Math.max(3, Math.round(Q0.length * Math.min(1, (t + 0.12) / 1.5)))); $("#busca i").style.opacity = t > 1.5 && Math.floor(t * 3) % 2 ? 0 : 1; });
+  for (let i = 0; i < 11; i++) f.som("tecla", 0.05 + i * 0.135 + r() * 0.03, 0.35, 0.95 + r() * 0.3);
+  const cai = (id, t, forca = 0.6) => { const v = (alt[id] = { y: -1500 }); tl.set(`#${id}`, { autoAlpha: 0 }, 0).set(`#${id}`, { autoAlpha: 1 }, t).fromTo(v, { y: -1500 }, { y: 0, duration: 0.3, ease: "power3.in", immediateRender: false }, t).fromTo(`#${id} .p`, { scaleY: 1, scaleX: 1 }, { scaleY: 0.62, scaleX: 1.25, duration: 0.07, immediateRender: false }, t + 0.3).to(`#${id} .p`, { scaleY: 1, scaleX: 1, duration: 0.5, ease: "elastic.out(1.1,0.35)" }, t + 0.37).fromTo(`#${id} .n`, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t + 0.38).fromTo(`#${id} .s`, { scale: 0.2, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3 }, t); f.som("pin", t + 0.3, forca); };
+  const Lr = $("#rota").getTotalLength(); tl.set("#rota", { strokeDasharray: Lr, strokeDashoffset: Lr }, 0);
+  const leg = (i, a, b) => { tl.set(`#l${i}`, { autoAlpha: 0 }, 0).fromTo(`#l${i}`, { autoAlpha: 0, y: 90, rotation: 2.5 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.35, ease: "back.out(1.6)" }, a); if (b) tl.to(`#l${i}`, { autoAlpha: 0, y: -50, duration: 0.18, ease: "power2.in" }, b); };
+  // 1. o cliente
+  tl.to(cam, { x: 1560, y: 1760, z: 60, rx: 50, rz: -12, duration: 3.2, ease: "sine.inOut" }, 0).to("#rota", { strokeDashoffset: 0, duration: 1.3, ease: "power2.inOut" }, 1.35);
+  f.voz("mapa1", 0.55); leg(0, 1.2, 2.95);
+  // 2. a busca e os quatro
+  f.voz("mapa2a", 3.0); f.som("clique", 3.05, 0.9);
+  tl.to("#busca", { scale: 0.96, duration: 0.08, yoyo: true, repeat: 1 }, 3.03).to("#rota", { opacity: 0, duration: 0.3 }, 3.1).to(cam, { x: 1770, y: 1400, z: -330, rx: 44, rz: 8, duration: 1.1, ease: "power3.inOut" }, 3.0);
+  f.voz("mapa2b", 3.85); ["a0", "a1", "a2", "a3"].forEach((a, i) => cai(a, 3.8 + i * 0.23, 0.7)); leg(1, 4.3, 5.75);
+  // 3. a sua, apagada
+  tl.to(cam, { x: SX, y: SY + 40, z: 560, rx: 56, rz: 26, duration: 0.85, ease: "power3.inOut" }, 5.6); f.som("vuush", 5.6, 0.45); f.voz("mapa3", 6.2); f.som("erro", 6.75, 0.3); leg(2, 6.3, 7.75);
+  tl.to(cam, { rz: 32, duration: 1.4, ease: "none" }, 6.45);
+  // 4. entra no mapa
+  f.voz("mapa4a", 7.8); cai("eu", 7.95, 0.2); f.som("baque", 8.24, 1);
+  tl.set("#cinza", { autoAlpha: 0 }, 8.25).to(cam, { z: 500, duration: 0.05 }, 8.24).to(cam, { z: 560, duration: 0.5, ease: "elastic.out(1,0.3)" }, 8.3);
+  f.quadro((t) => { const c = t >= 8.25 ? ["#ffcc00", "#d9a900", "#c69a00"] : ["#c9ccc6", "#a9ada5", "#9a9e96"], d = $$("#minha div"); d[0].style.background = c[0]; d[1].style.background = c[1]; d[2].style.background = d[3].style.background = c[2]; });
+  leg(3, 8.35, 9.75); f.som("plim", 8.4, 0.45);
+  f.voz("mapa4b", 9.85); leg(4, 9.95);
+  tl.to(cam, { x: 1740, y: 1470, z: -120, rx: 40, rz: -6, duration: 1.7, ease: "power3.inOut" }, 9.7);
+  ["a0", "a1", "a2", "a3"].forEach((a, i) => tl.to(`#${a} .p, #${a} .n`, { scale: 0.72, opacity: 0.55, duration: 0.3 }, 9.9 + i * 0.05)); tl.to("#eu .p, #eu .n", { scale: 1.5, duration: 0.5, ease: "back.out(2)" }, 10.2);
+  f.fecho(11.9, { fundo: "#fff", tinta: "#111", marca: "#ffcc00", destaque: "#b98f00" });
+} });
+</script></body></html>

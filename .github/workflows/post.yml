@@ -153,12 +153,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           [ -n "$GEMINI_API_KEY" ] || exit 0
-          node locucao.mjs --precisa || exit 0
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          node locucao.mjs --proximo
+          # filme com "falas": o roteiro inteiro numa chamada só, cortado em filme/voz/ID
+          node filme/narrar.mjs --proximo || echo "a voz do próximo filme não saiu; tenta de novo no próximo horário"
+          if node locucao.mjs --precisa; then node locucao.mjs --proximo; fi
           git config user.name "vg-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/voz
+          git add assets/voz filme/voz
           git diff --cached --quiet && exit 0
           git commit -m "Locução guardada do próximo reel"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/kit.css">
+<!-- Som casado: cada barulho de um negócio funcionando vira uma cor e um movimento. Depois, o silêncio. -->
+<style>
+ #palco { background: #000; color: #fff; } .t { position: absolute; inset: 0; overflow: hidden; } .t .g { position: absolute; left: 0; right: 0; top: 50%; text-align: center; font: 800 400px/0.84 "Inter Tight"; letter-spacing: -0.065em; transform: translateY(-58%); } .t .d { position: absolute; left: 0; right: 0; top: 1240px; text-align: center; font: 600 66px/1 "Inter Tight"; letter-spacing: -0.03em; }
+ #rot { position: absolute; left: 0; right: 0; top: 262px; text-align: center; font: 700 74px/1 "Inter Tight"; letter-spacing: -0.035em; z-index: 9; }
+ #a { background: #2f6bff; } #b { background: #ff5436; } #c { background: #0f9d63; } #d { background: #ffcc00; color: #111; }
+ #cri { position: absolute; inset: 0; background: #000; } .cr { position: absolute; font: 500 64px/1 "Inter Tight"; color: #7d7d7d; }
+ #bora { position: absolute; inset: 0; background: #ffcc00; color: #111; } #bora .h { position: absolute; left: 60px; right: 40px; top: 520px; font-size: 236px; } #bora span { display: inline-block; }
+ #c .d { top: 1330px; }
+</style></head><body><div id="palco">
+ <div class="t" id="a"><div class="g">PLIM</div><div class="d">pedido novo</div></div><div class="t" id="b"><div class="g">TRIM</div><div class="d">cliente ligando</div></div>
+ <div class="t" id="c"><div class="g">TOC<br>TOC</div><div class="d">horário marcado</div></div><div class="t" id="d"><div class="g" style="font-size:330px">TCHIM</div><div class="d">pix caiu</div></div>
+ <div id="cri"></div><div id="bora"><div class="h">Bora fazer barulho?</div></div><div id="rot">Negócio que aparece:</div>
+</div><script src="../lib/gsap.min.js"></script><script src="../lib/palavra.js"></script><script src="../lib/kit.js"></script><script>
+Filme({ duracao: 17.4, trilha: "casa", volume: 0.5, entraTrilha: 3.1, saiTrilha: 6.2, montar(tl, f) {
+  window.__capa = 0.35;
+  const L = { a: letras("#a .g"), b: letras("#b .g"), d: letras("#d .g") }; const tc = $("#c .g"); tc.innerHTML = '<span class="l" style="display:inline-block">TOC</span><br><span class="l" style="display:inline-block">TOC</span>'; L.c = $$(".l", tc);
+  const som = { a: "plim", b: "trim", c: "toctoc", d: "caixa" };
+  // cada som mexe do seu jeito: plim pula, trim treme, toc bate, tchim gira
+  const bate = (k, t, d, v) => {
+    f.som(som[k], t, v, 1); const l = L[k];
+    tl.set(l, { x: 0, y: 0, rotation: 0, scale: 1 }, t);
+    if (k === "a") tl.fromTo(l, { y: -260, scale: 0.7 }, { y: 0, scale: 1, duration: Math.min(0.5, d), ease: "bounce.out", stagger: 0.035, immediateRender: false }, t);
+    if (k === "b") for (let i = 0, n = Math.floor(d / 0.034); i < n; i++) tl.set(l, { x: (j) => ((i + j) % 2 ? 1 : -1) * (15 - (i / n) * 8), rotation: (j) => ((i + j) % 2 ? 4 : -4) }, t + i * 0.034);
+    if (k === "c") [0, 1].forEach((i) => tl.fromTo(l[i], { scale: 1.5, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.12, ease: "power4.in", immediateRender: false }, t + i * 0.17 - 0.03));
+    if (k === "d") tl.fromTo(l, { rotationY: 270, scale: 0.4 }, { rotationY: 0, scale: 1, duration: Math.min(0.55, d), ease: "back.out(1.6)", stagger: 0.03, immediateRender: false }, t + 0.02);
+  };
+  const ordem = ["a", "b", "c", "d"]; tl.set("#a,#b,#c,#d,#cri,#bora", { autoAlpha: 0 }, 0);
+  const so = (k, t) => { for (const o of ordem) tl.set("#" + o, { autoAlpha: o === k ? 1 : 0, left: 0, top: 0, width: 1080, height: 1920 }, t); };
+  let t = 0; const seq = [["a", 0.82], ["b", 0.8], ["c", 0.72], ["d", 0.82]];
+  for (const [k, d] of seq) { so(k, t); bate(k, t, d, 0.75); tl.fromTo(`#${k} .d`, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "expo.out", immediateRender: false }, t + 0.16); t += d; }
+  // repete cada vez mais rápido, com a batida
+  let p = 0.36; for (let i = 0; i < 6; i++) { const k = ordem[i % 4]; so(k, t); bate(k, t, p, 0.55); t += p; p *= 0.86; }
+  // os quatro juntos
+  const X = t; [["a", 0, 0], ["b", 540, 0], ["c", 0, 960], ["d", 540, 960]].forEach(([k, x, y]) => { tl.set("#" + k, { autoAlpha: 1, left: x, top: y, width: 540, height: 960 }, X); tl.set(`#${k} .d`, { autoAlpha: 0 }, X); $("#" + k).dataset.q = 1; });
+  f.quadro((u) => ordem.forEach((k) => { $(`#${k} .g`).style.fontSize = u >= X && u < 6.2 ? (k === "d" ? "168px" : "206px") : k === "d" ? "330px" : ""; }));
+  for (let i = 0; i < 4; i++) ordem.forEach((k, j) => bate(k, X + i * 0.3 + j * 0.075, 0.28, 0.32));
+  // corte: silêncio
+  const S = 6.2; tl.set("#rot", { autoAlpha: 0 }, X); tl.set("#cri", { autoAlpha: 1 }, S).set("#rot", { autoAlpha: 0 }, S).call(() => {}, null, S);
+  f.quadro((u) => { $("#rot").textContent = u < S ? (D.com || "Negócio que aparece:") : (D.sem || "Negócio que não aparece:"); });
+  tl.fromTo("#rot", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, immediateRender: false }, S + 0.75);
+  [[330, 900, 1.55], [640, 1010, 2.35], [430, 1130, 3.1]].forEach(([x, y, at], i) => { $("#cri").insertAdjacentHTML("beforeend", `<div class="cr" id="gri${i}" style="left:${x}px;top:${y}px">cri cri${i === 2 ? "…" : ""}</div>`); const s = `#gri${i}`; tl.set(s, { autoAlpha: 0 }, 0).set(s, { autoAlpha: 1 }, S + at).fromTo(s, { y: 0 }, { y: -26, duration: 0.09, repeat: 3, yoyo: true, ease: "power2.out", immediateRender: false }, S + at).to(s, { autoAlpha: 0.25, duration: 0.6 }, S + at + 0.5); f.som("grilo", S + at, 0.7); });
+  const B = S + 4.05; tl.set("#rot", { autoAlpha: 0 }, B).set("#bora", { autoAlpha: 1 }, B); f.som("baque", B, 1);
+  const h = $("#bora .h"); h.innerHTML = h.textContent.split(" ").map((w) => `<span>${w}</span>`).join(" ");
+  $$("#bora span").forEach((w, i) => { tl.fromTo(w, { scale: 1.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.16, ease: "power4.in" }, B + i * 0.26); if (i) f.som("toctoc", B + i * 0.26 + 0.1, 0.55, 0.8); });
+  tl.to("#bora .h", { x: 10, duration: 0.04, repeat: 9, yoyo: true }, B + 0.75); f.som("trim", B + 0.75, 0.3);
+  f.fecho(12.7);
+} });
+</script></body></html>

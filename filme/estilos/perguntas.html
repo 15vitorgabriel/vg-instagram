@@ -1,0 +1,66 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/kit.css">
+<!-- Física: a mesma pergunta cai na tela até transbordar. Amarelo chapado, cartões brancos com peso de verdade. -->
+<style>
+ #palco { background: #ffcc00; color: #111; }
+ .cm { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 20px; background: #fff; border-radius: 16px; padding: 0 26px 0 20px; font: 600 46px/1 "Inter Tight"; letter-spacing: -0.02em; white-space: nowrap; will-change: transform; border: 3px solid #111; }
+ .cm i { flex: none; width: 58px; height: 58px; border-radius: 12px; display: grid; place-items: center; font: 800 30px/1 "Inter Tight"; font-style: normal; color: #fff; }
+ #gancho { position: absolute; left: 66px; right: 66px; top: 250px; font-size: 138px; } #gancho span { display: inline-block; }
+ #fita { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 20; }
+ #c2 { z-index: 10; background: #f7f3ea; } #cel { position: absolute; left: 50%; top: 610px; width: 640px; height: 1380px; margin-left: -320px; border-radius: 80px; background: #0d2a19; padding: 17px; } #tela { position: relative; width: 100%; height: 100%; border-radius: 64px; overflow: hidden; background: #fbf6ec; } #tela img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+ #t2 { position: absolute; left: 66px; right: 66px; top: 250px; font-size: 122px; color: #0d2a19; }
+ #lupa { position: absolute; left: 60px; right: 60px; top: 930px; height: 340px; background: #fff; border: 5px solid #0d2a19; z-index: 6; overflow: hidden; } #lupa img { position: absolute; }
+ #c3 { z-index: 12; background: #161616; color: #fff; } .pal { position: absolute; left: 66px; top: 700px; font-size: 214px; }
+</style></head><body><div id="palco">
+ <div class="cheio" id="c1"><div class="h" id="gancho">Quantas vezes você já respondeu isso hoje?</div></div>
+ <div class="cheio" id="c2"><div class="h" id="t2">Aqui o site responde.</div><div id="cel"><div id="tela"><img id="p1" src="../fotos/randi-m2.jpg"><img id="p2" src="../fotos/randi-m3.jpg"></div></div><div id="lupa"><img id="lz" src="../fotos/randi-m3.jpg"></div></div>
+ <div class="cheio" id="c3"><div class="h pal" id="k0">Preço.</div><div class="h pal" id="k1">Horário.</div><div class="h pal" id="k2">Endereço.</div><div class="h pal" id="k3" style="color:#ffcc00;top:600px">Sem<br>ninguém<br>perguntar.</div></div>
+ <svg id="fita"><polygon id="fa" fill="#161616"/></svg>
+</div><script src="../lib/gsap.min.js"></script><script src="../lib/palavra.js"></script><script src="../lib/kit.js"></script><script src="../lib/matter.min.js"></script><script>
+Filme({ duracao: 18.2, trilha: "marimba", volume: 0.5, entraTrilha: 6.62, saiTrilha: 18.2, async montar(tl, f) {
+  window.__capa = 3.3;
+  const T = D.perguntas || ["Qual o valor?", "preço?", "Quanto custa?", "valor pf", "Tem pix?", "Onde fica?", "valor??", "Abre domingo?", "me passa o preço", "Quanto tá?", "Boa noite, valor?", "Faz entrega?", "oi, valor", "Aceita cartão?", "Ainda tem?", "preço inbox?", "Até que horas?", "e o preço?"];
+  const N = ["A", "J", "M", "R", "C", "L", "B", "T", "P"], C = ["#e8453c", "#2f6bff", "#12935a", "#111111", "#b5530e", "#0c7f93"], r = acaso(41);
+  const { Engine, Bodies, Body, Composite } = Matter, eng = Engine.create({ gravity: { x: 0, y: 4.6 } });
+  const parede = { isStatic: true, friction: 0.4 };
+  Composite.add(eng.world, [Bodies.rectangle(540, 1960, 1400, 80, parede), Bodies.rectangle(-42, 400, 80, 4200, parede), Bodies.rectangle(1122, 400, 80, 4200, parede)]);
+  // um cartão, depois outro, depois a enxurrada
+  const quando = [0]; { let t = 0.95, p = 0.52; while (t < 5.55) { quando.push(t); t += p; p = Math.max(0.036, p * 0.865); } }
+  const its = quando.map((t, i) => {
+    const el = document.createElement("div"); el.className = "cm"; const g = i === 0 ? 1.9 : 1.02 + r() * 0.5;
+    el.innerHTML = `<i style="background:${C[i % C.length]}">${N[(i * 5) % N.length]}</i>${T[i % T.length]}`; el.style.height = "98px"; $("#c1").append(el);
+    const w = el.offsetWidth * g, h = 98 * g; Object.assign(el.style, { width: el.offsetWidth + "px" });
+    const x = i === 0 ? 540 : Math.min(1080 - w / 2 - 10, Math.max(w / 2 + 10, 80 + r() * 920)), b = Bodies.rectangle(x, i === 0 ? 1010 : -90 - r() * 60, w, h, { restitution: 0.16, friction: 0.55, density: 0.0016, angle: i === 0 ? -0.07 : (r() - 0.5) * 0.7, chamfer: { radius: 12 * g } });
+    return { el, b, t, g, w0: el.offsetWidth, tr: [] };
+  });
+  const VARRE = 6.0, FPSI = 120, QT = Math.ceil(7.2 * 30); let bat = 0, ult = -1;
+  Matter.Events.on(eng, "collisionStart", (e) => { for (const p of e.pairs) { const v = Math.abs(p.bodyA.velocity.y - p.bodyB.velocity.y) + p.bodyA.speed + p.bodyB.speed; const t = e.source.timing.timestamp / 1000; if (v > 14 && t - ult > 0.05 && t < VARRE && bat < 80) { ult = t; bat++; f.som("pop", t, Math.min(0.6, 0.18 + v / 140), 0.7 + r() * 0.7); if (v > 40) f.som("toctoc", t, 0.12, 1.4); } } });
+  let dentro = 0, varreu = false;
+  for (let q = 0; q < QT; q++) {
+    for (const it of its) it.tr.push(it.on ? [it.b.position.x, it.b.position.y, it.b.angle] : null);
+    for (let k = 0; k < FPSI / 30; k++) {
+      const t = q / 30 + k / FPSI;
+      for (const it of its) if (!it.on && t >= it.t - 1e-6) { it.on = true; Composite.add(eng.world, it.b); dentro++; }
+      if (!varreu && t >= VARRE) { varreu = true; eng.gravity.y = 0.4; for (const it of its) { it.b.collisionFilter = { mask: 0 }; const d = (it.b.position.x + (1920 - it.b.position.y)) / 3000; Body.setVelocity(it.b, { x: 34 + r() * 26, y: -(40 + r() * 26) }); Body.setAngularVelocity(it.b, (r() - 0.5) * 0.3); } }
+      Engine.update(eng, 1000 / FPSI);
+    }
+  }
+  its.forEach((it) => { if (!it.tr[0]) it.tr[0] = it.on && it.t === 0 ? [540, 1010, -0.07] : null; });
+  f.quadro((t) => { const q = Math.min(QT - 1, Math.round(t * 30)); for (const it of its) { const p = it.tr[q]; it.el.style.visibility = p && t < 7.1 ? "visible" : "hidden"; if (p) it.el.style.transform = `translate(${p[0] - it.w0 / 2}px,${p[1] - 49}px) rotate(${p[2]}rad) scale(${it.g})`; } });
+  const g = $("#gancho"); g.innerHTML = g.textContent.split(" ").map((w) => `<span>${w}</span>`).join(" ");
+  tl.fromTo("#gancho span", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "back.out(2)", stagger: 0.2 }, 0.55);
+  f.voz("valor1", 0.5); f.som("sobe", 4.6, 0.4);
+  // a fita preta varre tudo a 45 graus
+  tl.set("#c2, #c3", { autoAlpha: 0 }, 0).set("#c2", { autoAlpha: 1 }, VARRE + 0.12); f.som("vuush", VARRE - 0.1, 0.9);
+  f.quadro((t) => { const k = Math.max(0, Math.min(1, (t - VARRE) / 0.62)), e = k * k * (3 - 2 * k), c = -500 + e * 3560; $("#fa").setAttribute("points", `${c - 1920},0 ${c - 1920 + 430},0 ${c + 430},1920 ${c},1920`); $("#fita").style.visibility = k > 0 && k < 1 ? "visible" : "hidden"; if (t >= VARRE + 0.12) $("#c2").style.clipPath = k < 1 ? `polygon(-9000px 0,${c - 1920}px 0,${c}px 1920px,-9000px 1920px)` : "none"; });
+  const B = 6.75; f.voz("valor2", B + 0.15);
+  tl.fromTo("#cel", { y: 500, rotation: -6 }, { y: 0, rotation: 0, duration: 0.8, ease: "expo.out" }, B - 0.4).fromTo("#t2", { autoAlpha: 0, x: -70 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "expo.out" }, B)
+    .set("#p2", { y: 1312 }, 0).to("#p1", { y: -1180, duration: 0.95, ease: "power3.inOut" }, B + 0.75).to("#p2", { y: 0, duration: 0.95, ease: "power3.inOut" }, B + 0.75);
+  f.som("vup", B + 0.95, 0.35);
+  // lupa no preço de verdade: a foto do site aumentada
+  const z = 1.75, L = $("#lz"); L.style.width = 606 * z + "px"; L.style.left = -30.7 * z - 2 + "px"; L.style.top = -743.6 * z + 4 + "px";
+  tl.fromTo("#lupa", { autoAlpha: 0, scale: 0.55, y: 60 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)" }, B + 1.95); f.som("caixa", B + 1.98, 0.6);
+  const K = 11.05; f.mostra("#c3", K);
+  ["#k0", "#k1", "#k2", "#k3"].forEach((s, i) => { const t = K + i * 0.5; tl.set(s, { autoAlpha: 0 }, 0).set(s, { autoAlpha: 1 }, t).fromTo(s, { x: 120, skewX: -14 }, { x: 0, skewX: 0, duration: 0.3, ease: "expo.out" }, t); if (i < 3) tl.set(s, { autoAlpha: 0 }, t + 0.5); f.som(i < 3 ? "toctoc" : "baque", t, 0.6, 1 + i * 0.12); });
+  f.fecho(13.75, { fundo: "#ffcc00", tinta: "#111", marca: "#111", destaque: "#111" });
+} });
+</script></body></html>

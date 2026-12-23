@@ -34,10 +34,10 @@ if (!dry && !(IG_USER_ID && IG_ACCESS_TOKEN && MEDIA_BASE_URL)) throw new Error(
 const post = JSON.parse(readFileSync(path.join(here, "posts", `${date}.json`), "utf8"));
 const caption = post.caption;
 const images = (post.slides ?? []).map((_, i) => `${MEDIA_BASE_URL}/${date}/${i + 1}.jpg`);
-// Reel gerado das lâminas (reel: true) ou vídeo pronto (video): os dois ficam em out/ID/reel.mp4
-const video = (post.video || post.reel) && `${MEDIA_BASE_URL}/${date}/reel.mp4`;
-// No reel gerado, a capa é a primeira lâmina
-const cover = post.reel && `${MEDIA_BASE_URL}/${date}/1.jpg`;
+// Filme (filme.mjs), reel gerado das lâminas (reel: true) ou vídeo pronto (video): todos ficam em out/ID/reel.mp4
+const video = (post.video || post.reel || post.filme) && `${MEDIA_BASE_URL}/${date}/reel.mp4`;
+// No filme e no reel gerado, a capa é o 1.jpg
+const cover = (post.reel || post.filme) && `${MEDIA_BASE_URL}/${date}/1.jpg`;
 
 // Registro do que já saiu: se o workflow rodar duas vezes no mesmo dia, o segundo não posta de novo
 const logFile = path.join(here, "published.json");

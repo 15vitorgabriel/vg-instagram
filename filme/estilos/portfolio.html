@@ -1,0 +1,44 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/kit.css">
+<!-- POV: a pessoa pede "só um sitezinho" e recebe isto. Cada cliente troca a cor do filme inteiro. -->
+<style>
+ #palco { background: #f1eee6; color: #111; } #pov { position: absolute; left: 60px; right: 60px; top: 240px; font-size: 112px; z-index: 12; }
+ #feio { position: absolute; left: 130px; top: 760px; width: 820px; height: 640px; background: #fff; border: 2px solid #999; box-shadow: 0 20px 50px rgba(0,0,0,.16); font-family: "Times New Roman", Tinos, serif; z-index: 12; } #feio .bar { height: 54px; background: #d8d8d8; border-bottom: 2px solid #aaa; font: 400 26px/54px Arial, sans-serif; padding-left: 18px; color: #333; } #feio h1 { font: 700 68px/1.05 "Times New Roman", Tinos, serif; text-align: center; margin: 36px 20px 18px; color: #0000cc; } #feio p { font-size: 36px; text-align: center; line-height: 1.4; } #feio a { color: #0000ee; text-decoration: underline; }
+ .cli { position: absolute; inset: 0; perspective: 1700px; overflow: hidden; z-index: 14; } .cli .nome { position: absolute; left: 60px; right: 40px; top: 250px; font: 800 168px/0.9 "Inter Tight"; letter-spacing: -0.05em; } .cli .tipo { position: absolute; left: 66px; font: 600 50px/1 "Inter Tight"; letter-spacing: -0.02em; }
+ .mundo { position: absolute; left: 540px; top: 1130px; width: 0; height: 0; transform-style: preserve-3d; } .tl { position: absolute; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.38); } .tl img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; } .tl.m { border-radius: 46px; border: 12px solid #0c0c0c; background: #0c0c0c; }
+ #e { background: #0a0e1a; color: #ffd800; } #r { background: #0e3320; color: #f3e3bd; } #hu { background: #ff6a13; color: #160b04; }
+ #fim { background: #f1eee6; z-index: 20; } #fim .h { position: absolute; left: 60px; right: 40px; top: 640px; font-size: 210px; }
+ #fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 40; }
+</style></head><body><div id="palco">
+ <div class="h" id="pov">POV: você pediu “só um sitezinho”.</div>
+ <div id="feio"><div class="bar">meu site</div><h1>Bem vindo ao nosso site</h1><p>Site em construção<br>Você é o visitante número <b>00012</b><br><a>clique aqui</a> para falar com a gente</p></div>
+ <div class="cli" id="e"><div class="nome">Estação Fitness</div><div class="tipo" style="top:570px;color:#fff">Academia, em Curitiba</div><div class="mundo"></div></div>
+ <div class="cli" id="r"><div class="nome">Randi Barbearia</div><div class="tipo" style="top:570px;color:#d9a441">Barbearia, em Curitiba</div><div class="mundo"></div></div>
+ <div class="cli" id="hu"><div class="nome">Hudema</div><div class="tipo" style="top:420px">Loja oficial de arrancada</div><div class="mundo"></div></div>
+ <div class="cheio" id="fim"><div class="h">Site zinho?</div></div>
+ <svg id="fx"><polygon id="p1"/><polygon id="p2"/></svg>
+</div><script src="../lib/gsap.min.js"></script><script src="../lib/palavra.js"></script><script src="../lib/kit.js"></script><script>
+Filme({ duracao: 15.6, trilha: "motor", volume: 0.62, entraTrilha: 1.62, montar(tl, f) {
+  window.__capa = 5.25;
+  const tela = (m, img, x, y, z, w, ry, rx = 0, rz = 0) => { const h = m ? w * 2.164 : w * 0.625, e = document.createElement("div"); e.className = "tl" + (m ? " m" : ""); Object.assign(e.style, { width: w + "px", height: h + "px", left: -w / 2 + "px", top: -h / 2 + "px", transform: `translate3d(${x}px,${y}px,${z}px) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${rz}deg)` }); e.innerHTML = `<img src="../fotos/${img}">`; return e; };
+  const poe = (id, l) => l.forEach((a) => $(`#${id} .mundo`).append(tela(...a)));
+  poe("e", [[0, "estacao-d1.jpg", -60, 20, 0, 940, 14], [1, "estacao-m0.jpg", 330, 190, 330, 330, -16], [0, "estacao-d2.jpg", 330, -330, -700, 1000, -18], [1, "estacao-m2.jpg", -430, 330, -300, 330, 22], [0, "estacao-d0.jpg", -380, 560, -1100, 1100, 20]]);
+  poe("r", [[0, "randi-d0.jpg", 40, 0, 0, 960, -14], [1, "randi-m0.jpg", -340, 200, 330, 340, 18], [0, "randi-d3.jpg", -330, -330, -700, 1000, 20], [1, "randi-m3.jpg", 420, 330, -280, 340, -22], [0, "randi-d1.jpg", 420, 560, -1100, 1100, -18]]);
+  poe("hu", [[0, "hudema-d0.webp", 0, 0, 120, 1010, 12, 4, -3], [0, "hudema-d0.webp", -420, -470, -900, 1000, 26, 0, 4], [0, "hudema-d0.webp", 430, 560, -900, 1000, -26, 0, -4]]);
+  // a fita troca o mundo de cada cliente
+  const F = [["#e", 1.62, "#ffd800"], ["#r", 4.05, "#d9a441"], ["#hu", 6.4, "#160b04"], ["#fim", 8.35, "#ffcc00"]], band = (a, b) => `${a - 1920},0 ${b - 1920},0 ${b},1920 ${a},1920`;
+  F.forEach(([s, t]) => { tl.set(s, { autoAlpha: 0 }, 0).set(s, { autoAlpha: 1 }, t); f.som("vuush", t - 0.08, 0.55); });
+  f.quadro((t) => { let on = false; for (const [s, a, cor] of F) { const el = $(s), k = Math.max(0, Math.min(1, (t - a) / 0.55)); if (t < a) continue; if (k >= 1) { el.style.clipPath = "none"; continue; } on = true; const e = k * k * (3 - 2 * k), c = -460 + e * 3500; el.style.clipPath = `polygon(-9000px 0,${c - 1920}px 0,${c}px 1920px,-9000px 1920px)`; $("#p1").setAttribute("points", band(c - 2, c + 330)); $("#p1").setAttribute("fill", cor); $("#p2").setAttribute("points", band(c + 380, c + 410)); $("#p2").setAttribute("fill", "#fff"); } $("#fx").style.visibility = on ? "visible" : "hidden"; });
+  // abertura: o sitezinho, o clique e o tranco
+  tl.fromTo("#feio", { rotation: -1.5 }, { rotation: 1.2, duration: 1.4, ease: "sine.inOut" }, 0).to("#feio", { x: 14, duration: 0.05, repeat: 7, yoyo: true }, 1.15).to("#feio", { y: 1500, rotation: 34, duration: 0.42, ease: "power3.in" }, 1.5);
+  f.som("clique", 0.55, 0.7); f.som("clique", 0.78, 0.7); f.som("erro", 1.1, 0.35); f.som("sobe", 0.35, 0.4);
+  const voo = (id, a, b, de, ate) => { const m = $(`#${id} .mundo`); tl.fromTo(m, de, { ...ate, duration: b - a + 0.55, ease: "power1.out", immediateRender: false }, a); const l = letras(`#${id} .nome`); tl.fromTo(l, { yPercent: 70, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.4, ease: "expo.out", stagger: 0.018, immediateRender: false }, a + 0.28).fromTo(`#${id} .tipo`, { autoAlpha: 0, x: -50 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, a + 0.62); };
+  voo("e", 1.62, 4.05, { z: -900, rotationY: -46, rotationX: 10, x: 260 }, { z: 60, rotationY: 13, rotationX: -3, x: 0 });
+  voo("r", 4.05, 6.4, { z: -900, rotationY: 46, rotationX: 10, x: -260 }, { z: 60, rotationY: -13, rotationX: -3, x: 0 });
+  voo("hu", 6.4, 8.35, { z: -1300, rotationZ: 16, rotationY: -20 }, { z: 60, rotationZ: 0, rotationY: 8 });
+  f.som("baque", 1.95, 0.5); f.som("baque", 4.4, 0.5); f.som("baque", 6.75, 0.5);
+  const h = $("#fim .h"); h.innerHTML = "Sitezinho?".split("").map((c) => `<span class="z" style="display:inline-block">${c}</span>`).join("");
+  tl.fromTo("#fim .z", { yPercent: 90, autoAlpha: 0, rotation: 12 }, { yPercent: 0, autoAlpha: 1, rotation: 0, duration: 0.45, ease: "back.out(2)", stagger: 0.03 }, 8.7).to("#fim .z", { y: -30, duration: 0.12, stagger: 0.03, yoyo: true, repeat: 1 }, 9.7);
+  for (let i = 0; i < 9; i++) f.som("pop", 8.72 + i * 0.045, 0.3, 0.8 + i * 0.08);
+  f.fecho(10.95);
+} });
+</script></body></html>

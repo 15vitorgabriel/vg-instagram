@@ -1,0 +1,13 @@
+@font-face { font-family: "Inter Tight"; font-weight: 100 900; src: url(../../fonts/inter-tight-latin-wght-normal.woff2) format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-weight: 100 900; src: url(../../fonts/inter-tight-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+:root { --y: #ffcc00; --k: #161616; --w: #fff; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: "Inter Tight", sans-serif; -webkit-font-smoothing: antialiased; }
+#palco { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.cheio { position: absolute; inset: 0; }
+.h { font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
+.some { visibility: hidden; opacity: 0; }
+/* fecho com a logo, igual em todos: símbolo que se desenha, palavra e frase */
+#fecho { position: absolute; inset: 0; z-index: 90; }
+#fecho svg { position: absolute; left: 50%; top: 40%; width: 460px; margin: -240px 0 0 -230px; overflow: visible; }
+#fecho p { position: absolute; left: 0; right: 0; top: 1040px; text-align: center; font: 600 56px/1.15 "Inter Tight", sans-serif; letter-spacing: -0.03em; }

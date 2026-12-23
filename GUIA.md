@@ -35,29 +35,55 @@ Este guia é a fonte da verdade para quem escreve os posts (a rotina semanal do 
 
 Os posts também saem na **Página do Facebook** da VG (mesma imagem/vídeo e legenda), pelo `publish-facebook.mjs`, quando os secrets `FB_PAGE_ID` e `FB_PAGE_TOKEN` estão cadastrados.
 
-## Ritmo da semana (4 posts, 12h)
+## Recomeço de 22/12/2026 (leia antes de tudo)
 
-**Decisão do dono (25/11): não postamos mais todo dia.** São 4 posts por semana. Mesmo que o pedido da rotina fale em "7 dias", escreva só estes 4 arquivos por semana:
+O dono arquivou todos os posts antigos e recomeçou do zero. O que ele reprovou: "ta tudo muito igual, não chama atenção, não prende". Os posts antigos eram sempre a mesma lâmina escura com título grande e marca-texto. **Esse formato não volta** (nem como carrossel com `cover`/`point`, nem como `reel: true`).
 
-| Dia | Formato | Linha |
+**Este guia vale mais do que o pedido da rotina semanal.** O pedido antigo fala em 7 dias, lâminas `cover`/`point`/`shot`/`statement`/`cta` e um post por dia: ignore essa parte. Escreva só os 3 posts da semana, como descrito aqui, a partir da primeira semana (segunda a domingo) sem nenhum arquivo em `posts/`.
+
+**Enquanto a pasta `fila-nova/` tiver arquivos, a estreia não foi liberada pelo dono.** Nesse caso não escreva nada em `posts/`: crie os estilos, deixe os posts novos em `fila-nova/` com a data da semana e diga isso no resumo.
+
+Antes de escrever cada post, complete a frase "no primeiro segundo a pessoa vê ___ e fica sem saber ___". Se a frase não der vontade de assistir, troque a ideia.
+
+O que ele quer: **quase tudo em reels, dinâmicos, com gancho que prende, e cada post diferente do outro.** Um post parado só de vez em quando, e também com desenho próprio.
+
+## Ritmo da semana (3 posts, 12h)
+
+Segunda, quarta e sábado, os três em **filme** (`"filme": "estilo"`). No máximo uma vez a cada duas semanas, um deles pode ser imagem ou carrossel, desenhado do zero.
+
+### Regra da variedade
+Antes de criar, olhe os últimos 6 posts. O novo tem que ser diferente dos 3 últimos em **todos** estes pontos: formato, cor de fundo, jeito de abrir e trilha. Reaproveitar um estilo pronto só depois de 6 posts, e com ideia nova. O normal é **criar um estilo novo** em `filme/estilos/`.
+
+Formatos para girar: suspense (algo vai acontecer), tela viva (busca, conversa, sistema funcionando), micro-interação engraçada em loop, comparação, lista rápida que mostra em vez de escrever, som casado com letra, objeto + palavra com corte casado, cada frase vira um objeto em 3D, POV com site real de cliente, conversa com IA, cronômetro correndo, física (coisas caindo, enchendo, estourando), mapa, colagem, desenho à mão.
+
+### Gancho
+- Movimento já no primeiro quadro. Nada de tela vazia, logo ou título entrando devagar.
+- Os 2 primeiros segundos abrem uma pergunta que só se responde assistindo, e funcionam sem som.
+- Uma ideia por filme, 12 a 22 segundos. Nada parado mais de 2 segundos.
+- Nunca conte o assunto no gancho ("3 dicas para o seu site"). Faça a pessoa sentir o problema primeiro.
+
+### Estilos prontos (`filme/estilos/`)
+| Estilo | O que é | Fundo |
 |---|---|---|
-| Seg | **reel** animado | erro comum / o que o cliente procura |
-| Qua | carrossel (5–7 lâminas) | serviço explicado (site, sistema, automação, consultoria, suporte) ou portfólio por dentro |
-| Qui | **reel** animado | passo a passo / checklist prático |
-| Sáb | imagem única (statement) | dica rápida |
+| `carregando` | barra que trava em 99% (suspense) | branco |
+| `perguntas` | a mesma pergunta cai até transbordar a tela (física) | amarelo |
+| `mapa` | mapa 3D, alfinetes caem nos vizinhos e a empresa fica de fora | mapa claro |
+| `barulho` | PLIM, TRIM, TOC TOC: som casado com letra, depois silêncio | cores chapadas |
+| `portfolio` | POV: "só um sitezinho", com sites reais em 3D | uma cor por cliente |
 
-Contagem regressiva, "último dia" e lembretes de campanha vão em **story** (`"story": true`), não no feed. Dois posts no mesmo dia só em data comercial forte (ex.: o dia da Black Friday), o segundo às 18h.
+### Como fazer um estilo novo
+1. Copie a estrutura de um pronto: HTML de 1080x1920 com `../lib/kit.css`, `gsap`, `palavra.js` e `kit.js`, e uma chamada `Filme({ duracao, trilha, montar(tl, f) {...} })`. Tudo tem que depender só do tempo (nada de `setTimeout` ou `Math.random`; use `acaso(semente)`).
+2. Sons: `f.som("nome", tempo, volume, tom)` com os arquivos de `filme/sons` (clique, tecla, pop, bipe, plim, trim, toctoc, boing, caixa, baque, vup, vuush, sobe, erro, grilo, pin). Um som por ação, no quadro exato. Trilhas: marimba, tensa, casa, leve, motor. Som novo se faz em `filme/sons.py`, nunca com arquivo baixado sem licença.
+3. Voz: só quando ajuda. Coloque `"falas": {"nome": "texto"}` no post e chame `f.voz("nome", tempo)`. A voz é gravada sozinha com antecedência (uma chamada do Gemini para o filme inteiro). Uma frase por fala, sem vírgula logo no começo (a pausa da vírgula confunde o corte).
+4. Fecho: `f.fecho(tempo, {...})` desenha a logo e fala a assinatura. Todo filme termina assim, com as cores do estilo.
+5. Área segura: nada de texto acima de 220 px, abaixo de 1470 px ou a menos de 35 px da lateral. `window.__capa` é o segundo que vira capa: escolha um quadro que funcione cortado no centro da grade.
+6. Site de cliente: fotografe hoje com `node filme/fotografar.mjs filme/fotos nome=https://site`. Não use foto antiga.
+7. Confira: `node filme.mjs --quadros estilo 0 0.5 1 2 ...` e olhe os quadros um por um; depois `node filme.mjs AAAA-MM-DD`.
 
-**Banco de conteúdo (`banco/`)**: posts bons que saíram da fila ou que já foram ao ar para ninguém (a conta começou com 0 seguidores). Antes de criar um tema do zero, veja se algum do banco vira reel animado. Ao usar um, mova o arquivo para `posts/` com a data nova e refaça no formato atual. Também valem para reaproveitar como reel os posts já publicados e arquivados pelo dono: 17/11 (o cliente decide antes de abrir o WhatsApp), 18/11 (Instagram é vitrine, site é a loja), 19/11 (o WhatsApp pode atender sozinho), 20/11 (sua empresa ainda roda no caderno?), 21/11 (site lento no celular perde o cliente) e 22/11 (por dentro do site da Randi; conferir no ar, agora tem app de agendamento com pontos).
-
-**Reels (alcance para quem ainda não segue)**: a conta começou do zero, e post de feed só chega em quem segue; Reels chega em quem não segue. Toda semana, **segunda** e **quinta** são reel: JSON de carrossel com `"reel": true` e `"motion": "NOME"` (o roteiro animado em `motion/NOME.mjs`, feito com o motor `motion/motor.mjs` e o kit `motion/kit.mjs`; veja `motion/compre-de-voce.mjs` e `motion/quem-somos.mjs` como modelo). O render (`reel.mjs`) gera `out/ID/reel.mp4` animado: palavras entrando uma a uma, marca-texto pintando, número com impacto, barra de progresso, fundo em movimento, transições, CTA com fundo amarelo e botão de WhatsApp, e trilha eletrônica própria sincronizada com as trocas de cena. Com o secret `GEMINI_API_KEY` no GitHub, cada cena ganha locução (o texto da lâmina lido em voz alta) e a música abaixa por baixo da fala; por isso escreva as lâminas de reel para serem ditas em voz alta também. A locução é gerada com antecedência (o post.yml, depois de publicar, prepara a do próximo reel da fila e guarda em `assets/voz/ID/`): o plano grátis do Gemini só dá 10 falas por dia e cada reel usa ~6, então **não mude o texto de um reel depois que a locução dele foi guardada** (se mudar, apague a pasta `assets/voz/ID` para ela ser refeita). Campo opcional `voz: false` desliga a locução de um reel; `locutor` troca a voz (padrão Alnilam, a mesma do reel de lançamento). A primeira lâmina estática vira a capa. Num reel, capa com título curto e forte (é o que segura o dedo nos primeiros segundos), 3 a 5 lâminas de conteúdo com texto enxuto, CTA no fim. Sem lâmina `shot` em reel.
-
-**Visual dos reels (pedido do dono):** estilo animado do zero (`motion/`), com telas de app detalhadas (kit em `motion/kit.mjs`), cerca de 1 minuto, ritmo calmo para dar tempo de ler e olhar. **Fundo sempre liso**: nada de degradê redondo, brilho circular ou anéis (no vídeo eles viram círculos visíveis). Sem som na troca de cena. O final não pode parecer botão (vídeo não tem clique): "Fale com a gente no WhatsApp" + "O link está na bio". Todo reel fecha com o logo, "TECNOLOGIA" embaixo e o slogan "Sua empresa no próximo nível." escrito na tela.
-
-Varie os temas: não repita o ângulo de nenhum post das últimas 4 semanas (veja `posts/`).
+Proibido no visual: estrelinha e brilho, pílula e balão arredondado com cara de IA, anel ou degradê redondo no fundo, repetir "VG" ao lado do símbolo, final que pareça botão.
 
 **Temas obrigatórios** (pedido do dono):
-- **SEO e Google, pelo menos 2 posts por semana**: aparecer na busca do Google e no Google Maps, Perfil da Empresa no Google (horários, fotos, avaliações, categorias), busca local ("perto de mim"), site rápido e bem feito no celular, o que faz um site ser encontrado. Sempre prático: algo que o dono entende e faz ou percebe no próprio negócio. Sem promessa de "primeiro lugar no Google".
+- **SEO e Google, pelo menos 1 post por semana**: aparecer na busca do Google e no Google Maps, Perfil da Empresa no Google (horários, fotos, avaliações, categorias), busca local ("perto de mim"), site rápido e bem feito no celular, o que faz um site ser encontrado. Sempre prático: algo que o dono entende e faz ou percebe no próprio negócio. Sem promessa de "primeiro lugar no Google".
 - **Datas comerciais**: trabalhe cada data com 1 a 3 semanas de antecedência e durante a data. Em novembro, **Black November / Black Friday** atravessa o mês inteiro; depois Natal, Ano-Novo, volta às aulas, Carnaval, Dia das Mães, Dia dos Pais, Dia do Cliente etc. O ângulo é como a empresa do cliente vende mais nessas datas com site, Google e WhatsApp, e onde a VG entra. A VG não tem promoção própria definida: não invente desconto, brinde ou condição especial da VG.
 
 ## Pesquisa da semana (antes de escrever)
@@ -78,20 +104,21 @@ Um arquivo por dia: `posts/AAAA-MM-DD.json` (dois no mesmo dia: `AAAA-MM-DD-1.js
 }
 ```
 
-Tipos de lâmina (`t`):
-- `cover`: capa do carrossel. `title` (até ~60 caracteres), `sub` opcional.
-- `point`: item numerado. `n` ("1", "2"...), `title` (até ~30), `body` (até ~140). `price` opcional: `["R$ 1.497", "R$ 1.197"]` (de, por) mostra o antigo riscado e o novo em destaque; use só em post de oferta.
-- `shot`: print do portfólio. `url` (endereço do site; o print é tirado do site no ar na hora do render), `title`, `body`. O texto precisa bater com o que o site mostra hoje.
-- `statement`: frase forte (imagem única ou no meio do carrossel). `title` (até ~80), `sub` opcional.
-- `count`: contagem regressiva de campanha. `n` (número), `unit` opcional (padrão "dias"), `title`, `sub`. Número gigante com faixa de alerta no topo; só para campanhas com prazo.
-- `cta`: lâmina final amarela. `title`, `sub` opcional (padrão: "Orçamento pelo WhatsApp. O link está na bio.").
+Para filme (o normal):
 
-`[[palavra]]` vira o marca-texto amarelo: no máximo uma ou duas palavras por título. Carrossel: cover, 3–5 lâminas de conteúdo, cta no fim. Imagem única: um `statement`.
+```json
+{
+  "filme": "mapa",
+  "dados": { "busca": "dentista perto de mim" },
+  "falas": { "abre": "Texto dito pelo narrador." },
+  "caption": "Legenda"
+}
+```
 
-Campo opcional `reel: true` num carrossel: publica como Reels em vez de carrossel (veja "Reels" no ritmo da semana).
+`dados` leva os textos que o estilo aceita (veja `D.` no HTML); `falas` só quando tem narração nova. Para vídeo pronto: `"video": "arquivo.mp4"` em `assets/`. As lâminas antigas (`slides`) ainda funcionam no código, mas não use: foi o formato reprovado.
 
 ## Antes de publicar na fila
 
 1. `node render.mjs AAAA-MM-DD` para cada post (precisa de Chrome e ffmpeg; no Linux use `BROWSER=google-chrome`).
-2. Abra os JPEGs em `out/` e confira: nada cortado, título sem palavra sozinha numa linha, marca-texto bem colocado. Ajuste o texto se precisar.
-3. Commit só de `posts/` e `pesquisa/` com a mensagem "Semana DD/MM a DD/MM" e push em `main`. O resumo para o dono abre sozinho.
+2. Tire quadros do `out/ID/reel.mp4` a cada meio segundo e confira: nada cortado, nada em cima de nada, gancho no primeiro quadro, diferente dos últimos posts.
+3. Commit de `posts/`, `pesquisa/` e `filme/` com a mensagem "Semana DD/MM a DD/MM" e push em `main`. O resumo para o dono abre sozinho.

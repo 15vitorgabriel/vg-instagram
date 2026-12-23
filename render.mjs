@@ -29,6 +29,12 @@ if (post.video) {
   process.exit(0);
 }
 
+// Filme (estilos de filme/estilos): desenhado, gravado e sonorizado pelo filme.mjs, que também tira a capa (1.jpg)
+if (post.filme) {
+  const r = spawnSync(process.execPath, [path.join(here, "filme.mjs"), date], { stdio: "inherit" });
+  process.exit(r.status ?? 1);
+}
+
 const esc = (s = "") => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // [[palavra]] vira o marca-texto amarelo; \n quebra linha onde o texto pedir
 const rich = (s = "") => esc(s).replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>").replace(/\n/g, "<br>");
