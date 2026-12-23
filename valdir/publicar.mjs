@@ -43,9 +43,16 @@ const igual = (a, b) => (a ?? "").replace(/\s+/g, " ").trim() === b.replace(/\s+
 const redes = {
   instagram: {
     jaSaiu: async (p) => (await ler(`${INSTA}/media`, { fields: "id,caption", limit: "15" })).data.find((m) => igual(m.caption, p.legenda))?.id,
-    async preparar(p, video) {
-      const c = await api(`${INSTA}/media`, { media_type: "REELS", upload_type: "resumable", caption: p.legenda, share_to_feed: "true", ...(p.capa_ms ? { thumb_offset: String(p.capa_ms) } : {}) });
-      await enviar(c.uri ?? `https://rupload.facebook.com/ig-api-upload/v21.0/${c.id}`, video);
+    async preparar(p, video, tentativa) {
+      const comum = { media_type: "REELS", caption: p.legenda, share_to_feed: "true", ...(p.capa_ms ? { thumb_offset: String(p.capa_ms) } : {}) };
+      // Caminho 1: o Instagram busca o vídeo no endereço público do ramo. Caminho 2: envio direto daqui.
+      let c;
+      if (tentativa !== 2) c = await api(`${INSTA}/media`, { ...comum, video_url: `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/${p.video}/video.mp4` });
+      else {
+        c = await api(`${INSTA}/media`, { ...comum, upload_type: "resumable" });
+        try { await enviar(c.uri ?? `https://rupload.facebook.com/ig-api-upload/v21.0/${c.id}`, video); }
+        catch (e) { throw new Error(`${e.message} | ${JSON.stringify(await ler(c.id, { fields: "status_code,status" }).catch((x) => x.message))}`); }
+      }
       for (let i = 0; i < 100; i++) {
         const s = await ler(c.id, { fields: "status_code,status" });
         if (s.status_code === "FINISHED") return c.id;
@@ -106,7 +113,7 @@ for (const p of fila) {
     if (registro()[p.id]?.[nome]) return;
     p[nome] = null;
     for (let i = 1; i <= 3 && !p[nome]; i++) {
-      try { p[nome] = await r.preparar(p, video); console.log(`${nome}: vídeo recebido e pronto`); }
+      try { p[nome] = await r.preparar(p, video, i); console.log(`${nome}: vídeo recebido e pronto`); }
       catch (e) { console.error(`${nome}, tentativa ${i}: ${e.message}`); await dorme(15000); }
     }
     if (!p[nome]) falhou = true;
