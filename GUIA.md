@@ -60,6 +60,10 @@ O que ele quer: **quase tudo em reels, dinâmicos, com gancho que prende, e cada
 
 O Vitor confere **cada vídeo** antes de postar e pede ajustes. A automação só publica post com `"aprovado": true`, e esse campo só entra depois que ele viu o vídeo daquele post e disse "pode postar". Nunca escreva `aprovado` por conta própria, nem deixe para ele tirar depois. O vídeo do dia fica pronto para ele até as 10h.
 
+## Conferir sempre se saiu
+
+Todo post é conferido, sem o Vitor precisar pedir. Ao liberar um vídeo (`"aprovado": true`), marque junto uma conferência para **10 minutos depois da hora do post**. Nela: `git pull`, ver se o dia entrou em `published.json` (Instagram) e em `facebook.json` (Facebook), abrir o post no ar nas duas redes e avisar em uma ou duas frases. Se uma falhou, ler o registro da rodada e contar o motivo; não publicar de novo sem ter certeza de que não saiu. Quando o TikTok entrar na automação, ele é conferido do mesmo jeito.
+
 ## Ritmo da semana (1 por dia, segunda a sexta, 18h)
 
 Um post por dia útil, em **filme** (`"filme": "estilo"`). No máximo uma vez a cada duas semanas, um deles pode ser imagem ou carrossel, desenhado do zero.
