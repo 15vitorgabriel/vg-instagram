@@ -62,7 +62,7 @@ O Vitor confere **cada vídeo** antes de postar e pede ajustes. A automação s�
 
 ## Conferir sempre se saiu
 
-Todo post é conferido, sem o Vitor precisar pedir. Ao liberar um vídeo (`"aprovado": true`), marque junto uma conferência para **10 minutos depois da hora do post**. Nela: `git pull`, ver se o dia entrou em `published.json` (Instagram) e em `facebook.json` (Facebook), abrir o post no ar nas duas redes e avisar em uma ou duas frases. Se uma falhou, ler o registro da rodada e contar o motivo; não publicar de novo sem ter certeza de que não saiu. Quando o TikTok entrar na automação, ele é conferido do mesmo jeito.
+Todo post é conferido, sem o Vitor precisar pedir. Ao liberar um vídeo (`"aprovado": true`), marque junto uma conferência para **10 minutos depois da hora do post**. Nela: `git pull`, ver se o dia entrou em `published.json` (Instagram) e em `facebook.json` (Facebook), abrir o post no ar nas duas redes e avisar em uma ou duas frases. Se uma falhou, ler o registro da rodada e contar o motivo; não publicar de novo sem ter certeza de que não saiu. O TikTok (@vgtecnologia.com) sai pelo `publish-tiktok.mjs` (Buffer) junto com o post, e é conferido do mesmo jeito: registro em `tiktok.json` e o vídeo no perfil. A chave do Buffer (secret `BUFFER_API_KEY`) vence em 23/12/2027; para testar sem publicar, rodar o workflow "Testar TikTok".
 
 ## Ritmo da semana (1 por dia, segunda a sexta, 18h)
 
