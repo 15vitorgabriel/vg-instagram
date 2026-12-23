@@ -4,10 +4,13 @@ name: Valdir posta
 
 on:
   schedule:
-    # Começa antes das 19h, prepara o vídeo e espera a hora certa; as rodadas seguintes são reserva
-    - cron: "7,27,47 21 * * *" # 18h07, 18h27, 18h47 em Brasília
+    # A hora de cada vídeo vem do arquivo dele (campo "hora": 12:00 ou 19:00). A rodada começa antes, prepara o vídeo e
+    # espera a hora certa; as rodadas seguintes são reserva, porque o GitHub às vezes atrasa ou pula
+    - cron: "7,27,47 14 * * *" # 11h07, 11h27, 11h47 em Brasília
+    - cron: "7,27,47 15 * * *" # 12h07, 12h27, 12h47
+    - cron: "7,27,47 21 * * *" # 18h07, 18h27, 18h47
     - cron: "7,27,47 22 * * *" # 19h07, 19h27, 19h47
-    - cron: "17 0,2 * * *" # 21h17, 23h17
+    - cron: "17 0,2,17 * * *" # 21h17, 23h17, 14h17
   push:
     # Teste: manda o vídeo para as duas redes e para antes de publicar
     branches: [valdir-voz]
