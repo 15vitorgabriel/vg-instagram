@@ -78,7 +78,7 @@ export function mixar({ duracao, sons, trilha }, saida, pasta = "voz") {
   // a música abaixa enquanto alguém fala e volta devagar
   let g = 1, nivel = 0; const y = new Float32Array(N);
   for (let i = 0; i < N; i++) {
-    nivel = Math.max(Math.abs(voz[i]), nivel * 0.99994);
+    nivel = Math.max(Math.abs(voz[i + 0.24 * R | 0] || 0), nivel * 0.99994); // olha 0,24 s adiante: o começo da palavra já sai limpo
     const alvo = nivel > 0.03 ? 0.28 : 1; g += (alvo - g) * (alvo < g ? 0.0012 : 0.00006);
     y[i] = Math.tanh((musica[i] * g + efeitos[i] * (0.18 + 0.82 * g) + voz[i] * 1.2) * 0.95); // efeito nunca cobre palavra
   }
