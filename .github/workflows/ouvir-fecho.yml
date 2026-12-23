@@ -1,0 +1,22 @@
+# Só neste branch: escuta de novo o que já foi gravado (não gasta crédito de voz)
+name: Ouvir o fecho
+on:
+  push:
+    branches: [voz-fecho]
+    paths: ["avulsa/fecho/ouvir.txt"]
+permissions:
+  contents: write
+jobs:
+  ouvir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          pip install -q faster-whisper numpy
+          python3 avulsa/fecho/ouvir.py $(cat avulsa/fecho/ouvir.txt)
+          git config user.name "vg-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add avulsa/fecho
+          git commit -m "Tempos das palavras"
+          git push origin HEAD:voz-fecho
