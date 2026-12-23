@@ -87,7 +87,7 @@ Formatos para girar: suspense (algo vai acontecer), tela viva (busca, conversa, 
 3. Voz: obrigatória. Coloque `"falas": {"nome": "texto", ...}` no post, na ordem falada. A voz é gravada sozinha com antecedência, numa chamada só do Gemini, e cortada em `filme/voz/ID` com o tempo de cada palavra (`falas.json`). Sem a voz o filme não é publicado. No estilo:
    - `const T = f.roteiro(0.2, [["nome", pausa], ...])` toca as falas em sequência; `T.nome.i` e `T.nome.f` são o começo e o fim de cada uma.
    - `f.em("nome", "trecho")` é o instante em que aquele trecho é dito. Prenda cada entrada de cena nele, nunca em segundos fixos.
-   - `f.legendas({ sem: ["nome"] })` põe a legenda sozinha; em `sem` vão as falas que já estão escritas grandes na tela.
+   - `f.legendas({ sem: ["nome"] })` põe a legenda sozinha, como texto solto na cor da cena, **sem faixa atrás** (o dono reprovou a faixa); em `sem` vão as falas que já estão escritas grandes na tela.
    - `f.fita(tempo, "#cena", cor)` troca de cena com a fita da marca; `f.corta(tempo, "#cena")` é corte seco; `f.chamada(tempo, {...})` é o convite do WhatsApp; `f.fim(tempo)` diz a duração.
    - Escreva números e siglas por extenso ("cinquenta milésimos").
 4. Fecho: `f.fecho(tempo, {...})` desenha a logo e fala a assinatura. Todo filme termina assim, com as cores do estilo.

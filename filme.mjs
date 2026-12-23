@@ -35,6 +35,7 @@ async function abrir(estilo, dados, id) {
   await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
   let n = 0; const fila = new Map();
   ws.onmessage = (e) => { const m = JSON.parse(e.data), p = fila.get(m.id); if (p) { fila.delete(m.id); m.error ? p.no(new Error(m.error.message)) : p.ok(m.result); } };
+  ws.onclose = () => { for (const p of fila.values()) p.no(new Error("o navegador fechou no meio da gravação")); fila.clear(); };
   const send = (method, params = {}) => new Promise((ok, no) => { fila.set(++n, { ok, no }); ws.send(JSON.stringify({ id: n, method, params })); });
   const js = async (expression) => { const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
   const fechar = async () => { await send("Browser.close").catch(() => {}); ws.close(); proc.kill(); await sleep(300); try { rmSync(perfil, { recursive: true, force: true }); } catch {} };

@@ -44,8 +44,9 @@ function Filme({ duracao, trilha, volume = 0.5, entraTrilha = 0, saiTrilha, mont
       if (k < 0) throw new Error(`"${trecho}" não está na fala ${nome}`);
       return f.T[nome].i + (fim ? P[k + q.length - 1][2] : P[k][1]);
     },
-    // Legenda de todas as falas, em pedaços curtos, com a palavra dita acesa. sem: falas cujo texto já está na tela
-    legendas({ sem = [], y = 1368, fundo = "#111", tinta = "#fff", destaque = "#ffcc00", max = 25 } = {}) {
+    // Legenda de todas as falas, em pedaços curtos, com a palavra dita acesa. É texto solto, sem faixa atrás (o dono
+    // reprovou a faixa): a cor sai sozinha do fundo da cena. forte: falas em cima de fundo cheio de coisa, saem maiores. sem: falas cujo texto já está escrito na tela
+    legendas({ sem = [], forte = [], y = 1368, max = 25 } = {}) {
       const L = [];
       for (const nome of Object.keys(f.T)) {
         if (sem.includes(nome)) continue;
@@ -54,16 +55,19 @@ function Filme({ duracao, trilha, volume = 0.5, entraTrilha = 0, saiTrilha, mont
         for (const fr of frases) {
           const tam = fr.map((p) => p[0]).join(" ").length, n = Math.ceil(tam / max), alvo = tam / n; let bl = [[]], ac = 0;
           for (const p of fr) { if (bl.length < n && ac + p[0].length / 2 >= alvo * bl.length) bl.push([]); bl.at(-1).push(p); ac += p[0].length + 1; }
-          for (const b of bl) if (b.length) L.push({ b, i: f.T[nome].i + b[0][1], f: f.T[nome].i + b.at(-1)[2], t0: f.T[nome].i });
+          for (const b of bl) if (b.length) L.push({ b, i: f.T[nome].i + b[0][1], f: f.T[nome].i + b.at(-1)[2], t0: f.T[nome].i, forte: forte.includes(nome) });
         }
       }
       L.sort((a, b) => a.i - b.i); L.forEach((l, k) => { const px = L[k + 1]; l.f = px && px.i - l.f < 0.5 ? px.i : l.f + 0.3; });
-      $("#palco").insertAdjacentHTML("beforeend", `<div id="lg0" style="top:${y}px"><span style="background:${fundo};color:${tinta}"></span></div>`);
+      $("#palco").insertAdjacentHTML("beforeend", `<div id="lg0" style="top:${y}px"><span></span></div>`);
       const cx = $("#lg0"), sp = $("#lg0 span"); let atual = -1;
+      // fundo da cena que está na frente: o primeiro elemento grande com cor. Fundo confuso? Ponha data-legenda="rgb(17,17,17)" na cena
+      const fundoAgora = () => { for (const e of document.elementsFromPoint(540, 1530)) { if (e.offsetWidth < 500 || e.offsetHeight < 900) continue; const c = (e.dataset.legenda || getComputedStyle(e).backgroundColor).match(/[\d.]+/g).map(Number); if (c.length < 4 || c[3] > 0.5) return c; } return [0, 0, 0]; };
+      const cores = ([r, g, b]) => { const claro = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255, tinta = claro > 0.62 || (r > 200 && b < 90); return { halo: `rgb(${r},${g},${b})`, base: tinta ? "rgba(17,17,17,.6)" : "#fff", acesa: tinta ? "#111" : "#ffcc00" }; };
       f.quadro((t) => {
         const k = L.findIndex((l) => t >= l.i - 0.04 && t < l.f - 0.04); cx.style.visibility = k < 0 ? "hidden" : "visible"; if (k < 0) return;
-        if (k !== atual) { atual = k; sp.innerHTML = L[k].b.map((p) => `<b>${p[0]}</b>`).join(" "); }
-        const l = L[k]; let on = 0; l.b.forEach((p, i) => { if (t >= l.t0 + p[1] - 0.04) on = i; }); [...sp.children].forEach((e, i) => (e.style.color = i === on ? destaque : ""));
+        if (k !== atual) { atual = k; sp.className = L[k].forte ? "forte" : ""; sp.innerHTML = L[k].b.map((p) => `<b>${p[0]}</b>`).join(" "); }
+        const l = L[k], c = cores(fundoAgora()); let on = 0; l.b.forEach((p, i) => { if (t >= l.t0 + p[1] - 0.04) on = i; }); sp.style.webkitTextStrokeColor = c.halo; [...sp.children].forEach((e, i) => (e.style.color = i === on ? c.acesa : c.base));
         sp.style.transform = `translateY(${(1 - Math.min(1, (t - l.i + 0.07) / 0.1)) * 16}px)`;
       });
     },
