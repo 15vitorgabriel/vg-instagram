@@ -74,7 +74,9 @@ def calendario(loc,giro=0,esc=1):
 def cena(n):
     limpa(); luz(CORES[n],.62 if n!="processos" else .7,.5); chao()
     if n=="site":
-        notebook("telas/site.png",(-.25,.35,0),14); celular("telas/randi.png",(1.42,-1.15,0),-14,9,1.12)
+        notebook("telas/vg-note-logo.png",(-.25,.35,0),14); celular("telas/vg-cel.png",(1.36,-1.1,0),-14,9,1.22)
+        for m in bpy.data.materials:  # telas pretas: sem reflexo, senão o celular vira mancha no notebook
+            if m.name.startswith("tela"): m.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value=0
         camera((.1,-9.2,3.1),(.12,0,1.5),70)
     if n=="loja":
         e,d=notebook("telas/loja.png",(-.3,.4,0),-10); toldo(d); celular("telas/pedido.png",(-1.72,-1.1,0),12,9,1.12)

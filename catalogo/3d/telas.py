@@ -51,6 +51,8 @@ agenda=f"""{ilha}{barra('#161616','09:12')}<div style="padding:22px 24px"><div s
 folhinha='<div style="position:absolute;inset:0;background:#fff"></div><div style="position:absolute;left:0;right:0;top:0;height:250px;background:#ffcc00"></div><div style="position:absolute;left:0;right:0;top:108px;text-align:center;font:800 96px/1 IT;letter-spacing:-.04em">Janeiro</div><div style="position:absolute;left:0;right:0;top:262px;text-align:center;font:800 520px/1 IT;letter-spacing:-.025em">14</div><div style="position:absolute;left:0;right:0;bottom:62px;text-align:center;font:600 80px/1 IT;letter-spacing:-.035em">quinta-feira</div>'
 foto=lambda n: f'<img src="file://{R}/filme/fotos/{n}" style="width:100%;display:block">'
 site=foto("estacao-d0.jpg"); randi=f'{ilha}<div style="height:44px;background:#fdfbf7"></div>{foto("randi-m0.jpg")}'
+# vg-cel-texto.png e vg-note-logo.png: capturas do site da VG (vg-motion-reveal)
+vgcel=f'{ilha}{barra("#fff","09:41")}<img src="file://{T}/vg-cel-texto.png" style="position:absolute;left:0;top:46px;width:402px;display:block">'
 vg=lambda c: f'<svg viewBox="0 0 181 101" style="width:100%" fill="{c}"><path d="M0 42L27 42L59 74L133 0L175 42L148 42L133 27L109.5 50.5L130 71L130 53L181 53L133 101L96 64L59 101Z"/></svg>'
 # letras do teclado: mesmas medidas de cenas.py (1000 px = 1 unidade)
 TECLAS=[[("esc",1.3)]+[(f"F{k}",1) for k in range(1,13)]+[("",1.2)],[("'",1)]+[(c,1) for c in "1234567890-="]+[("⌫",1.5)],[("tab",1.5)]+[(c,1) for c in "QWERTYUIOP´["]+[("]",1)],[("caps",1.8)]+[(c,1) for c in "ASDFGHJKLÇ~"]+[("enter",1.7)],[("shift",2.3)]+[(c,1) for c in "ZXCVBNM,.;"]+[("shift",2.2)],[("ctrl",1.2),("fn",1),("alt",1.2),("",5.8),("alt",1.2),("ctrl",1.1),("←",1),("→",1)]]
@@ -63,7 +65,7 @@ def teclado(W=2.74,H=.98,g=.032):
     return r
 if __name__=="__main__":
     letras="".join(f'<span class="f" style="position:absolute;left:{(x-w/2+1.37)*1000:.1f}px;top:{(.49-y-h/2)*1000:.1f}px;width:{w*1000:.1f}px;height:{h*1000:.1f}px;justify-content:center;color:#f2f2f0;font:550 {50 if len(t)==1 else 32}px IT">{t}</span>' for t,x,y,w,h in teclado())
-    L={"loja":(1600,1000,2,loja,"#fff"),"auto":(1600,1000,2,auto,"#fff"),"site":(1440,900,2,site,"#0a0e1a"),"pedido":(402,872,4,pedido,"#fff"),"wpp":(402,872,4,wpp,"#efeae2"),"agenda":(402,872,4,agenda,"#fff"),"randi":(402,872,4,randi,"#fff"),"folhinha":(900,980,1.5,folhinha,"#fff"),"letras":(2740,980,1,letras,"transparent"),"vg-preto":(724,404,1,vg("#161616"),"transparent"),"vg-branco":(724,404,1,vg("#ffffff"),"transparent")}
+    L={"loja":(1600,1000,2,loja,"#fff"),"auto":(1600,1000,2,auto,"#fff"),"pedido":(402,872,4,pedido,"#fff"),"wpp":(402,872,4,wpp,"#efeae2"),"agenda":(402,872,4,agenda,"#fff"),"vg-cel":(402,872,4,vgcel,"#000"),"folhinha":(900,980,1.5,folhinha,"#fff"),"letras":(2740,980,1,letras,"transparent"),"vg-preto":(724,404,1,vg("#161616"),"transparent"),"vg-branco":(724,404,1,vg("#ffffff"),"transparent")}
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--allow-file-access-from-files"])
         for n,(w,h,e,c,f) in L.items():
