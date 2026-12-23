@@ -1,6 +1,16 @@
 {
  "IG_ACCESS_TOKEN": {
-  "eu": "(#100) Tried accessing nonexisting field (category)",
+  "per": [
+   "ads_management:granted",
+   "ads_read:granted",
+   "instagram_basic:granted",
+   "instagram_manage_comments:granted",
+   "instagram_content_publish:granted",
+   "instagram_manage_messages:granted",
+   "public_profile:granted"
+  ],
+  "dbg": "(#100) You must provide an app access token, or a user access token that is an owner or developer of the app",
+  "ig": "_vgtecnologia",
   "paginas": []
  },
  "FB_PAGE_TOKEN": {
@@ -16,6 +26,8 @@
    "pages_manage_posts",
    "public_profile"
   ],
+  "ig": "Unsupported get request. Object with ID '17841480450872907' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+  "id": "1480745855111656",
   "eu": "VG Tecnologia",
   "categoria": "Information Technology Company",
   "paginas": "(#100) Tried accessing nonexisting field (accounts)"
