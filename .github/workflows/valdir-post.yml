@@ -1,4 +1,4 @@
-# Postagem do Valdir Resolve (Instagram + Facebook). Separada da VG: outra chave, outra fila, e o código, os posts e o
+# Postagem do Valdir Resolve (Instagram + Facebook + TikTok). Separada da VG: outra chave, outra fila, e o código, os posts e o
 # registro ficam no ramo valdir-voz. Este arquivo está na main só porque o GitHub só roda horário marcado a partir dela.
 name: Valdir posta
 
@@ -12,7 +12,7 @@ on:
     - cron: "7,27,47 22 * * *" # 19h07, 19h27, 19h47
     - cron: "17 0,2,17 * * *" # 21h17, 23h17, 14h17
   push:
-    # Teste: manda o vídeo para as duas redes e para antes de publicar
+    # Teste: manda o vídeo para as três redes e para antes de publicar
     branches: [valdir-voz]
     paths: ["valdir/testar.txt"]
 
@@ -34,6 +34,7 @@ jobs:
           node-version: 22
       - env:
           VALDIR_PAGE_TOKEN: ${{ secrets.VALDIR_PAGE_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           MODO: ${{ github.event_name == 'push' && '--testar' || '' }}
         run: |
           git config user.name "vg-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
