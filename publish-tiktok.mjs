@@ -20,10 +20,14 @@ if (!BUFFER_API_KEY) {
   console.log("TikTok: sem BUFFER_API_KEY, pulando"); process.exit(0);
 }
 
+// chave colada errada (bolinhas da tela, espaço, quebra de linha no meio) dava um erro incompreensível
+const CHAVE = BUFFER_API_KEY.trim();
+if (!/^[\x21-\x7e]+$/.test(CHAVE)) { console.error("TikTok: o BUFFER_API_KEY foi colado errado (tem bolinhas, espaço ou outro caractere estranho). Copie a chave pelo botão de copiar do Buffer."); process.exit(1); }
+
 async function gql(query, variables) {
   const res = await fetch("https://api.buffer.com", {
     method: "POST",
-    headers: { Authorization: `Bearer ${BUFFER_API_KEY}`, "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${CHAVE}`, "Content-Type": "application/json" },
     body: JSON.stringify({ query, variables }),
   });
   const body = await res.json().catch(() => ({}));
