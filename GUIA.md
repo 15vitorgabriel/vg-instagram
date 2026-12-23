@@ -15,7 +15,7 @@ Este guia é a fonte da verdade para quem escreve os posts (a rotina semanal do 
 - **Portfólio real** (conferido no ar em 15/11/2026; os sites mudam, então **antes de afirmar qualquer coisa sobre um deles, abra o site no ar e confira**; o site é carregado por JavaScript, então leia com o navegador headless, por exemplo `google-chrome --headless=new --virtual-time-budget=12000 --dump-dom URL`):
   - Estação Fitness (https://estacao-fitness.com/): academia em Curitiba desde 2015; musculação, lutas e ritmos (5 modalidades); estrutura em 2 andares; horários da academia e de cada aula no site; botão "Matricule-se" e contato pelo WhatsApp.
   - Randi Barbearia Visagista (https://randibarbearia.com/): barbearia premium em Curitiba; serviços com preço à vista, planos mensais com valores, avaliações do Google no próprio site, agendamento online, workshop "Barbeiro Prime" para barbeiros.
-  - Hudema Race Store (https://www.hudemaoficial.com.br/): loja oficial de drag race; hoje o site mostra página "EM BREVE" (lançamento em breve).
+  - Hudema Race Store (https://www.hudemaoficial.com.br/): **e-commerce** do Hudema com a cara do drag race (não chame de "loja de arrancada"); hoje o site mostra página "EM BREVE" (lançamento em breve).
 - Pagamento: Pix (50% para iniciar, 50% na entrega) ou cartão (integral, parcelado pela operadora). Prazos: sob orçamento (nunca publique prazo).
 - **Preço**: a tabela completa nunca vai para o feed (ela é enviada no WhatsApp, em PDF). Preço só aparece em post de **oferta ativa** listada abaixo, no formato de/por. Fora disso, nenhum valor.
 
@@ -39,7 +39,7 @@ Os posts também saem na **Página do Facebook** da VG (mesma imagem/vídeo e le
 
 O dono arquivou todos os posts antigos e recomeçou do zero. O que ele reprovou: "ta tudo muito igual, não chama atenção, não prende". Os posts antigos eram sempre a mesma lâmina escura com título grande e marca-texto. **Esse formato não volta** (nem como carrossel com `cover`/`point`, nem como `reel: true`).
 
-**Este guia vale mais do que o pedido da rotina semanal.** O pedido antigo fala em 7 dias, lâminas `cover`/`point`/`shot`/`statement`/`cta` e um post por dia: ignore essa parte. Escreva só os 3 posts da semana, como descrito aqui, a partir da primeira semana (segunda a domingo) sem nenhum arquivo em `posts/`.
+**Este guia vale mais do que o pedido da rotina semanal.** O pedido antigo fala em 7 dias, lâminas `cover`/`point`/`shot`/`statement`/`cta` e um post por dia: ignore essa parte. Escreva só os 5 posts da semana, como descrito aqui, a partir da primeira semana (segunda a domingo) sem nenhum arquivo em `posts/`.
 
 **Enquanto a pasta `fila-nova/` tiver arquivos, a estreia não foi liberada pelo dono.** Nesse caso não escreva nada em `posts/`: crie os estilos, deixe os posts novos em `fila-nova/` com a data da semana e diga isso no resumo.
 
@@ -47,7 +47,7 @@ O dono arquivou todos os posts antigos e recomeçou do zero. O que ele reprovou:
 1. **Gancho**: a situação, na voz de quem vive aquilo ("Faz só um sitezinho pra mim?").
 2. **O problema**: o que aquilo causa na empresa.
 3. **O porquê**: como o cliente dela pensa, ou o que o Google e o celular fazem. Dado só com fonte lida, e a fonte aparece pequena na tela.
-4. **O que a VG faz diferente**: site de verdade, sistema sob medida, robô no WhatsApp, feitos para aquela empresa. A VG é uma empresa séria, de Curitiba, que planeja, constrói e continua junto depois da entrega.
+4. **O que a VG faz diferente**: site de verdade, sistema sob medida, robô no WhatsApp, feitos para aquela empresa. Diga "a VG Tecnologia é uma empresa séria" (não só "empresa séria"): ela planeja, constrói e continua junto depois da entrega. **Não diga de que cidade a VG é** (pedido do dono).
 5. **Prova ou exemplo**: site real de cliente, tela funcionando.
 6. **Chamada**: um convite curto, "o link tá na bio".
 O narrador fala como um dono de empresa explicando para outro: frases curtas, de conversa, sem propaganda.
@@ -56,9 +56,13 @@ Antes de escrever cada post, complete a frase "no primeiro segundo a pessoa vê 
 
 O que ele quer: **quase tudo em reels, dinâmicos, com gancho que prende, e cada post diferente do outro.** Um post parado só de vez em quando, e também com desenho próprio.
 
-## Ritmo da semana (3 posts, 12h)
+## Nada sai sem o ok do dono
 
-Segunda, quarta e sábado, os três em **filme** (`"filme": "estilo"`). No máximo uma vez a cada duas semanas, um deles pode ser imagem ou carrossel, desenhado do zero.
+O Vitor confere **cada vídeo** antes de postar e pede ajustes. A automação só publica post com `"aprovado": true`, e esse campo só entra depois que ele viu o vídeo daquele post e disse "pode postar". Nunca escreva `aprovado` por conta própria, nem deixe para ele tirar depois. O vídeo do dia fica pronto para ele até as 10h.
+
+## Ritmo da semana (1 por dia, segunda a sexta, 18h)
+
+Um post por dia útil, em **filme** (`"filme": "estilo"`). No máximo uma vez a cada duas semanas, um deles pode ser imagem ou carrossel, desenhado do zero.
 
 ### Regra da variedade
 Antes de criar, olhe os últimos 6 posts. O novo tem que ser diferente dos 3 últimos em **todos** estes pontos: formato, cor de fundo, jeito de abrir e trilha. Reaproveitar um estilo pronto só depois de 6 posts, e com ideia nova. O normal é **criar um estilo novo** em `filme/estilos/`.
@@ -89,8 +93,9 @@ Formatos para girar: suspense (algo vai acontecer), tela viva (busca, conversa, 
    - `f.em("nome", "trecho")` é o instante em que aquele trecho é dito. Prenda cada entrada de cena nele, nunca em segundos fixos.
    - `f.legendas({ sem: ["nome"] })` põe a legenda sozinha, como texto solto na cor da cena, **sem faixa atrás** (o dono reprovou a faixa); em `sem` vão as falas que já estão escritas grandes na tela.
    - `f.fita(tempo, "#cena", cor)` troca de cena com a fita da marca; `f.corta(tempo, "#cena")` é corte seco; `f.chamada(tempo, {...})` é o convite do WhatsApp; `f.fim(tempo)` diz a duração.
-   - Escreva números e siglas por extenso ("cinquenta milésimos").
-4. Fecho: `f.fecho(tempo, {...})` desenha a logo e fala a assinatura. Todo filme termina assim, com as cores do estilo.
+   - Escreva números e siglas por extenso ("cinquenta milésimos"). Nome que o narrador erra entra em `FALA`, no `filme/narrar.mjs` (Randi se fala "Rândi").
+   - Chiado: rode `python filme/conferir.py` nas falas e `python filme/conferir.py video.mp4` no vídeo pronto. O dono já reclamou duas vezes.
+4. Fecho: `f.fecho(tempo, {...})` desenha a logo e fala a assinatura. Todo filme termina assim, com as cores do estilo. A frase é de impacto e a gravação é uma só para todos (`filme/voz/assinatura.wav`).
 5. Área segura: nada de texto acima de 220 px, abaixo de 1470 px (a legenda ocupa de 1368 a 1465: deixe livre) ou a menos de 35 px da lateral. `window.__capa` é o segundo que vira capa: escolha um quadro que funcione cortado no centro da grade.
 6. Site de cliente: fotografe hoje com `node filme/fotografar.mjs filme/fotos nome=https://site`. Não use foto antiga.
 7. Confira: `node filme.mjs --quadros estilo 0 0.5 1 2 ...` e olhe os quadros um por um; depois `node filme.mjs AAAA-MM-DD`.
@@ -112,7 +117,7 @@ Pesquise na web, em português:
 
 ## Formato dos arquivos
 
-Um arquivo por dia: `posts/AAAA-MM-DD.json` (dois no mesmo dia: `AAAA-MM-DD-1.json`, `-2`). Campo opcional `hora` (9, 12 ou 18; padrão 12): o post sai nesse horário de Brasília. O Instagram não pune mais de um post por dia, mas posts no mesmo dia devem sair espaçados (o segundo às 18h) e nunca ser parecidos entre si.
+Um arquivo por dia: `posts/AAAA-MM-DD.json` (dois no mesmo dia: `AAAA-MM-DD-1.json`, `-2`). Campo opcional `hora` (9, 12 ou 18; padrão 18): o post sai nesse horário de Brasília. O Instagram não pune mais de um post por dia, mas posts no mesmo dia devem sair espaçados (o segundo às 18h) e nunca ser parecidos entre si.
 
 ```json
 {

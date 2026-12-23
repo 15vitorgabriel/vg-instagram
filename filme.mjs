@@ -24,6 +24,7 @@ const pastaVoz = (estilo, id) => [id && path.join("voz", id), path.join("voz", e
 
 async function abrir(estilo, dados, id) {
   const falas = path.join(here, "filme", pastaVoz(estilo, id), "falas.json"), voz = existsSync(falas) ? JSON.parse(readFileSync(falas, "utf8")) : {};
+  voz.assinatura = JSON.parse(readFileSync(path.join(here, "filme/voz/assinatura.json"), "utf8"));
   const perfil = path.join(os.tmpdir(), `vg-filme-${process.pid}`), porta = 9400 + (process.pid % 500);
   const proc = spawn(BROWSER, ["--headless=new", "--hide-scrollbars", "--mute-audio", "--allow-file-access-from-files", "--no-first-run",
     ...(process.platform === "linux" ? ["--no-sandbox", "--font-render-hinting=none"] : []),
@@ -72,7 +73,7 @@ export function mixar({ duracao, sons, trilha }, saida, pasta = "voz") {
   }
   if (trilha) {
     const x = wav(path.join(here, "filme/sons", `trilha-${trilha.nome}.wav`)), de = Math.round(trilha.de * R), ate = Math.min(N, Math.round(trilha.ate * R));
-    for (let i = de; i < ate; i++) musica[i] = x[(i - de) % x.length] * trilha.v * Math.min(1, (i - de) / (0.02 * R)) * Math.min(1, (ate - i) / (0.25 * R));
+    for (let i = de; i < ate; i++) musica[i] = x[(i - de) % x.length] * trilha.v * Math.min(1, (i - de) / (0.02 * R)) * Math.min(1, (ate - i) / ((N / R - trilha.ate < 1 ? 0.8 : 0.25) * R));
   }
   // a música abaixa enquanto alguém fala e volta devagar
   let g = 1, nivel = 0; const y = new Float32Array(N);
@@ -81,6 +82,8 @@ export function mixar({ duracao, sons, trilha }, saida, pasta = "voz") {
     const alvo = nivel > 0.03 ? 0.28 : 1; g += (alvo - g) * (alvo < g ? 0.0012 : 0.00006);
     y[i] = Math.tanh((musica[i] * g + efeitos[i] * (0.18 + 0.82 * g) + voz[i] * 1.2) * 0.95); // efeito nunca cobre palavra
   }
+  // o fim tem que ser silêncio: som alto nos últimos 0,35 s é o estouro que o Gemini deixa na voz (já passou uma vez)
+  { let e = 0, m = 0; const q = Math.round(0.02 * R); for (let i = Math.max(0, N - Math.round(0.35 * R)); i + q < N; i += q) { e = 0; for (let k = i; k < i + q; k++) e += y[k] * y[k]; m = Math.max(m, e / q); } if (10 * Math.log10(m + 1e-12) > -26) throw new Error("chiado no fim do filme: confira as falas com python filme/conferir.py"); }
   const fim = Math.min(N, Math.round(0.12 * R)); for (let i = 0; i < fim; i++) y[N - 1 - i] *= i / fim;
   const cru = `${saida}.f32`; writeFileSync(cru, Buffer.from(y.buffer));
   // -14 LUFS é o volume em que o Instagram toca. O corte acima de 16 kHz evita estalo na conversão para AAC

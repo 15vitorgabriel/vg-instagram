@@ -100,10 +100,13 @@ function Filme({ duracao, trilha, volume = 0.5, entraTrilha = 0, saiTrilha, mont
         const L = $(id).getTotalLength();
         tl.set(id, { strokeDasharray: `${L} ${L * 2}`, strokeDashoffset: L, visibility: "hidden" }, 0).set(id, { visibility: "visible" }, t + at).to(id, { strokeDashoffset: 0, duration: dur, ease }, t + at);
       }
-      tl.fromTo("#wm path", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.03 }, t + 0.75)
-        .fromTo("#fecho p", { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" }, t + 1.15);
-      f.som("vup", t, 0.5); f.som("baque", t + 0.62, 0.7);
-      if (voz) f.voz("assinatura", t + 0.35);
+      tl.fromTo("#wm path", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.03 }, t + 0.75);
+      // a frase entra junto com a voz, e "próximo nível" bate com ela
+      const V0 = t + 0.35, A = VOZ.assinatura?.palavras, sua = V0 + (A?.[2][1] ?? 1.0) - 0.06, hit = V0 + (A?.[5][1] ?? 1.7) - 0.04;
+      tl.fromTo("#fecho p", { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, sua).set("#fecho p span", { display: "inline-block", autoAlpha: 0 }, 0).set("#fecho p span", { autoAlpha: 1 }, hit).fromTo("#fecho p span", { scale: 1.7, transformOrigin: "0% 60%" }, { scale: 1, duration: 0.2, ease: "power4.in", immediateRender: false }, hit)
+        .fromTo("#fecho svg", { scale: 1 }, { scale: 1.05, duration: hit + 0.2 - t, ease: "none" }, t).to("#fecho svg", { scale: 1.16, duration: 0.09, ease: "power2.out" }, hit + 0.2).to("#fecho svg", { scale: 1.08, duration: 0.6, ease: "elastic.out(1,0.4)" }, hit + 0.29).to("#fecho p", { scale: 1.07, transformOrigin: "50% 50%", duration: 0.09, yoyo: true, repeat: 1 }, hit + 0.2);
+      f.som("vup", t, 0.5); f.som("baque", t + 0.62, 0.7); f.som("sobe", hit - 0.95, 0.45, 1.3); f.som("baque", hit + 0.18, 1.3, 0.85); f.som("baque", hit + 0.2, 0.8, 0.6);
+      if (voz) f.voz("assinatura", V0, 1.12);
     },
   };
   aoQuadro.push((t) => {
@@ -122,7 +125,7 @@ function Filme({ duracao, trilha, volume = 0.5, entraTrilha = 0, saiTrilha, mont
     await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
     await montar(tl, f);
     window.__sons = sons; window.__duration = Math.round(fimFilme * 30) / 30;
-    window.__trilha = trilha ? { nome: trilha, v: volume, de: entra, ate: sai ?? fimFilme } : null;
+    window.__trilha = trilha ? { nome: trilha, v: volume, de: entra, ate: sai ?? fimFilme - 0.4 } : null;
     tl.set({}, {}, fimFilme);
     tl.progress(1, true).progress(0, true);
     await window.__seek(0);

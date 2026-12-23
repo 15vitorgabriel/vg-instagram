@@ -400,8 +400,8 @@
   ]
  },
  "st6": {
-  "texto": "Por isso a VG Tecnologia não faz sitezinho. Faz site de verdade, desenhado do zero pra sua empresa: a sua cor, as suas fotos, o seu jeito de vender.",
-  "d": 8.918,
+  "texto": "Por isso a VG Tecnologia não faz sitezinho.",
+  "d": 2.481,
   "palavras": [
    [
     "Por",
@@ -442,202 +442,208 @@
     "sitezinho.",
     1.682,
     2.336
-   ],
+   ]
+  ]
+ },
+ "st6b": {
+  "texto": "Faz site de verdade, desenhado do zero pra sua empresa: a sua cor, as suas fotos, o seu jeito de vender.",
+  "d": 6.23,
+  "palavras": [
    [
     "Faz",
-    2.71,
-    2.804
+    0.019,
+    0.112
    ],
    [
     "site",
-    2.804,
-    3.084
+    0.112,
+    0.393
    ],
    [
     "de",
-    3.084,
-    3.234
+    0.393,
+    0.542
    ],
    [
     "verdade,",
-    3.234,
-    3.533
+    0.542,
+    0.841
    ],
    [
     "desenhado",
-    3.953,
-    4.383
+    1.262,
+    1.692
    ],
    [
     "do",
-    4.383,
-    4.607
+    1.692,
+    1.916
    ],
    [
     "zero",
-    4.607,
-    4.981
+    1.916,
+    2.29
    ],
    [
     "pra",
-    4.981,
-    5.187
+    2.29,
+    2.495
    ],
    [
     "sua",
-    5.187,
-    5.336
+    2.495,
+    2.645
    ],
    [
     "empresa:",
-    5.336,
-    5.654
+    2.645,
+    2.963
    ],
    [
     "a",
-    6.009,
-    6.121
+    3.318,
+    3.43
    ],
    [
     "sua",
-    6.121,
-    6.29
+    3.43,
+    3.598
    ],
    [
     "cor,",
-    6.29,
-    6.551
+    3.598,
+    3.86
    ],
    [
     "as",
-    6.925,
-    7.0
+    4.234,
+    4.308
    ],
    [
     "suas",
-    7.0,
-    7.15
+    4.308,
+    4.458
    ],
    [
     "fotos,",
-    7.15,
-    7.486
+    4.458,
+    4.794
    ],
    [
     "o",
-    7.897,
-    8.009
+    5.206,
+    5.318
    ],
    [
     "seu",
-    8.009,
-    8.178
+    5.318,
+    5.486
    ],
    [
     "jeito",
-    8.178,
-    8.458
+    5.486,
+    5.766
    ],
    [
     "de",
-    8.458,
-    8.607
+    5.766,
+    5.916
    ],
    [
     "vender.",
-    8.607,
-    8.832
+    5.916,
+    6.14
    ]
   ]
  },
  "st7": {
-  "texto": "Academia com cara de academia. Barbearia com cara de barbearia. Loja de arrancada com cara de arrancada.",
-  "d": 5.911,
+  "texto": "Academia com cara de academia. Barbearia com cara de barbearia. E-commerce com a cara da sua loja.",
+  "d": 6.11,
   "palavras": [
    [
     "Academia",
-    0,
-    0.486
+    0.11,
+    0.49
    ],
    [
     "com",
-    0.486,
-    0.71
+    0.49,
+    0.77
    ],
    [
     "cara",
-    0.71,
-    0.935
+    0.77,
+    0.99
    ],
    [
     "de",
-    0.935,
-    1.047
+    0.99,
+    1.11
    ],
    [
     "academia.",
-    1.047,
-    1.402
+    1.11,
+    1.45
    ],
    [
     "Barbearia",
-    1.71,
-    2.346
+    1.45,
+    2.6
    ],
    [
     "com",
-    2.346,
-    2.514
+    2.6,
+    2.8
    ],
    [
     "cara",
-    2.514,
-    2.757
+    2.8,
+    3.14
    ],
    [
     "de",
-    2.757,
-    2.907
+    3.14,
+    3.28
    ],
    [
     "barbearia.",
-    2.907,
-    3.617
+    3.28,
+    4.02
    ],
    [
-    "Loja",
-    3.85,
-    4.15
-   ],
-   [
-    "de",
-    4.15,
-    4.262
-   ],
-   [
-    "arrancada",
-    4.262,
-    4.729
+    "E-commerce",
+    4.02,
+    4.64
    ],
    [
     "com",
-    4.729,
-    4.991
+    4.64,
+    4.98
+   ],
+   [
+    "a",
+    4.98,
+    5.06
    ],
    [
     "cara",
-    4.991,
-    5.327
+    5.06,
+    5.38
    ],
    [
-    "de",
-    5.327,
-    5.477
+    "da",
+    5.38,
+    5.52
    ],
    [
-    "arrancada.",
-    5.477,
-    5.869
+    "sua",
+    5.52,
+    5.72
+   ],
+   [
+    "loja.",
+    5.72,
+    6.06
    ]
   ]
  },

@@ -75,7 +75,7 @@ jobs:
               const p = JSON.parse(fs.readFileSync(`posts/${id}.json`, "utf8"));
               const { dm, dia } = br(id);
               const tipo = p.story ? "stories para destaque" : id.length > 10 ? `${id.slice(11)}º do dia` : "";
-              body += `### ${dia} ${dm} · ${p.hora ?? 12}h${tipo ? " · " + tipo : ""}\n![${id}](${raw}/${id}.jpg?v=${Date.now()})\n\n`;
+              body += `### ${dia} ${dm} · ${p.hora ?? 18}h${tipo ? " · " + tipo : ""}\n![${id}](${raw}/${id}.jpg?v=${Date.now()})\n\n`;
               if (p.caption) body += `> ${p.caption.replace(/\n/g, "\n> ")}\n\n`;
             }
             fs.writeFileSync("resumo.md", body);

@@ -1,0 +1,41 @@
+{
+ "texto": "VG Tecnologia! Sua empresa no próximo nível!",
+ "d": 3.7,
+ "palavras": [
+  [
+   "VG",
+   0.12,
+   0.52
+  ],
+  [
+   "Tecnologia!",
+   0.52,
+   1.32
+  ],
+  [
+   "Sua",
+   1.85,
+   1.97
+  ],
+  [
+   "empresa",
+   1.97,
+   2.35
+  ],
+  [
+   "no",
+   2.35,
+   2.61
+  ],
+  [
+   "próximo",
+   2.61,
+   3.09
+  ],
+  [
+   "nível!",
+   3.09,
+   3.57
+  ]
+ ]
+}

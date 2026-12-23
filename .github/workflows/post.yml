@@ -4,7 +4,7 @@ name: Post do dia
 
 on:
   schedule:
-    # Posts saem no horário do campo "hora" (padrão 12); o job roda nos horários usados
+    # Posts saem no horário do campo "hora" (padrão 18); o job roda nos horários usados
     # Três tentativas por horário: o cron do GitHub atrasa ou pula sob carga; a primeira que rodar publica,
     # as outras entram na fila (concurrency) e não acham nada pendente
     - cron: "0,20,40 12 * * *" # 9h em Brasília
@@ -54,13 +54,15 @@ jobs:
             const fs = require("fs"); const [day, vetos, manual] = process.argv.slice(1);
             const vetado = (id) => vetos.split(" ").some(v => { const [vd, vm] = v.split("/").map(Number); const [, m, d] = id.slice(0, 10).split("-").map(Number); return vd === d && vm === m; });
             const done = fs.existsSync("published.json") ? JSON.parse(fs.readFileSync("published.json")) : {};
-            // Agendado: o do dia só depois da hora (campo "hora", padrão 12h); dias anteriores que ficaram para trás
+            // Agendado: o do dia só depois da hora (campo "hora", padrão 18h); dias anteriores que ficaram para trás
             // (o cron do GitHub atrasa, às vezes horas) saem na hora. Disparo manual com data publica só aquele dia, inteiro.
             const hour = manual ? 24 : Number(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo", hour: "numeric", hour12: false }));
             const ids = fs.readdirSync("posts").map(f => f.slice(0, -5))
               .filter(id => manual ? id.startsWith(day) : id.slice(0, 10) <= day)
               .filter(id => !done[id] || done[id].partial).filter(id => !vetado(id))
-              .filter(id => id.slice(0, 10) < day || (JSON.parse(fs.readFileSync(`posts/${id}.json`)).hora ?? 12) <= hour).sort();
+              // Nada sai sem o ok do dono: ele confere o vídeo e diz "pode postar"; só então o post ganha "aprovado": true
+              .filter(id => id < "2026-12-22" || JSON.parse(fs.readFileSync(`posts/${id}.json`)).aprovado === true || (console.error(`${id}: esperando o ok do dono`), false))
+              .filter(id => id.slice(0, 10) < day || (JSON.parse(fs.readFileSync(`posts/${id}.json`)).hora ?? 18) <= hour).sort();
             console.log(ids.join(" "));' "$day" "$vetos" "${{ inputs.date }}")
           echo "ids=$ids" >> "$GITHUB_OUTPUT"
           echo "dia $day: ${ids:-nada pendente}"

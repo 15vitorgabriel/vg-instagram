@@ -17,6 +17,8 @@ const FFMPEG = process.env.FFMPEG || "ffmpeg", R = 24000, J = 480; // janelas de
 const env = path.join(raiz, ".env");
 if (existsSync(env)) for (const l of readFileSync(env, "utf8").split(/\r?\n/)) { const m = l.match(/^([A-Z_]+)=(.*)$/); if (m && !process.env[m[1]]) process.env[m[1]] = m[2]; }
 
+// como o narrador deve ler: a legenda continua com a grafia certa. Nome que ele errar entra aqui
+const FALA = { Randi: "Rândi" }, pronuncia = (t) => Object.entries(FALA).reduce((x, [a, b]) => x.replaceAll(a, b), t);
 const ESTILO = "Narrador brasileiro de vídeo curto para redes sociais. Português do Brasil, sotaque neutro, nunca de Portugal. Voz masculina grave, segura e próxima, como o dono de uma empresa séria explicando para outro empresário por que aquilo importa. Natural, ritmo vivo, sem tom de propaganda. A sigla VG se fala 'vê gê'. Entre um parágrafo e outro, faça uma pausa clara de um segundo.";
 
 function cortar(entrada, falas, pasta) {
@@ -57,7 +59,7 @@ else {
   if (!process.env.GEMINI_API_KEY) throw new Error("falta GEMINI_API_KEY");
   const post = ler(id), pasta = path.join(aqui, "voz", id), pcm = path.join(raiz, `voz-${process.pid}.pcm`), wav = `${pcm}.wav`;
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.TTS_MODEL || "gemini-3.8-flash-tts"}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-    body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: `## Transcript:\n${Object.values(post.falas).join("\n\n")}`, speechMetadata: { style: `Style: ${post.direcao || ESTILO}` } }] }], generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: post.locutor || "Charon" } } } } }) });
+    body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: `## Transcript:\n${pronuncia(Object.values(post.falas).join("\n\n"))}`, speechMetadata: { style: `Style: ${post.direcao || ESTILO}` } }] }], generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: post.locutor || "Charon" } } } } }) });
   const b = await r.json(), p = b.candidates?.[0]?.content?.parts?.find((x) => x.inlineData);
   if (!r.ok || !p) throw new Error(`sem áudio: ${JSON.stringify(b.error?.message ?? b).slice(0, 300)}`);
   writeFileSync(pcm, Buffer.from(p.inlineData.data, "base64"));
