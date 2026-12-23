@@ -1,0 +1,28 @@
+# Só neste branch: grava as sessões pedidas em avulsa/fecho/roda.txt (uma letra por linha) e guarda o áudio aqui.
+name: Voz do fecho
+on:
+  push:
+    branches: [voz-fecho]
+    paths: ["avulsa/fecho/roda.txt"]
+permissions:
+  contents: write
+concurrency: locucao
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gravar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          while read -r s; do [ -n "$s" ] && node avulsa/fecho/gravar.mjs "$s"; done < avulsa/fecho/roda.txt
+          git config user.name "vg-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add avulsa/fecho/*.flac
+          git commit -m "Voz do fecho gravada"
+          git push origin HEAD:voz-fecho
