@@ -17,6 +17,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          for r in valdir/roteiro-*.txt; do n=$(basename $r .txt); n=${n#roteiro-}; node valdir/voz.mjs $r valdir/voz-$n.flac; done
           git config user.name "vg-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add valdir && git commit -m "Voz do Valdir" && git push
+          e=0
+          for r in valdir/roteiro-*.txt; do n=$(basename $r .txt); n=${n#roteiro-}; [ -f valdir/voz-$n.flac ] && continue
+            if node valdir/voz.mjs $r valdir/voz-$n.flac; then git add valdir/voz-$n.flac; git commit -qm "Voz do Valdir $n"; git pull -q --rebase; git push -q; else e=1; fi; done
+          exit $e
