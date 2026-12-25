@@ -2,3 +2,4 @@ node_modules
 .env
 .env.*
 out/
+__pycache__/
