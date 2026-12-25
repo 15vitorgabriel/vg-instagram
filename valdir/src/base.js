@@ -40,3 +40,6 @@ export const papel=(w,h,W,H,f,bg='#fbf8ee')=>grp(plane(w,h,tex(W,H,(x)=>{x.fillS
 export const tela=(w,h,W,H,f)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex(W,H,f)}));return m};
 // quarto genérico de cor lisa: parede do fundo, laterais e piso
 export function sala3(cp,cf,w=5,h=2.9,d=5,rod='#f1ead9'){const g=new T.Group();g.add(box(w,h,.06,cp,[0,h/2,-1.5]),box(.06,h,d,cp,[-w/2,h/2,d/2-1.5]),box(.06,h,d,cp,[w/2,h/2,d/2-1.5]),box(w,.06,d,cf,[0,-.03,d/2-1.5]),box(w,.12,.04,rod,[0,.06,-1.45]),box(.04,.12,d,rod,[-w/2+.05,.06,d/2-1.5]),box(.04,.12,d,rod,[w/2-.05,.06,d/2-1.5]));return g}
+// muitas cópias iguais numa malha só: inst(grupo, n) -> {g, poe(i,x,y,z,rx,ry,rz,s)}
+export function inst(gr,n){const a=achata(gr),g=new T.Group(),L=a.children.map(o=>{const m=new T.InstancedMesh(o.geometry,o.material,n);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;g.add(m);return m}),M=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();return{g,n:k=>L.forEach(m=>m.count=k),poe:(i,x,y,z,rx=0,ry=0,rz=0,s=1)=>{M.compose(V(x,y,z),q.setFromEuler(e.set(rx,ry,rz)),V(s,s,s));L.forEach(m=>{m.setMatrixAt(i,M);m.instanceMatrix.needsUpdate=true})}}}
+export function tinge(p,m){const c=new Map(Object.entries(m).map(([a,b])=>[mat(a),mat(b)]));p.g.traverse(o=>{if(o.isMesh&&c.has(o.material))o.material=c.get(o.material)});return p}
