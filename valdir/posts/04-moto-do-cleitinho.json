@@ -1,6 +1,11 @@
 {
   "data": "2026-12-25",
   "hora": "12:00",
+  "horas": {
+    "instagram": "12:00",
+    "facebook": "18:00",
+    "tiktok": "20:00"
+  },
   "aprovado": true,
   "titulo": "A moto do Cleitinho",
   "video": "valdir-video-04",

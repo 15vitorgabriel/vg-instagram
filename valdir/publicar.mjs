@@ -1,7 +1,8 @@
 // Posta os vídeos do Valdir Resolve no Instagram, na Página do Facebook e no TikTok (pelo Buffer) ao mesmo tempo.
 //   node valdir/publicar.mjs           -> prepara os posts de hoje, espera a hora e publica
 //   node valdir/publicar.mjs --testar  -> manda o vídeo para as redes e PARA antes de publicar
-// Cada post é um arquivo em valdir/posts/ (data, hora, aprovado, video, capa_ms, legenda). Só sai com "aprovado": true.
+// Cada post é um arquivo em valdir/posts/ (data, hora, horas, aprovado, video, capa_ms, legenda). Só sai com "aprovado": true.
+// "hora" vale para as três redes; "horas" (opcional) dá um horário próprio para cada uma: {"instagram":"12:00","tiktok":"15:00"}.
 // O vídeo fica num ramo próprio do repositório (campo "video"), no arquivo video.mp4, e vai direto daqui para a Meta.
 // O que já saiu fica em valdir/publicado.json, gravado logo depois de cada rede, para nunca sair duas vezes.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
@@ -46,7 +47,9 @@ async function criarNoBuffer(p, extra) {
 }
 
 const registro = () => (existsSync(LOG) ? JSON.parse(readFileSync(LOG, "utf8")) : {});
-async function anotar(id, rede, valor) {
+let vez = Promise.resolve(); // uma gravação de cada vez, porque cada rede publica na sua hora
+const anotar = (...a) => (vez = vez.then(() => gravar(...a)).catch((e) => console.error(`registro: ${e.message}`)));
+async function gravar(id, rede, valor) {
   const r = registro(); (r[id] ??= {})[rede] = { id: valor, em: new Date().toISOString() };
   writeFileSync(LOG, JSON.stringify(r, null, 1) + "\n");
   if (!process.env.GITHUB_ACTIONS) return;
@@ -140,45 +143,49 @@ const redes = {
   },
 };
 
-const quando = (p) => new Date(`${p.data}T${p.hora}:00-03:00`).getTime();
-const agora = Date.now(), HORA = 3600e3;
+const HORA = 3600e3, JANELA = 5.2 * HORA; // a rodada pode começar até 5 horas antes: prepara tudo e espera a hora de cada rede
+const quando = (p, rede) => new Date(`${p.data}T${p.horas?.[rede] ?? p.hora}:00-03:00`).getTime();
+const agora = Date.now();
 const posts = readdirSync("valdir/posts").filter((f) => f.endsWith(".json")).map((f) => ({ id: f.slice(0, -5), ...JSON.parse(readFileSync(`valdir/posts/${f}`, "utf8")) }));
+if (!CHAVE) { delete redes.tiktok; console.log("tiktok: sem BUFFER_API_KEY, pulando"); }
 const feito = registro();
-// Pega o que vence na próxima hora e pouco, ou o que atrasou até um dia
-const fila = posts.filter((p) => Object.keys(redes).some((r) => !feito[p.id]?.[r]))
-  .filter((p) => testar || (p.aprovado === true && quando(p) - agora < 1.3 * HORA && agora - quando(p) < 24 * HORA))
-  .sort((a, b) => quando(a) - quando(b));
+// Redes de cada post que vencem nas próximas horas, ou que atrasaram até um dia
+const vence = (p, r) => !feito[p.id]?.[r] && (testar || (p.aprovado === true && quando(p, r) - agora < JANELA && agora - quando(p, r) < 24 * HORA));
+const fila = posts.map((p) => ({ ...p, redes: Object.keys(redes).filter((r) => vence(p, r)) })).filter((p) => p.redes.length);
 if (!fila.length) { console.log("nada para postar agora"); process.exit(0); }
 
 let falhou = false;
-if (!CHAVE) { delete redes.tiktok; console.log("tiktok: sem BUFFER_API_KEY, pulando"); }
-for (const p of fila) {
+async function cuidar(p) {
   git("fetch", "-q", "--depth", "1", "origin", p.video);
   const video = git("show", "FETCH_HEAD:video.mp4");
   console.log(`${p.id}: vídeo com ${(video.length / 1e6).toFixed(1)} MB`);
-  // As duas redes recebem o vídeo antes; o publicar das duas acontece junto, na hora marcada
-  await Promise.all(Object.entries(redes).map(async ([nome, r]) => {
-    if (registro()[p.id]?.[nome]) return;
-    p[nome] = null;
-    for (let i = 1; i <= 3 && !p[nome]; i++) {
-      try { p[nome] = await r.preparar(p, video, i); console.log(`${nome}: vídeo recebido e pronto`); }
+  // Cada rede recebe o vídeo antes e publica sozinha na hora dela; o problema de uma não segura as outras
+  await Promise.all(p.redes.map(async (nome) => {
+    const r = redes[nome]; let pronto = null;
+    for (let i = 1; i <= 3 && !pronto; i++) {
+      try { pronto = await r.preparar(p, video, i); console.log(`${nome}: vídeo recebido e pronto`); }
       catch (e) { console.error(`${nome}, tentativa ${i}: ${e.message}`); await dorme(15000); }
     }
-    if (!p[nome]) falhou = true;
+    if (!pronto) { falhou = true; return; }
+    const hora = new Date(quando(p, nome)).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
+    if (testar) { console.log(`${nome}: trava de repetição ok, ${(await r.jaSaiu(p)) ? "JÁ ESTÁ publicado" : "ainda não publicado"}; programado para ${hora}`); return; }
+    const falta = quando(p, nome) - Date.now();
+    if (falta > 0) { console.log(`${nome}: esperando ${Math.round(falta / 60000)} min, até ${hora}`); await dorme(falta); }
+    try {
+      let id = await r.jaSaiu(p);
+      if (id) console.log(`${nome}: já estava publicado`);
+      else try { id = await r.publicar(p, pronto); } catch (e) {
+        // O envio pode ter vencido na espera: confere se não saiu mesmo assim e tenta mais uma vez, com o vídeo mandado de novo
+        console.error(`${nome}, publicar: ${e.message}`); await dorme(30000);
+        id = (await r.jaSaiu(p)) ?? (await r.publicar(p, await r.preparar(p, video, 1)));
+      }
+      await anotar(p.id, nome, id);
+      try { console.log(`${nome}: publicado ${await r.link(id)}`); } catch (e) { console.error(`${nome}, conferência: ${e.message}`); }
+    } catch (e) { console.error(`${nome}: ${e.message}`); falhou = true; }
   }));
-  if (testar) {
-    for (const [n, r] of Object.entries(redes)) console.log(`${n}: trava de repetição ok, ${(await r.jaSaiu(p)) ? "JÁ ESTÁ publicado" : "ainda não publicado"}`);
-    console.log(`${p.id}: TESTE, nada foi publicado (programado para ${new Date(quando(p)).toISOString()})`); continue;
-  }
-  const falta = quando(p) - Date.now();
-  if (falta > 0) { console.log(`esperando ${Math.round(falta / 60000)} min até ${p.hora}`); await dorme(falta); }
-  const saiu = await Promise.all(Object.entries(redes).filter(([n]) => p[n]).map(async ([nome, r]) => {
-    try { const antes = await r.jaSaiu(p); if (antes) { console.log(`${nome}: já estava publicado`); return [nome, antes]; } return [nome, await r.publicar(p, p[nome])]; }
-    catch (e) { console.error(`${nome}: ${e.message}`); falhou = true; }
-  }));
-  for (const s of saiu.filter(Boolean)) await anotar(p.id, ...s);
-  for (const [nome, id] of saiu.filter(Boolean)) {
-    try { console.log(`${nome}: publicado ${await redes[nome].link(id)}`); } catch (e) { console.error(`${nome}, conferência: ${e.message}`); }
-  }
+  if (testar) console.log(`${p.id}: TESTE, nada foi publicado`);
 }
+// Um post com problema não atrapalha o outro
+await Promise.all(fila.map((p) => cuidar(p).catch((e) => { console.error(`${p.id}: ${e.message}`); falhou = true; })));
+await vez;
 process.exit(falhou ? 1 : 0);
