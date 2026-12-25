@@ -5,4 +5,7 @@ A=[(0,.71),(1.16,1.57),(2.27,3.56),(4.15,5.19),(5.46,6.82),(7.46,8.23),(8.48,9.4
 S=[[(a,b,0)] for a,b in A]
 G=[.25,.45,.8,.15,1.7,.45,.6,1.0,.85,.35,.6,.15,.35,.65,.55,.75,.9,.75,.3,1.3,.8,1.35,.45,3.7,1.0,.75,2.5,.3,.65,.7,.5,.35,.9,.35,.75]
 pecas,F,fim=corta('voz-04.flac',S,FR,1.12,dict(enumerate(G)),.35,5.0,.3)
-if __name__=='__main__':print('duração',fim)
+# "fiu" não é narrado: só o barulho da moto (a legenda acompanha o som)
+E19=F[19]['e'];F[19]['e']=round(F[19]['s']+.62,3);pecas.pop(19)
+_d=dict(frases=F,fim=fim);json.dump(_d,open('tempos.json','w'));open('tempos.js','w').write('window.TEMPOS='+json.dumps(_d))
+if __name__=='__main__':print('duração',fim,'corte',1+(E19+.64-F[19]['e'])/2)

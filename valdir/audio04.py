@@ -69,7 +69,7 @@ poc(Z[18]-.12,.55,240);X.poe(Z[18]-.1,kick(),.4);X.poe(e(16)+.12,sininho(84,1.),
 for k in(0,.455):t=tt(.06);X.poe(Z[18]+.45+k,sosfilt(sos('low',1300),ruido(len(t)))*np.exp(-t*55),.3)
 # ---- 6. primeira, segunda
 motor(Z[19],[55,85,120,150],[0,.5,1.1,Z[21]-Z[19]],.26,abafa=330,amp=[.4,.7,.9,1.2],estouro=.2)
-fiu(e(19)+.03,.42,1450,700,.15);t=tt(.5);X.poe(e(19)+.05,sosfilt(sos('high',2500),ruido(len(t)))*np.exp(-t*8),.03)
+fiu(F[19]['s'],.6,1500,620,.34);t=tt(.6);X.poe(F[19]['s']+.03,sosfilt(sos('high',2500),ruido(len(t)))*np.exp(-t*7),.06)
 grilo(Z[22]+.2,Z[23]-.05,.035)
 motor(Z[23],[60,110,175],[0,.55,Z[24]-Z[23]],.28,abafa=360,amp=[.4,.8,1.25],estouro=.2)
 poc(P[21]+.03,.6,520)
