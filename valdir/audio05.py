@@ -1,0 +1,48 @@
+from efeitos import *
+GAP={0:.55,1:1.5,2:1.0,3:1.1,4:1.2,5:.45,6:1.4,7:1.2,8:.45,9:.85,10:1.0,11:.45,12:1.2,13:1.5,14:1.5,15:1.3,16:1.6,17:1.5,18:1.7,19:1.5,20:.9,21:1.0,22:1.5,23:1.0,24:.55}
+prep('05',GAP,.3,4.8,1.06)
+g=.1
+jingle(0,P[1]-.05,.09);risca(P[1]-.05,.25)
+def pisco(q,k=.07):poc(q,k,900)
+pisco(P[1]+1.0);glu(e(1)+.55,.1,3)
+ritmo(P[2],P[8]-.3,.10,'bossa',48,(0,5,7,0))
+for i in range(4):garfada(P[2]+.2+i*.33,.06)
+poc(Z[3]+.78,.35,380);X.poe(Z[3]+.02,sosfilt(sos('band',[600,4000]),ruido(int(.25*SR)))*env(int(.25*SR),.02,.2),.12)
+splash(Z[4]+.98,.22,.6);glu(e(4)+.55,.12,3)
+t=tt(.35);X.poe(Z[5]+.35,sosfilt(sos('low',700),ruido(len(t)))*np.sin(np.pi*t/.35),.18);sino(Z[5]+.75,.05,84);glu(e(6)+.1,.2,6,600);zum(Z[6]+.05,.2,0,0,.03)
+for k in range(3):estalo(Z[7]+.3+k*.3,.08,3300)
+vento(Z[7],Z[8],.03,1200)
+X.poe(Z[9]+.5,sininho(88,1.3),.1);X.poe(Z[9]+.58,sininho(95,1.),.05)
+papelzinho=papel;papel(Z[10]+.15,.35,.25);ritmo(Z[10]+.1,Z[11]-.05,.09,'detetive',45,(0,0,5,0))
+ritmo(Z[11],Z[17]-.05,.12,'marcha',48,(0,5,7,0))
+for k in range(9):passo(Z[11]+.05+k*.285,.16)
+estalo(Z[12]+.33*(Z[13]-Z[12]),.3,1500);sino(Z[12]+.36*(Z[13]-Z[12]),.13,84)
+X.poe(P[12]+.03,sininho(91,1.),.1);pisco(e(12)+.6)
+glu(e(13)+.12,.26,8,560)
+q=Z[15]+.05
+while q<Z[16]-.1:X.poe(q,sosfilt(sos('band',[2500,7000]),ruido(int(.05*SR)))*env(int(.05*SR),.01,.02),.13);q+=rng.uniform(.06,.11)
+tada(P[15]+.25,.07,60);palmas(Z[16]+.7,Z[17]-Z[16]-.8,.16,34)
+risca(Z[17]-.02,.14);tambores(Z[17]+.05,Z[17]+.35,.0);sorrateira(Z[17]+.2,Z[19]-.1,.12);glu(Z[17]+2.0,.16,4,430)
+for k in range(12):X.poe(Z[18]+.05+k*.085,sininho(98+k%2,.12),.025) # xícara tremendo
+for k in range(5):X.poe(Z[19]+.12+k*.22,cravo(60+[0,4,7,12,16][k],.4),.13)
+zum(Z[19]+1.2,.5,0,0,.2);boing(Z[19]+1.3,.08)
+q=Z[19]+1.35
+while q<Z[20]-.05:X.poe(q,sininho(rng.integers(95,104),.4),.05);q+=.075
+ritmo(Z[20],Z[22]-.05,.14,'rock',45,(0,3,5,7))
+motor(Z[20],[70,110,150,120],[0,.8,1.8,Z[22]-Z[20]],.06,estouro=.15);buzina(Z[21]+.55,.09,.12,1.2);buzina(Z[21]+.75,.09,.25,1.2)
+ritmo(Z[22],Z[23]-.3,.08,'bossa',50);glu(Z[22]+1.18,.22,6,560);glu(Z[22]+1.85,.22,4,640)
+def ding(q):X.poe(q,sininho(76,1.2),.16);X.poe(q+.32,sininho(72,1.4),.16)
+ding(Z[23]+.27);ding(Z[23]+.92)
+risca(Z[24]-.04,.14);vento(Z[24]+.1,Z[25],.04,600)
+for k in range(16):glu(e(21)+.2+k*.075+rng.uniform(0,.05),.05,2,rng.uniform(430,700))
+for k in range(26):passo(Z[25]+rng.uniform(0,Z[26]-Z[25]-.1),.07)
+for k in range(6):glu(Z[25]+.2+k*.3,.05,2,rng.uniform(430,700))
+martelo(Z[26]+.56*(Z[27]-Z[26]),.7)
+X.poe(e(24)+.12,sininho(88,1.2),.1)
+splash(Z[28]+.75,.2,.9);mar(Z[28]+.7,Z[29],.10)
+for k in range(24):t=tt(.05);X.poe(Z[28]+rng.uniform(.3,2.2),np.sin(2*np.pi*rng.uniform(180,420)*t*(1+t*6))*np.exp(-t*60),.09) # borbulha
+ritmo(Z[28]+.3,Z[30]+.4,.15,'samba',48,(0,5,7,0))
+for k in range(14):glu(Z[29]+.1+k*.17,.055,3,rng.uniform(430,700))
+for k in range(9):garfada(Z[29]+.15+k*.24,.05)
+glu(Z[30]+1.12,.26,8,560);risca(Z[30]+.35,.12)
+final()
