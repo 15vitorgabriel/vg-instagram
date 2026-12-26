@@ -1,0 +1,4 @@
+# TikTok só aceita como capa um quadro do próprio vídeo: põe a capa nos últimos 0,3 s, numa cópia só para ele. bash capas/tiktok.sh NN
+cd /home/claude/valdir; V=$(ls w/$1/Valdir*.mp4); D=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$V")
+ffmpeg -v error -y -i "$V" -framerate 30 -loop 1 -t 0.3 -i capas/fim/$1.jpg -filter_complex "[1:v]scale=1080:1920:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1[c];[0:v]setsar=1[v];[v][c]concat=n=2:v=1[o];[0:a]apad=pad_dur=0.3[a]" -map "[o]" -map "[a]" -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p -r 30 -force_key_frames "$D" -c:a aac -b:a 192k -shortest -movflags +faststart capas/tk/$1.mp4
+python3 -c "print('$1', int(($D+0.15)*1000))" | tee capas/tk/$1.txt; ffprobe -v error -show_entries stream=duration,nb_frames -of compact capas/tk/$1.mp4; ls -la capas/tk/$1.mp4 | cut -c20-60

@@ -3,6 +3,8 @@
 //   node valdir/publicar.mjs --testar  -> manda o vídeo para as redes e PARA antes de publicar
 // Cada post é um arquivo em valdir/posts/ (data, hora, horas, aprovado, video, capa_ms, legenda). Só sai com "aprovado": true.
 // "hora" vale para as três redes; "horas" (opcional) dá um horário próprio para cada uma: {"instagram":"12:00","tiktok":"15:00"}.
+// "capa" é a imagem da capa (Instagram e Facebook). O TikTok só aceita um quadro do próprio vídeo: por isso ele recebe outra cópia
+// (tiktok.mp4 no mesmo ramo), com a capa nos últimos 0,3 s, e "capa_tiktok_ms" aponta para ela. Sem "capa", vale o quadro capa_ms.
 // O vídeo fica num ramo próprio do repositório (campo "video"), no arquivo video.mp4, e vai direto daqui para a Meta.
 // O que já saiu fica em valdir/publicado.json, gravado logo depois de cada rede, para nunca sair duas vezes.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
@@ -38,8 +40,19 @@ async function buffer(query, variables) {
   return body.data;
 }
 const endereco = (p) => `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/${p.video}/video.mp4`;
+const enderecoCapa = (p) => `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/valdir-voz/${p.capa}`;
+// Troca a capa de um vídeo da Página (funciona também em vídeo que já saiu) e confere se ela ficou como a preferida
+async function capaNoFacebook(p, id) {
+  const f = new FormData(); f.set("is_preferred", "true"); f.set("source", new Blob([readFileSync(p.capa)], { type: "image/jpeg" }), "capa.jpg");
+  const res = await fetch(`${API}/${id}/thumbnails`, { method: "POST", headers: { Authorization: `Bearer ${T}` }, body: f }), txt = await res.text();
+  if (!res.ok || !/"success":\s*true|"id"/.test(txt)) throw new Error(`capa: ${txt.slice(0, 300)}`);
+  await dorme(5000);
+  const t = (await ler(`${id}/thumbnails`, { fields: "id,is_preferred,width,height,uri" })).data ?? [];
+  console.log(`facebook: capa trocada em ${p.id} ${JSON.stringify(t.filter((x) => x.is_preferred).map((x) => `${x.width}x${x.height} ${x.uri}`))}`);
+}
 async function criarNoBuffer(p, extra) {
-  const video = { url: endereco(p), ...(p.capa_ms ? { metadata: { thumbnailOffset: p.capa_ms } } : {}) };
+  const ms = p.capa_tiktok_ms ?? p.capa_ms;
+  const video = { url: p.capa_tiktok_ms ? endereco(p).replace(/video\.mp4$/, "tiktok.mp4") : endereco(p), ...(ms ? { metadata: { thumbnailOffset: ms } } : {}) };
   const { createPost } = await buffer(`mutation Criar($input: CreatePostInput!) { createPost(input: $input) { __typename ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }`,
     { input: { text: p.legenda, channelId: CANAL, schedulingType: "automatic", assets: [{ video }], ...extra } });
   if (!createPost.post) throw new Error(`Buffer recusou: ${createPost.message ?? createPost.__typename}`);
@@ -64,7 +77,7 @@ const redes = {
   instagram: {
     jaSaiu: async (p) => (await ler(`${INSTA}/media`, { fields: "id,caption", limit: "15" })).data.find((m) => igual(m.caption, p.legenda))?.id,
     async preparar(p, video, tentativa) {
-      const comum = { media_type: "REELS", caption: p.legenda, share_to_feed: "true", ...(p.capa_ms ? { thumb_offset: String(p.capa_ms) } : {}) };
+      const comum = { media_type: "REELS", caption: p.legenda, share_to_feed: "true", ...(p.capa && tentativa !== 3 ? { cover_url: enderecoCapa(p) } : p.capa_ms ? { thumb_offset: String(p.capa_ms) } : {}) };
       // Caminho 1: o Instagram busca o vídeo no endereço público do ramo. Caminho 2: envio direto daqui.
       let c;
       if (tentativa !== 2) c = await api(`${INSTA}/media`, { ...comum, video_url: endereco(p) });
@@ -152,7 +165,11 @@ const feito = registro();
 // Redes de cada post que vencem nas próximas horas, ou que atrasaram até um dia
 const vence = (p, r) => !feito[p.id]?.[r] && (testar || (p.aprovado === true && quando(p, r) - agora < JANELA && agora - quando(p, r) < 24 * HORA));
 const fila = posts.map((p) => ({ ...p, redes: Object.keys(redes).filter((r) => vence(p, r)) })).filter((p) => p.redes.length);
-if (!fila.length) { console.log("nada para postar agora"); process.exit(0); }
+// Capas do Facebook que faltam em vídeos que já saíram
+for (const p of testar ? [] : posts.filter((p) => p.capa && feito[p.id]?.facebook && !feito[p.id].capa_facebook)) {
+  try { await capaNoFacebook(p, feito[p.id].facebook.id); await anotar(p.id, "capa_facebook", p.capa); } catch (e) { console.error(`${p.id}, facebook, ${e.message}`); }
+}
+if (!fila.length) { await vez; console.log("nada para postar agora"); process.exit(0); }
 
 let falhou = false;
 async function cuidar(p) {
@@ -180,7 +197,7 @@ async function cuidar(p) {
         id = (await r.jaSaiu(p)) ?? (await r.publicar(p, await r.preparar(p, video, 1)));
       }
       await anotar(p.id, nome, id);
-      try { console.log(`${nome}: publicado ${await r.link(id)}`); } catch (e) { console.error(`${nome}, conferência: ${e.message}`); }
+      try { console.log(`${nome}: publicado ${await r.link(id)}`); if (nome === "facebook" && p.capa) { await capaNoFacebook(p, id); await anotar(p.id, "capa_facebook", p.capa); } } catch (e) { console.error(`${nome}, conferência: ${e.message}`); }
     } catch (e) { console.error(`${nome}: ${e.message}`); falhou = true; }
   }));
   if (testar) console.log(`${p.id}: TESTE, nada foi publicado`);
