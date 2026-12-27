@@ -1,0 +1,83 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/kit.css">
+<!-- POV com site real de cliente: o polegar rola o site da academia às 23h40. As três perguntas de quem vai começar em janeiro, as respostas na tela do site no ar (fotografado no dia), o botão do WhatsApp e a VG. -->
+<style>
+ #palco { background: #ffd800; color: #0a0e1a; } .cheio { overflow: hidden; }
+ #c1 { background: #ffd800; } #hora { position: absolute; left: 60px; top: 236px; font: 800 190px/1 "Inter Tight"; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+ #hora i { font-style: normal; } #sub { position: absolute; left: 66px; top: 440px; font: 700 54px/1 "Inter Tight"; letter-spacing: -0.03em; }
+ .cel { position: absolute; left: 220px; top: 540px; width: 640px; height: 1340px; border-radius: 80px; background: #0a0e1a; padding: 20px; box-shadow: 0 30px 0 rgba(0,0,0,.12); } .tela { position: relative; width: 100%; height: 100%; border-radius: 62px; overflow: hidden; background: #0a0e1a; }
+ .tela .fita { position: absolute; left: 0; top: 0; width: 600px; } .tela .fita img { display: block; width: 600px; height: 1298px; object-fit: cover; }
+ #dedo, #dedo3 { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,.35); border: 5px solid rgba(255,255,255,.75); z-index: 8; }
+ #fech { position: absolute; left: 690px; top: 250px; width: 330px; padding: 26px 28px; background: #0a0e1a; color: #ff6b5e; font: 800 52px/1.05 "Inter Tight"; letter-spacing: -0.03em; }
+ /* 2. as três perguntas */
+ #c2 { background: #0a0e1a; color: #fff; } #t2 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 120px; }
+ .q { position: absolute; left: 60px; right: 60px; height: 200px; border: 7px solid #ffd800; display: flex; align-items: center; gap: 36px; padding: 0 40px; font: 800 82px/1 "Inter Tight"; letter-spacing: -0.04em; } .q b { flex: none; width: 96px; height: 96px; background: #ffd800; color: #0a0e1a; display: grid; place-items: center; font-size: 64px; }
+ .q.ok { background: #ffd800; color: #0a0e1a; } .q.ok b { background: #0a0e1a; color: #ffd800; }
+ /* 3. as respostas no site */
+ #c3 { background: #ffd800; } #c3 .cel { left: 220px; top: 236px; } #lupa { position: absolute; left: 60px; right: 60px; top: 860px; height: 300px; background: #0a0e1a; border: 8px solid #0a0e1a; overflow: hidden; z-index: 6; box-shadow: 0 24px 0 rgba(0,0,0,.18); } #lupa img { position: absolute; }
+ #res { position: absolute; left: 60px; right: 40px; top: 236px; z-index: 7; font-size: 104px; } #res span { background: #ffd800; padding: 0 16px 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+ /* 4. a conversa */
+ #c4 { background: #0b141a; color: #e9edef; } #c4 .top { position: absolute; left: 0; right: 0; top: 0; height: 330px; background: #202c33; display: flex; align-items: flex-end; gap: 30px; padding: 0 60px 50px; font: 700 62px/1 "Inter Tight"; letter-spacing: -0.03em; }
+ .m { position: absolute; right: 60px; max-width: 760px; background: #005c4b; padding: 30px 36px 46px; font: 500 52px/1.2 "Inter Tight"; } .m small { position: absolute; right: 20px; bottom: 10px; font: 500 28px/1 "Inter Tight"; opacity: .7; }
+ /* 5. de noite */
+ #c5 { background: #131b4d; color: #fff; } .nl { position: absolute; left: 60px; font: 800 170px/1 "Inter Tight"; letter-spacing: -0.055em; } .nl:nth-of-type(2) { color: #ffd800; }
+</style></head><body><div id="palco">
+ <div class="cheio" id="c1" data-legenda="rgb(255,216,0)"><div id="hora">23<i>:</i>40</div><div id="sub">Academia fechada.</div><div id="fech">Fechado<br>até 6h</div>
+  <div class="cel" id="cel1"><div class="tela"><div class="fita" id="fita1"></div></div><div id="dedo"></div></div></div>
+ <div class="cheio" id="c2"><div class="h" id="t2">Ele quer saber:</div><div class="q" id="q1" style="top:520px"><b>1</b>O horário.</div><div class="q" id="q2" style="top:760px"><b>2</b>Aula pro filho?</div><div class="q" id="q3" style="top:1000px"><b>3</b>Falar com alguém.</div></div>
+ <div class="cheio" id="c3" data-legenda="rgb(255,216,0)"><div class="cel" id="cel3"><div class="tela"><div class="fita" id="fita3"></div></div><div id="dedo3"></div></div><div id="lupa"><img id="lz"></div><div class="h" id="res"><span>Horário: tem.</span></div></div>
+ <div class="cheio" id="c4"><div class="top"><span id="zz"></span>Estação Fitness</div><div class="m" id="m1" style="top:520px">Boa noite! Quero começar a treinar. Como funciona a matrícula?<small>23:41</small></div><div class="m" id="m2" style="top:820px">E o muay thai kids, ainda tem vaga?<small>23:41</small></div></div>
+ <div class="cheio" id="c5"><div class="h" id="n0" style="position:absolute;left:66px;top:250px;font-size:96px;color:#ffd800">Em janeiro:</div><div class="nl" id="n1" style="top:420px">De noite.</div><div class="nl" id="n2" style="top:640px">No sofá.</div><div class="nl" id="n3" style="top:860px">Pelo celular.</div></div>
+</div><script src="../lib/gsap.min.js"></script><script src="../lib/palavra.js"></script><script src="../lib/kit.js"></script><script>
+const FALAS = {
+ es1: "Onze e quarenta da noite. Ele prometeu que em janeiro começa a treinar.",
+ es2: "A academia tá fechada. Quem atende agora é o site.",
+ es3: "E ele não quer slogan. Quer saber três coisas: o horário, se tem aula pro filho, e como falar com alguém.",
+ es4: "No site da Estação Fitness tá tudo ali. Musculação de segunda a sexta, das seis às vinte e duas. Muay thai kids, segunda e quarta, às dezenove.",
+ es5: "E um botão: falar no WhatsApp. A conversa começa antes da academia abrir.",
+ es6: "Em janeiro, muita gente decide assim: de noite, no sofá, pelo celular.",
+ es7: "A VG Tecnologia é uma empresa séria: faz o site do zero, com o que o seu cliente pergunta bem à vista. Chama a gente, o link tá na bio.",
+};
+D.falas = D.falas || FALAS;
+const FOTO = (n) => `../fotos/estacao-jan-${n}.jpg`, SH = 1298;
+Filme({ trilha: "motor", volume: 0.4, montar(tl, f) {
+  window.__capa = 1.2; const em = f.em;
+  const T = f.roteiro(0.2, [["es1", 0.35], ["es2", 0.35], ["es3", 0.4], ["es4", 0.4], ["es5", 0.4], ["es6", 0.4], ["es7", 0.4]]);
+  f.legendas({ sem: ["es6"] });
+  // 1. o polegar já está rolando no primeiro quadro
+  $("#fita1").innerHTML = ["topo", "musc", "aulas", "zap"].map((n) => `<img src="${FOTO(n)}">`).join("");
+  const rola = [[0, 0], [0.9, -SH * 0.8], [1.9, -SH * 1.6], [2.9, -SH * 2.2], [3.9, -SH * 1.1], [4.9, -SH * 0.3]];
+  rola.slice(1).forEach(([t, y], i) => { tl.to("#fita1", { y, duration: 0.55, ease: "power3.out" }, rola[i][0] + 0.15).fromTo("#dedo", { x: 260, y: 1000, autoAlpha: 1 }, { x: 260, y: i % 2 ? 900 : 380, duration: 0.4, ease: "power2.inOut", immediateRender: false }, rola[i][0] + 0.1); f.som("vup", rola[i][0] + 0.15, 0.3, 1.2 + (i % 2) * 0.2); });
+  f.quadro((t) => { $("#hora i").style.opacity = Math.floor(t * 2) % 2 ? 0.25 : 1; });
+  tl.set("#sub, #fech", { autoAlpha: 0 }, 0).fromTo("#sub", { autoAlpha: 0, x: -40 }, { autoAlpha: 1, x: 0, duration: 0.3, immediateRender: false }, em("es2", "fechada") - 0.1).fromTo("#fech", { autoAlpha: 0, scale: 0.5, rotation: -10 }, { autoAlpha: 1, scale: 1, rotation: -4, duration: 0.35, ease: "back.out(2)", immediateRender: false }, em("es2", "fechada")); f.som("baque", em("es2", "fechada"), 0.6);
+  const SI = em("es2", "o site"); tl.set("#sub", { textContent: "O site: aberto." }, SI - 0.05).to("#cel1", { scale: 1.06, transformOrigin: "50% 30%", duration: 0.15, yoyo: true, repeat: 1 }, SI); f.som("plim", SI, 0.5);
+  // 2. as três perguntas
+  const P = T.es3.i - 0.1; f.fita(P, "#c2", "#ffd800", "#fff"); tl.set(".q", { autoAlpha: 0 }, 0);
+  [["o horário", 1], ["aula pro filho", 2], ["falar com", 3]].forEach(([q, i]) => { const t = em("es3", q) - 0.08; tl.fromTo(`#q${i}`, { autoAlpha: 0, x: 900 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "expo.out", immediateRender: false }, t); f.som("pop", t + 0.1, 0.5, 1 + i * 0.1); });
+  tl.set("#t2", { textContent: "Ele não quer slogan." }, 0).set("#t2", { textContent: "Ele quer saber:" }, em("es3", "Quer saber") - 0.05);
+  // 3. as respostas, no site de verdade
+  const R = T.es4.i - 0.12; f.corta(R, "#c3", 0.7); $("#fita3").innerHTML = ["topo", "musc", "aulas", "zap"].map((n) => `<img src="${FOTO(n)}">`).join("");
+  const Z = 2.3, lupa = (k, fx, fy) => ({ left: 470 - fx * 600 * Z, top: 142 - (k + fy) * SH * Z });
+  $("#lz").style.width = 600 * Z + "px"; $("#lz").src = FOTO("musc"); const L1 = lupa(0, 0.36, 0.675), L2 = lupa(0, 0.32, 0.705);
+  const MU = em("es4", "Musculação"), MK = em("es4", "Muay thai kids"), ES = em("es4", "Estação Fitness");
+  tl.set("#lupa, #res", { autoAlpha: 0 }, 0).fromTo("#cel3", { y: 900, rotation: 5 }, { y: 0, rotation: 0, duration: 0.45, ease: "expo.out" }, R).set("#fita3", { y: 0 }, R).to("#fita3", { y: -SH, duration: 0.5, ease: "power3.inOut" }, MU - 0.55)
+    .set("#lz", { attr: { src: FOTO("musc") }, ...L1 }, 0).fromTo("#lupa", { autoAlpha: 0, scaleY: 0.2 }, { autoAlpha: 1, scaleY: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, MU).set("#res", { autoAlpha: 1 }, MU).fromTo("#res span", { x: -900 }, { x: 0, duration: 0.3, ease: "expo.out", immediateRender: false }, MU)
+    .to("#fita3", { y: -SH * 2, duration: 0.5, ease: "power3.inOut" }, MK - 0.55).set("#lz", { attr: { src: FOTO("aulas") }, ...L2 }, MK - 0.05).fromTo("#lupa", { scaleY: 0.2 }, { scaleY: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, MK - 0.05).set("#res span", { textContent: "Aula pro filho: tem." }, MK - 0.05).fromTo("#res span", { x: -900 }, { x: 0, duration: 0.3, ease: "expo.out", immediateRender: false }, MK - 0.05);
+  tl.fromTo("#dedo3", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1 }, MU - 0.6).fromTo("#dedo3", { x: 260, y: 1050 }, { y: 420, duration: 0.45, ease: "power2.inOut", immediateRender: false }, MU - 0.55).fromTo("#dedo3", { y: 1050 }, { y: 420, duration: 0.45, ease: "power2.inOut", immediateRender: false }, MK - 0.55).to("#dedo3", { autoAlpha: 0, duration: 0.1 }, MK);
+  f.som("vup", MU - 0.5, 0.4); f.som("plim", MU, 0.5); f.som("vup", MK - 0.5, 0.4); f.som("plim", MK, 0.5); f.som("vup", ES, 0.3);
+  // o botão do WhatsApp
+  const BT = em("es5", "um botão"), FA = em("es5", "falar no");
+  tl.to("#lupa", { autoAlpha: 0, duration: 0.15 }, BT - 0.2).to("#fita3", { y: -SH * 3, duration: 0.5, ease: "power3.inOut" }, BT - 0.2).set("#res span", { textContent: "Falar com alguém:" }, BT - 0.1)
+    .to("#dedo3", { autoAlpha: 1, x: 300, y: 560, duration: 0.25 }, FA - 0.3).to("#dedo3", { scale: 0.7, duration: 0.08, yoyo: true, repeat: 1 }, FA + 0.1); f.som("clique", FA + 0.12, 0.9);
+  // 4. a conversa começa
+  const C = FA + 0.5; f.corta(C, "#c4", 0.4); $("#zz").innerHTML = zap(110); tl.set(".m", { autoAlpha: 0 }, 0);
+  [["#m1", em("es5", "A conversa")], ["#m2", em("es5", "antes da")]].forEach(([s, t]) => { tl.fromTo(s, { autoAlpha: 0, y: 60, scale: 0.9, transformOrigin: "100% 100%" }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(1.8)", immediateRender: false }, t); f.som("pop", t, 0.6); });
+  // 5. de noite, no sofá, pelo celular
+  const N = T.es6.i - 0.12; f.fita(N, "#c5", "#ffd800", "#fff"); tl.set(".nl", { autoAlpha: 0 }, 0).fromTo("#n0", { x: -700 }, { x: 0, duration: 0.3, ease: "expo.out" }, N + 0.2).to("#c5 .nl", { scale: 1.04, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, em("es6", "pelo celular") + 0.3); f.som("vup", N + 0.2, 0.4);
+  [["de noite", 1], ["no sofá", 2], ["pelo celular", 3]].forEach(([q, i]) => { const t = em("es6", q) - 0.06; tl.fromTo(`#n${i}`, { autoAlpha: 0, yPercent: 60 }, { autoAlpha: 1, yPercent: 0, duration: 0.25, ease: "expo.out", immediateRender: false }, t); f.som("baque", t + 0.05, 0.5, 1 + i * 0.1); });
+  // 6. VG: a mesma cena troca as três linhas
+  const V = T.es7.i - 0.05; tl.to("#c5 .nl, #n0", { autoAlpha: 0, x: -200, duration: 0.2, stagger: 0.04 }, V).set("#n0", { textContent: "A VG Tecnologia é" }, V + 0.25).set("#n1", { textContent: "séria." }, V + 0.25).set("#n2", { textContent: "Site do zero." }, V + 0.25).set("#n3", { textContent: "Tudo à vista." }, V + 0.25);
+  [["#n0", V + 0.3], ["#n1", em("es7", "empresa séria")], ["#n2", em("es7", "do zero")], ["#n3", em("es7", "à vista")]].forEach(([s, t]) => { tl.fromTo(s, { autoAlpha: 0, x: 0, yPercent: 60 }, { autoAlpha: 1, x: 0, yPercent: 0, duration: 0.25, ease: "expo.out", immediateRender: false }, t - 0.05); f.som("baque", t, 0.5); });
+  f.chamada(em("es7", "Chama a") - 0.1, { fundo: "#ffd800", tinta: "#0a0e1a", linhas: ["O site", "responde", "por você."], corpo: 170, topo: 260, tLink: em("es7", "o link") - 0.25, fita: ["#0a0e1a", "#fff"] });
+  const ZF = T.es7.f + 0.6; f.fecho(ZF, { fundo: "#0a0e1a", marca: "#ffd800", destaque: "#ffd800" }); f.trilha(0); f.fim(ZF + 4.75);
+} });
+</script></body></html>

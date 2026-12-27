@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/kit.css">
+<!-- Micro-interação em loop e comparação: a cadeira vazia gira enquanto o relógio passa das 15h. Por que a pessoa falta, o robô que confirma no dia anterior, a tela dividida sem e com confirmação, e a VG. -->
+<style>
+ #palco { background: #ff6b4a; color: #1a0f0a; } .cheio { overflow: hidden; }
+ #c1 { background: #ff6b4a; } #rel { position: absolute; left: 60px; top: 236px; font: 800 200px/1 "Inter Tight"; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; } #rel small { display: block; font: 700 54px/1.1 "Inter Tight"; letter-spacing: -0.03em; margin-top: 10px; }
+ #cad { position: absolute; left: 240px; top: 560px; width: 600px; height: 760px; } #cad svg { width: 100%; height: 100%; overflow: visible; } #giro { transform-origin: 300px 400px; }
+ #chao { position: absolute; left: 0; right: 0; top: 1300px; height: 620px; background: #e2543a; }
+ /* 2. esqueceu */
+ #c2 { background: #fff4ec; } #t2 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 124px; }
+ #ag { position: absolute; left: 60px; right: 60px; top: 560px; border: 6px solid #1a0f0a; } #ag div { height: 132px; border-bottom: 4px solid #1a0f0a; display: flex; align-items: center; padding: 0 36px; gap: 34px; font: 600 56px/1 "Inter Tight"; letter-spacing: -0.02em; } #ag div:last-child { border: 0; } #ag b { width: 150px; font-weight: 800; font-variant-numeric: tabular-nums; }
+ #ag .vz { background: repeating-linear-gradient(45deg, #ffd9cf 0 18px, #fff4ec 18px 36px); color: #c2361c; }
+ #sem { position: absolute; left: 60px; top: 1230px; font: 700 52px/1 "Inter Tight"; color: #c2361c; }
+ /* 3. o robô (tela do WhatsApp) */
+ #c3 { background: #0b141a; color: #e9edef; } #c3 .top { position: absolute; left: 0; right: 0; top: 0; height: 330px; background: #202c33; display: flex; align-items: flex-end; gap: 30px; padding: 0 60px 50px; font: 700 62px/1 "Inter Tight"; letter-spacing: -0.03em; }
+ .m { position: absolute; max-width: 800px; padding: 30px 36px 50px; font: 500 52px/1.22 "Inter Tight"; } .m small { position: absolute; right: 20px; bottom: 10px; font: 500 28px/1 "Inter Tight"; opacity: .7; } .m.la { left: 60px; background: #202c33; } .m.eu { right: 60px; background: #005c4b; }
+ /* 4. comparação */
+ #c4 { background: #1a0f0a; } .ld { position: absolute; top: 0; bottom: 0; width: 538px; } #lA { left: 0; background: #ff6b4a; color: #1a0f0a; } #lB { right: 0; background: #2fbf71; color: #08240f; }
+ .ld h4 { position: absolute; left: 40px; right: 20px; top: 236px; font: 800 78px/1 "Inter Tight"; letter-spacing: -0.04em; } .ld .hh { position: absolute; left: 40px; right: 40px; height: 150px; border: 6px solid currentColor; font: 800 62px/1 "Inter Tight"; padding: 22px 26px; letter-spacing: -0.03em; } .ld .hh small { display: block; margin-top: 12px; font: 600 38px/1 "Inter Tight"; }
+ .ld svg { position: absolute; left: 119px; top: 860px; width: 300px; }
+ /* 5. a VG */
+ #c5 { background: #fff4ec; } #t5 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 128px; }
+ .tp { position: absolute; left: 60px; height: 150px; padding: 0 44px; background: #1a0f0a; color: #fff4ec; font: 800 76px/150px "Inter Tight"; letter-spacing: -0.04em; }
+</style></head><body><div id="palco">
+ <div class="cheio" id="c1" data-legenda="rgb(226,84,58)"><div id="chao"></div><div id="rel"><span id="hr">15:00</span><small id="rs">Horário marcado.</small></div>
+  <div id="cad"><svg viewBox="0 0 600 760"><ellipse cx="300" cy="720" rx="230" ry="34" fill="#c2361c"/><path d="M290 560h20v150h-20z" fill="#1a0f0a"/><path d="M160 712h280" stroke="#1a0f0a" stroke-width="22" stroke-linecap="round"/>
+   <g id="giro"><rect x="120" y="60" width="360" height="330" rx="40" fill="#1a0f0a"/><rect x="90" y="390" width="420" height="120" rx="30" fill="#1a0f0a"/><rect x="40" y="320" width="70" height="170" rx="20" fill="#2b1c15"/><rect x="490" y="320" width="70" height="170" rx="20" fill="#2b1c15"/><rect x="250" y="510" width="100" height="60" fill="#1a0f0a"/></g></svg></div></div>
+ <div class="cheio" id="c2"><div class="h" id="t2">Esqueceu.</div><div id="ag"><div><b>14:00</b>Rafael</div><div class="vz" id="vz"><b>15:00</b>— ninguém —</div><div><b>16:00</b>Bruno</div><div><b>17:00</b>Carla</div></div><div id="sem">Marcado há uma semana.</div></div>
+ <div class="cheio" id="c3"><div class="top"><span id="zz"></span>Sua empresa</div>
+  <div class="m la" id="m1" style="top:480px">Oi! Amanhã, às 15h, tá confirmado?<br>1 pra confirmar<br>2 pra remarcar<small>10:00</small></div><div class="m eu" id="m2" style="top:900px">2<small>10:03</small></div><div class="m la" id="m3" style="top:1080px">Pronto. Horário liberado.<small>10:03</small></div></div>
+ <div class="cheio" id="c4"><div class="ld" id="lA"><h4>Sem lembrete</h4><div class="hh" style="top:420px">15:00<small>esperando…</small></div></div><div class="ld" id="lB"><h4>Com o robô</h4><div class="hh" style="top:420px" id="hB">15:00<small id="sB">remarcou</small></div><div class="hh" style="top:620px" id="hB2">15:00<small>outro cliente</small></div></div></div>
+ <div class="cheio" id="c5"><div class="h" id="t5">Horário marcado?</div><div class="tp" id="tp1" style="top:520px">Barbearia.</div><div class="tp" id="tp2" style="top:710px">Clínica.</div><div class="tp" id="tp3" style="top:900px">Estúdio.</div><div class="tp" id="tp4" style="top:1090px">Consultório.</div></div>
+</div><script src="../lib/gsap.min.js"></script><script src="../lib/palavra.js"></script><script src="../lib/kit.js"></script><script>
+const FALAS = {
+ ca1: "Três da tarde. Tudo pronto. E ele não veio.",
+ ca2: "Não avisou, não respondeu. E esse horário ninguém mais compra: em cima da hora, ele parecia ocupado.",
+ ca3: "Quase nunca é má vontade. A pessoa marcou há uma semana e esqueceu. Faltou alguém lembrar.",
+ ca4: "É aí que entra o robô no WhatsApp. Um dia antes, ele pergunta: amanhã, às quinze horas, tá confirmado? Um pra confirmar, dois pra remarcar.",
+ ca5: "Se a pessoa remarca, o horário volta pra agenda na hora, e outro cliente pode marcar.",
+ ca6: "A VG Tecnologia é uma empresa séria: monta esse robô do jeito que a sua agenda funciona, e continua junto depois.",
+ ca7: "Barbearia, clínica, estúdio, consultório. Trabalha com horário marcado? Chama a gente. O link tá na bio.",
+};
+D.falas = D.falas || FALAS;
+const CADEIRA = `<svg viewBox="0 0 600 760"><path d="M290 560h20v150h-20z" fill="currentColor"/><path d="M160 712h280" stroke="currentColor" stroke-width="22" stroke-linecap="round"/><rect x="120" y="60" width="360" height="330" rx="40" fill="currentColor"/><rect x="90" y="390" width="420" height="120" rx="30" fill="currentColor"/><rect x="250" y="510" width="100" height="60" fill="currentColor"/></svg>`;
+Filme({ trilha: "leve", volume: 0.42, montar(tl, f) {
+  window.__capa = 2.86; const em = f.em;
+  const T = f.roteiro(0.2, [["ca1", 0.4], ["ca2", 0.4], ["ca3", 0.4], ["ca4", 0.4], ["ca5", 0.4], ["ca6", 0.4], ["ca7", 0.4]]);
+  f.legendas({ sem: ["ca7"] });
+  // 1. a cadeira vazia gira em loop e o relógio corre
+  const FIM1 = T.ca2.f + 0.2; f.quadro((t) => { if (t > FIM1) return; const g = Math.sin(t * 2.2) * 28 + t * 9; $("#giro").setAttribute("transform", `rotate(0) translate(${Math.sin(t * 2.2) * 30} 0) scale(${0.8 + 0.2 * Math.cos(t * 2.2)} 1)`); const m = Math.min(59, Math.floor(t * 0.9)); $("#hr").textContent = `15:${String(m).padStart(2, "0")}`; });
+  for (let t = 0.4; t < FIM1; t += 2.85) f.som("vup", t, 0.25, 0.7);
+  const NV = em("ca1", "não veio"); tl.set("#rs", { textContent: "Horário marcado." }, 0).set("#rs", { textContent: "Cadeira vazia." }, NV).fromTo("#rel", { x: 0 }, { x: 16, duration: 0.05, yoyo: true, repeat: 5, immediateRender: false }, NV); f.som("grilo", NV + 0.4, 0.45); f.som("tecla", 0.1, 0.4); f.som("tecla", em("ca1", "Tudo"), 0.4);
+  const OC = em("ca2", "ninguém mais"); tl.set("#rs", { textContent: "Não vende mais." }, OC); f.som("erro", OC, 0.3);
+  // 2. ele esqueceu
+  const B = T.ca3.i - 0.12; f.fita(B, "#c2", "#1a0f0a", "#fff"); const ES = em("ca3", "esqueceu"), SE = em("ca3", "há uma semana");
+  tl.set("#t2", { textContent: "Não é má vontade." }, 0).set("#t2", { textContent: "Esqueceu." }, ES - 0.05).fromTo("#ag div", { autoAlpha: 0, x: 120 }, { autoAlpha: 1, x: 0, duration: 0.25, stagger: 0.08, ease: "expo.out" }, B + 0.2).fromTo("#vz", { scale: 1 }, { scale: 1.04, duration: 0.15, yoyo: true, repeat: 3 }, ES)
+    .set("#sem", { autoAlpha: 0 }, 0).fromTo("#sem", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.25, immediateRender: false }, SE).set("#t2", { textContent: "Faltou lembrar." }, em("ca3", "Faltou")); f.som("toctoc", ES, 0.5); f.som("pop", em("ca3", "Faltou"), 0.4);
+  // 3. o robô pergunta um dia antes
+  const C = T.ca4.i - 0.12; f.corta(C, "#c3", 0.6); $("#zz").innerHTML = zap(110); tl.set(".m", { autoAlpha: 0 }, 0); $("#c3").insertAdjacentHTML("beforeend", `<div id="bz" style="position:absolute;left:340px;top:600px">${zap(400)}</div>`); const RB = em("ca4", "robô"), UD = em("ca4", "Um dia antes");
+  tl.fromTo("#bz", { scale: 0.2, rotation: -30, autoAlpha: 0 }, { scale: 1, rotation: 0, autoAlpha: 1, duration: 0.45, ease: "back.out(2.2)" }, RB - 0.1).to("#bz", { rotation: 8, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, RB + 0.4).to("#bz", { scale: 0, autoAlpha: 0, duration: 0.25, ease: "power3.in" }, UD - 0.3); f.som("pop", RB, 0.6);
+  [["#m1", em("ca4", "Um dia antes")], ["#m2", em("ca4", "dois pra")], ["#m3", T.ca5.i + 0.1]].forEach(([s, t]) => { tl.fromTo(s, { autoAlpha: 0, y: 60, scale: 0.92, transformOrigin: "50% 100%" }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(1.8)", immediateRender: false }, t - 0.1); f.som("pop", t - 0.05, 0.6); });
+  // 4. comparação: o mesmo horário, sem e com o robô
+  const K = em("ca5", "o horário volta") - 0.15, OU = em("ca5", "outro cliente"); f.fita(K, "#c4", "#fff", "#1a0f0a"); $("#lA").insertAdjacentHTML("beforeend", CADEIRA); $("#lB").insertAdjacentHTML("beforeend", CADEIRA);
+  tl.set("#hB2", { autoAlpha: 0 }, 0).to("#hB", { autoAlpha: 0.35, duration: 0.2 }, K + 0.6).fromTo("#hB2", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, OU - 0.05).fromTo("#lB svg", { y: 0 }, { y: -30, duration: 0.15, yoyo: true, repeat: 1 }, OU);
+  tl.fromTo("#lA svg", { rotation: -6, transformOrigin: "50% 100%" }, { rotation: 6, duration: 0.8, yoyo: true, repeat: 5, ease: "sine.inOut" }, K); f.som("plim", OU, 0.6); f.som("clique", K + 0.6, 0.5);
+  // 5. a VG e para quem serve
+  const V = T.ca6.i - 0.1, MO = em("ca6", "monta"); tl.to("#lA", { xPercent: -100, duration: 0.4, ease: "power3.in" }, V).to("#lB", { width: 1080, duration: 0.45, ease: "power3.inOut" }, V).set("#lB h4", { textContent: "Do jeito da sua agenda.", fontSize: 130, right: 40 }, MO).to("#lB .hh, #lB svg", { autoAlpha: 0, duration: 0.2 }, MO - 0.1);
+  $("#lB").insertAdjacentHTML("beforeend", `<div id="jt" class="h" style="position:absolute;left:40px;right:40px;top:700px;font-size:150px">E junto depois.</div>`); tl.set("#jt", { autoAlpha: 0 }, 0).fromTo("#jt", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, em("ca6", "continua junto")); f.som("vup", V, 0.5); f.som("baque", em("ca6", "continua junto"), 0.5);
+  const P = T.ca7.i - 0.1; f.corta(P, "#c5", 0.6); [["Barbearia", 1], ["clínica", 2], ["estúdio", 3], ["consultório", 4]].forEach(([q, i]) => { const t = em("ca7", q) - 0.05; tl.fromTo(`#tp${i}`, { autoAlpha: 0, x: -700 }, { autoAlpha: 1, x: 0, duration: 0.22, ease: "expo.out" }, t); f.som("toctoc", t + 0.15, 0.5, 0.9 + i * 0.1); });
+  // 6. chamada e assinatura
+  f.chamada(em("ca7", "Chama a") - 0.1, { fundo: "#ff6b4a", tinta: "#1a0f0a", linhas: ["Ninguém mais", "esquece."], corpo: 150, tLink: em("ca7", "o link") - 0.25, fita: ["#1a0f0a", "#fff"] });
+  const Z = T.ca7.f + 0.6; f.fecho(Z, { fundo: "#1a0f0a", marca: "#ff6b4a", destaque: "#ff6b4a" }); f.trilha(0); f.fim(Z + 4.75);
+} });
+</script></body></html>

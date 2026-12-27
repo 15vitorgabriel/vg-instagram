@@ -1,0 +1,106 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/kit.css">
+<!-- Suspense: a porta de aço desce em cima do "Aberto" do Google. Por que acontece em janeiro, quem chega não espera, o campo "horário especial" do Perfil da Empresa e o site e o robô dizendo a mesma coisa. -->
+<style>
+ #palco { background: #2b2f33; color: #fff; } .cheio { overflow: hidden; }
+ /* 1. a fachada */
+ #c1 { background: #2b2f33; } #card { position: absolute; left: 60px; right: 60px; top: 236px; height: 330px; background: #fff; color: #202124; padding: 40px 46px; z-index: 3; }
+ #card b { display: block; font: 700 64px/1 "Inter Tight"; letter-spacing: -0.03em; } #card small { display: block; margin-top: 18px; font: 500 40px/1 "Inter Tight"; color: #5f6368; }
+ #ab { position: absolute; left: 46px; top: 196px; font: 800 96px/1 "Inter Tight"; letter-spacing: -0.04em; color: #188038; } #ab s { position: absolute; left: -10px; right: -10px; top: 46%; height: 12px; background: #d93025; transform-origin: 0 50%; }
+ #fach { position: absolute; left: 60px; right: 60px; top: 640px; height: 760px; background: #1b1d20; border-top: 34px solid #ffcc00; overflow: hidden; }
+ #porta { position: absolute; left: 0; right: 0; top: 0; height: 760px; background: repeating-linear-gradient(#9aa1a8 0 46px, #7d848b 46px 52px, #b4bac0 52px 58px); transform-origin: 50% 0; }
+ #placa { position: absolute; left: 230px; top: 250px; width: 500px; height: 260px; background: #fff; color: #d93025; display: grid; place-items: center; font: 800 108px/1 "Inter Tight"; letter-spacing: -0.04em; box-shadow: 0 14px 0 rgba(0,0,0,.25); }
+ #rota { position: absolute; left: 0; top: 590px; width: 1080px; height: 60px; z-index: 4; } #dot { position: absolute; left: 0; top: 600px; width: 40px; height: 40px; border-radius: 50%; background: #4285f4; border: 7px solid #fff; z-index: 5; }
+ /* 2. janeiro */
+ #c2 { background: #f4f1ea; color: #111; } #t2 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 128px; }
+ #cal { position: absolute; left: 60px; top: 520px; width: 960px; } #cal .d { position: absolute; width: 128px; height: 112px; border: 4px solid #111; font: 700 40px/1 "Inter Tight"; padding: 10px 12px; }
+ .carimbo { position: absolute; padding: 14px 26px 18px; border: 8px solid #d93025; color: #d93025; font: 800 70px/1 "Inter Tight"; letter-spacing: -0.03em; background: rgba(244,241,234,.9); white-space: nowrap; }
+ /* 3. vai no próximo */
+ #c3 { background: #17191c; } #t3 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 128px; }
+ .pin { position: absolute; width: 380px; height: 270px; padding: 34px 36px; font: 700 62px/1.05 "Inter Tight"; letter-spacing: -0.03em; } .pin small { display: block; margin-top: 16px; font: 700 40px/1 "Inter Tight"; }
+ #pa { left: 60px; top: 760px; background: #3a3e43; color: #c9ced3; } #pb { left: 640px; top: 760px; background: #fff; color: #202124; } #pb small { color: #188038; } #pa small { color: #ff8a80; }
+ #pessoa { position: absolute; left: 180px; top: 1080px; width: 64px; height: 64px; border-radius: 50%; background: #4285f4; border: 9px solid #fff; }
+ /* 4. o campo */
+ #c4 { background: #fff; color: #202124; } #t4 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 118px; color: #111; }
+ #pn { position: absolute; left: 60px; right: 60px; top: 560px; height: 760px; border: 5px solid #dadce0; padding: 40px 44px; } #pn h3 { font: 700 50px/1.1 "Inter Tight"; letter-spacing: -0.02em; margin-bottom: 30px; }
+ .lin { position: relative; height: 128px; border-top: 3px solid #e8eaed; display: flex; align-items: center; gap: 26px; font: 500 44px/1 "Inter Tight"; } .lin u { width: 58px; height: 58px; border: 5px solid #5f6368; display: grid; place-items: center; text-decoration: none; } .lin u i { width: 30px; height: 16px; border-left: 7px solid #fff; border-bottom: 7px solid #fff; transform: rotate(-45deg) translate(2px,-3px); opacity: 0; }
+ .lin em { margin-left: auto; font-style: normal; color: #5f6368; }
+ #salvar { position: absolute; right: 44px; bottom: 40px; padding: 26px 46px; background: #1a73e8; color: #fff; font: 600 44px/1 "Inter Tight"; }
+ #ok { position: absolute; left: 60px; right: 60px; top: 560px; height: 300px; background: #e6f4ea; color: #137333; padding: 50px 48px; font: 700 62px/1.08 "Inter Tight"; letter-spacing: -0.03em; border-left: 22px solid #188038; }
+ #dedo { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: rgba(20,20,20,.28); border: 4px solid rgba(20,20,20,.5); z-index: 8; left: 0; top: 0; }
+ /* 5. a VG */
+ #c5 { background: #188038; } #t5 { position: absolute; left: 60px; right: 40px; top: 236px; font-size: 120px; }
+ #site { position: absolute; left: 60px; top: 560px; width: 450px; height: 760px; background: #fff; color: #111; padding: 40px 36px; } #site b { display: block; font: 800 58px/1 "Inter Tight"; letter-spacing: -0.03em; margin-bottom: 30px; } #site p { font: 500 38px/1.5 "Inter Tight"; border-top: 3px solid #e5e5e5; padding: 14px 0; } #site p.f { color: #d93025; font-weight: 700; }
+ #msg { position: absolute; left: 560px; top: 700px; width: 460px; background: #fff; color: #111; padding: 34px 34px 38px; font: 500 40px/1.25 "Inter Tight"; } #msg .zap { position: absolute; left: -40px; top: -60px; }
+</style></head><body><div id="palco">
+ <div class="cheio" id="c1" data-legenda="rgb(43,47,51)"><div id="card"><b>Sua empresa</b><small>Avaliações · Rotas · Ligar</small><div id="ab">Aberto agora<s></s></div></div>
+  <div id="fach"><div id="porta"><div id="placa">Fechado</div></div></div><svg id="rota" viewBox="0 0 1080 60"><path id="rl" d="M-20 30H1100" stroke="#4285f4" stroke-width="10" stroke-dasharray="4 26" stroke-linecap="round" fill="none"/></svg><div id="dot"></div></div>
+ <div class="cheio" id="c2"><div class="h" id="t2">Janeiro.</div><div id="cal"></div></div>
+ <div class="cheio" id="c3"><div class="h" id="t3">Não espera.</div><div class="pin" id="pa">Sua empresa<small>Fechado</small></div><div class="pin" id="pb">O próximo<small>Aberto</small></div><div id="pessoa"></div></div>
+ <div class="cheio" id="c4"><div class="h" id="t4">Horário especial.</div><div id="pn"><h3>Horário de funcionamento especial</h3>
+   <div class="lin" id="l1"><u><i></i></u>seg., 18 de jan.<em>Fechada</em></div><div class="lin" id="l2"><u><i></i></u>ter., 19 de jan.<em>Fechada</em></div><div class="lin" id="l3"><u><i></i></u>qua., 20 de jan.<em>9h às 13h</em></div><div id="salvar">Salvar</div></div>
+   <div id="ok">Horário atualizado.<br><span style="font-weight:500;font-size:44px">O horário normal continua guardado.</span></div><div id="dedo"></div></div>
+ <div class="cheio" id="c5"><div class="h" id="t5"><div class="ln"><span>Tudo dizendo</span></div><div class="ln"><span>a mesma coisa.</span></div></div>
+  <div id="site"><b>Horários</b><p>Seg a sex · 8h às 18h</p><p>Sábado · 8h às 12h</p><p class="f">18 e 19/01 · folga</p></div>
+  <div id="msg">${0}</div></div>
+</div><script src="../lib/gsap.min.js"></script><script src="../lib/palavra.js"></script><script src="../lib/kit.js"></script><script>
+const FALAS = {
+ po1: "O Google disse que estava aberto.",
+ po2: "Ele atravessou a cidade e deu de cara com a porta fechada.",
+ po3: "Em janeiro isso é comum: férias, folga emendada, meio período. A empresa muda o aviso na porta, e o Google fica pra trás.",
+ po4: "E quem chega na porta fechada não espera. Abre o mapa de novo e vai no próximo.",
+ po5: "No Perfil da Empresa existe um campo só pra isso: horário especial. Você marca os dias diferentes, ou fechado, e o horário normal continua guardado.",
+ po6: "A VG Tecnologia é uma empresa séria: faz o site com o horário à vista, e o robô do WhatsApp avisa quando vocês estão de folga.",
+ po7: "Abre o seu perfil agora e confere a semana que vem. Precisa de ajuda? O link tá na bio.",
+};
+D.falas = D.falas || FALAS;
+Filme({ trilha: "tensa", volume: 0.4, montar(tl, f) {
+  window.__capa = 3.0; const em = f.em;
+  const T = f.roteiro(0.2, [["po1", 0.45], ["po2", 0.4], ["po3", 0.4], ["po4", 0.4], ["po5", 0.4], ["po6", 0.4], ["po7", 0.4]]);
+  f.legendas({ y: 1368 });
+  $("#msg").innerHTML = zap(96) + (D.recado || "Estamos de folga até terça. Deixa a sua mensagem que a gente responde na volta.");
+  // 1. a porta já está descendo no primeiro quadro e bate quando ele diz "aberto"
+  const BATE = em("po1", "aberto", true) + 0.05;
+  tl.fromTo("#porta", { yPercent: -80 }, { yPercent: -55, duration: BATE - 0.45, ease: "none" }, 0).to("#porta", { yPercent: 0, duration: 0.45, ease: "power3.in" }, BATE - 0.45)
+    .to("#porta", { yPercent: -2.5, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.out" }, BATE).to("#c1 #card", { y: 10, duration: 0.05, yoyo: true, repeat: 3 }, BATE);
+  tl.fromTo("#placa", { rotation: 0, y: -40, autoAlpha: 0 }, { rotation: -6, y: 0, autoAlpha: 1, duration: 0.35, ease: "back.out(2)" }, BATE + 0.1);
+  f.som("vup", 0, 0.35, 0.6); f.som("baque", BATE, 1.2, 0.7); f.som("baque", BATE + 0.02, 0.7, 0.5);
+  tl.to("#ab", { scale: 1.06, transformOrigin: "0 50%", duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.1);
+  // o ponto azul atravessa a cidade e bate na porta
+  const AT = em("po2", "atravessou"), DE = em("po2", "porta fechada");
+  tl.set("#dot, #rota", { autoAlpha: 0 }, 0).set("#dot, #rota", { autoAlpha: 1 }, AT - 0.1).fromTo("#rl", { strokeDashoffset: 0 }, { strokeDashoffset: -300, duration: DE - AT, ease: "none" }, AT)
+    .fromTo("#dot", { x: -60 }, { x: 520, duration: DE - AT, ease: "power1.inOut" }, AT - 0.1).to("#dot", { y: 120, duration: 0.25, ease: "power2.in" }, DE - 0.1);
+  for (let i = 0; i < 3; i++) { f.som("toctoc", DE + 0.2 + i * 0.18, 0.7); tl.to("#porta", { x: 6, duration: 0.05, yoyo: true, repeat: 1 }, DE + 0.2 + i * 0.18); }
+  tl.set("#ab s", { scaleX: 0 }, 0).to("#ab s", { scaleX: 1, duration: 0.25, ease: "power2.out" }, DE + 0.75).to("#ab", { color: "#9aa0a6", duration: 0.2 }, DE + 0.75); f.som("erro", DE + 0.75, 0.35);
+  // 2. o calendário de janeiro (2027 começa numa sexta)
+  const C = T.po3.i - 0.15; f.fita(C, "#c2", "#ffcc00", "#111"); const cal = $("#cal");
+  for (let d = 1; d <= 31; d++) { const k = d + 4, x = (k % 7) * 137, y = Math.floor(k / 7) * 121; cal.insertAdjacentHTML("beforeend", `<div class="d" id="d${d}" style="left:${x}px;top:${y}px">${d}</div>`); }
+  tl.fromTo("#cal .d", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25, stagger: 0.012, ease: "back.out(2)" }, C + 0.2);
+  [["férias", "Férias", 160, 300, -8], ["folga emendada", "Folga", 560, 420, 6], ["meio período", "Meio período", 120, 560, -4]].forEach(([q, txt, x, y, r], i) => {
+    $("#c2").insertAdjacentHTML("beforeend", `<div class="carimbo" id="cb${i}" style="left:${x}px;top:${520 + y}px">${txt}</div>`); const t = em("po3", q) - 0.05;
+    tl.set(`#cb${i}`, { autoAlpha: 0 }, 0).fromTo(`#cb${i}`, { autoAlpha: 0, scale: 1.8, rotation: r * 3 }, { autoAlpha: 1, scale: 1, rotation: r, duration: 0.18, ease: "power4.in", immediateRender: false }, t); f.som("baque", t + 0.16, 0.6, 1.2);
+  });
+  const PO = em("po3", "muda o aviso"), GO = em("po3", "o Google");
+  tl.set("#t2", { textContent: "Janeiro." }, 0).set("#t2", { textContent: "Na porta: avisado." }, PO).set("#t2", { textContent: "No Google: não." }, GO).fromTo("#t2", { x: -50 }, { x: 0, duration: 0.25, immediateRender: false }, GO); f.som("clique", PO, 0.5); f.som("erro", GO + 0.1, 0.3);
+  // 3. ele vai no próximo
+  const P = T.po4.i - 0.12; f.corta(P, "#c3", 0.7); const NE = em("po4", "não espera"), MA = em("po4", "Abre o mapa"), PR = em("po4", "no próximo");
+  tl.fromTo("#pa, #pb", { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.12, ease: "back.out(1.8)" }, P + 0.1).fromTo("#pessoa", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, P + 0.3)
+    .to("#pessoa", { x: -30, duration: 0.08, yoyo: true, repeat: 5 }, NE).to("#pessoa", { x: 600, duration: 0.7, ease: "power2.inOut" }, PR - 0.35).to("#pb", { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1 }, PR + 0.35).to("#pa", { autoAlpha: 0.35, duration: 0.3 }, PR + 0.2);
+  tl.set("#t3", { textContent: "Não espera." }, 0).set("#t3", { textContent: "Vai no próximo." }, PR - 0.1); f.som("vup", PR - 0.3, 0.5); f.som("plim", PR + 0.35, 0.5); f.som("pop", MA, 0.4);
+  // 4. o campo do Perfil da Empresa
+  const Q = T.po5.i - 0.15; f.fita(Q, "#c4", "#1a73e8", "#fff"); const HE = em("po5", "horário especial"), DI = em("po5", "dias diferentes"), FE = em("po5", "ou fechado"), GU = em("po5", "continua guardado");
+  tl.set("#t4", { textContent: "Existe um campo." }, 0).set("#t4", { textContent: "Horário especial." }, HE - 0.05).fromTo("#t4", { scale: 1.15, transformOrigin: "0 50%" }, { scale: 1, duration: 0.25, immediateRender: false }, HE - 0.05);
+  tl.fromTo("#pn", { y: 900 }, { y: 0, duration: 0.45, ease: "expo.out" }, Q + 0.2).fromTo("#pn .lin", { autoAlpha: 0, x: 60 }, { autoAlpha: 1, x: 0, duration: 0.25, stagger: 0.15 }, HE + 0.2);
+  [["#l1", FE - 0.1], ["#l2", FE + 0.35], ["#l3", DI]].forEach(([s, t]) => { tl.to(`${s} u`, { backgroundColor: "#1a73e8", borderColor: "#1a73e8", duration: 0.08 }, t).to(`${s} u i`, { opacity: 1, duration: 0.08 }, t); f.som("clique", t, 0.7); });
+  tl.set("#dedo", { autoAlpha: 0 }, 0).fromTo("#dedo", { autoAlpha: 0, x: 900, y: 1300 }, { autoAlpha: 1, x: 780, y: 1180, duration: 0.3, immediateRender: false }, GU - 0.9).to("#dedo", { scale: 0.75, duration: 0.08, yoyo: true, repeat: 1 }, GU - 0.5).to("#salvar", { backgroundColor: "#0b57d0", duration: 0.08 }, GU - 0.5);
+  tl.set("#ok", { autoAlpha: 0 }, 0).set("#pn, #dedo", { autoAlpha: 0 }, GU - 0.3).fromTo("#ok", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, GU - 0.3); f.som("clique", GU - 0.5, 0.9); f.som("plim", GU - 0.25, 0.6);
+  // 5. site e robô dizendo a mesma coisa
+  const V = T.po6.i - 0.15; f.fita(V, "#c5", "#ffcc00", "#111"); const SI = em("po6", "faz o site"), RO = em("po6", "o robô");
+  tl.fromTo("#t5 .ln span", { yPercent: 115 }, { yPercent: 0, duration: 0.4, ease: "expo.out", stagger: 0.12 }, V + 0.25).fromTo("#site", { y: 1000, rotation: -6 }, { y: 0, rotation: -2, duration: 0.5, ease: "expo.out" }, SI - 0.1).fromTo("#site p.f", { backgroundColor: "#ffcc00" }, { backgroundColor: "#ffffff", duration: 0.8 }, em("po6", "à vista"))
+    .fromTo("#msg", { autoAlpha: 0, scale: 0.4, transformOrigin: "0 0" }, { autoAlpha: 1, scale: 1, rotation: 2, duration: 0.4, ease: "back.out(1.8)" }, RO).fromTo("#msg .zap", { scale: 0.2, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.4)" }, RO + 0.05);
+  f.som("vup", SI - 0.1, 0.5); f.som("pop", RO, 0.6); f.som("plim", RO + 0.2, 0.4);
+  // 6. chamada e assinatura
+  f.chamada(em("po7", "Precisa de ajuda") - 0.15, { fundo: "#2b2f33", tinta: "#fff", linhas: ["Confere o", "seu horário."], corpo: 150, tLink: em("po7", "o link") - 0.25, fita: ["#188038", "#fff"] });
+  tl.set("#cta .ln span", { color: "#fff" }, 0);
+  const Z = T.po7.f + 0.6; f.fecho(Z, { fundo: "#2b2f33" }); f.trilha(0); f.fim(Z + 4.75);
+} });
+</script></body></html>
