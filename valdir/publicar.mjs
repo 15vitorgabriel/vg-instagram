@@ -6,6 +6,7 @@
 // "capa" é a imagem da capa (Instagram e Facebook). O TikTok só aceita um quadro do próprio vídeo: por isso ele recebe outra cópia
 // (tiktok.mp4 no mesmo ramo), com a capa nos últimos 0,3 s, e "capa_tiktok_ms" aponta para ela. Sem "capa", vale o quadro capa_ms.
 // O vídeo fica num ramo próprio do repositório (campo "video"), no arquivo video.mp4, e vai direto daqui para a Meta.
+// Regras de monetização (valdir/REGRAS.md): vídeo fora delas não sai. O selo de IA vai ligado nas três redes, porque a voz é gerada ("selo_ia": false desliga).
 // O que já saiu fica em valdir/publicado.json, gravado logo depois de cada rede, para nunca sair duas vezes.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -50,11 +51,39 @@ async function capaNoFacebook(p, id) {
   const t = (await ler(`${id}/thumbnails`, { fields: "id,is_preferred,width,height,uri" })).data ?? [];
   console.log(`facebook: capa trocada em ${p.id} ${JSON.stringify(t.filter((x) => x.is_preferred).map((x) => `${x.width}x${x.height} ${x.uri}`))}`);
 }
+// ---- Trava de monetização ----
+const MIN = 61, MAX = 90; // TikTok só paga acima de 1 minuto; a API de Reels da Página vai até 90 s
+const ISCA = /(^|[\n.!?:👇]\s*)(marca|marque|comenta|comente|curte|curta|compartilha|compartilhe|salva|salve|segue|siga|manda|mande|vota|vote)(?![\p{L}])/iu;
+function caixas(b, ini, fim) { const r = []; for (let i = ini; i + 8 <= fim; ) { let t = b.readUInt32BE(i), h = 8; if (t === 1) { t = Number(b.readBigUInt64BE(i + 8)); h = 16; } if (t === 0) t = fim - i; if (t < h) break; r.push([b.toString("latin1", i + 4, i + 8), i + h, Math.min(i + t, fim)]); i += t; } return r; }
+export function medir(b) {
+  const moov = caixas(b, 0, b.length).find((c) => c[0] === "moov"); if (!moov) throw new Error("vídeo sem cabeçalho");
+  const dentro = caixas(b, moov[1], moov[2]), m = dentro.find((c) => c[0] === "mvhd")[1], v1 = b[m] === 1;
+  const seg = v1 ? Number(b.readBigUInt64BE(m + 24)) / b.readUInt32BE(m + 20) : b.readUInt32BE(m + 16) / b.readUInt32BE(m + 12);
+  let larg = 0, alt = 0, som = false;
+  for (const t of dentro.filter((c) => c[0] === "trak")) { const k = caixas(b, t[1], t[2]).find((c) => c[0] === "tkhd"), w = b.readUInt32BE(k[2] - 8) / 65536, h = b.readUInt32BE(k[2] - 4) / 65536; if (w) { larg = w; alt = h; } else som = true; }
+  return { seg, larg, alt, som };
+}
+function foraDaRegra(p, arquivos) {
+  const e = [];
+  for (const [nome, b] of Object.entries(arquivos)) {
+    const m = medir(b); console.log(`${p.id}: ${nome} com ${m.seg.toFixed(1)} s, ${m.larg}x${m.alt}`);
+    if (m.seg < MIN) e.push(`${nome} tem ${m.seg.toFixed(1)} s, o mínimo é ${MIN}`);
+    if (m.seg > MAX) e.push(`${nome} tem ${m.seg.toFixed(1)} s, o máximo é ${MAX}`);
+    if (m.larg !== 1080 || m.alt !== 1920) e.push(`${nome} não é 1080x1920`);
+    if (!m.som) e.push(`${nome} está sem som`);
+  }
+  const isca = p.legenda.match(ISCA); if (isca) e.push(`a legenda pede interação ("${isca[2]}"), e a Meta não monetiza isso`);
+  if (/#(publi|ad|publicidade|parceriapaga)\b/i.test(p.legenda)) e.push("publicidade não entra no programa do TikTok");
+  if (!p.capa) e.push("falta a capa");
+  return e;
+}
+const selo = (p) => p.selo_ia !== false;
+
 async function criarNoBuffer(p, extra) {
   const ms = p.capa_tiktok_ms ?? p.capa_ms;
   const video = { url: p.capa_tiktok_ms ? endereco(p).replace(/video\.mp4$/, "tiktok.mp4") : endereco(p), ...(ms ? { metadata: { thumbnailOffset: ms } } : {}) };
   const { createPost } = await buffer(`mutation Criar($input: CreatePostInput!) { createPost(input: $input) { __typename ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }`,
-    { input: { text: p.legenda, channelId: CANAL, schedulingType: "automatic", assets: [{ video }], ...extra } });
+    { input: { text: p.legenda, channelId: CANAL, schedulingType: "automatic", assets: [{ video }], metadata: { tiktok: { isAiGenerated: selo(p) } }, ...extra } });
   if (!createPost.post) throw new Error(`Buffer recusou: ${createPost.message ?? createPost.__typename}`);
   return createPost.post;
 }
@@ -77,7 +106,7 @@ const redes = {
   instagram: {
     jaSaiu: async (p) => (await ler(`${INSTA}/media`, { fields: "id,caption", limit: "15" })).data.find((m) => igual(m.caption, p.legenda))?.id,
     async preparar(p, video, tentativa) {
-      const comum = { media_type: "REELS", caption: p.legenda, share_to_feed: "true", ...(p.capa && tentativa !== 3 ? { cover_url: enderecoCapa(p) } : p.capa_ms ? { thumb_offset: String(p.capa_ms) } : {}) };
+      const comum = { media_type: "REELS", caption: p.legenda, share_to_feed: "true", ...(selo(p) ? { is_ai_generated: "true" } : {}), ...(p.capa && tentativa !== 3 ? { cover_url: enderecoCapa(p) } : p.capa_ms ? { thumb_offset: String(p.capa_ms) } : {}) };
       // Caminho 1: o Instagram busca o vídeo no endereço público do ramo. Caminho 2: envio direto daqui.
       let c;
       if (tentativa !== 2) c = await api(`${INSTA}/media`, { ...comum, video_url: endereco(p) });
@@ -95,7 +124,10 @@ const redes = {
       throw new Error("Instagram demorou demais para processar");
     },
     publicar: async (p, c) => (await api(`${INSTA}/media_publish`, { creation_id: c })).id,
-    link: async (id) => (await ler(id, { fields: "permalink" })).permalink,
+    async link(id) {
+      try { console.log(`instagram: selo de IA ${JSON.stringify((await ler(id, { fields: "is_ai_generated" })).is_ai_generated)}`); } catch (e) { console.log(`instagram: não deu para ler o selo: ${e.message}`); }
+      return (await ler(id, { fields: "permalink" })).permalink;
+    },
   },
   facebook: {
     jaSaiu: async (p) => (await ler(`${PAGINA}/video_reels`, { fields: "id,description", limit: "15" })).data.find((m) => igual(m.description, p.legenda))?.id,
@@ -111,7 +143,7 @@ const redes = {
       throw new Error("Facebook não confirmou o recebimento do vídeo");
     },
     async publicar(p, v) {
-      await api(`${PAGINA}/video_reels`, { video_id: v, upload_phase: "finish", video_state: "PUBLISHED", description: p.legenda });
+      await api(`${PAGINA}/video_reels`, { video_id: v, upload_phase: "finish", video_state: "PUBLISHED", description: p.legenda, ...(selo(p) ? { is_ai_generated: "true" } : {}) });
       return v;
     },
     async link(id) {
@@ -136,7 +168,7 @@ const redes = {
       if (channel.name !== "valdirresolve" || channel.service !== "tiktok" || channel.isDisconnected) throw new Error(`canal do TikTok errado ou desconectado: ${JSON.stringify(channel)}`);
       if (testar) {
         const r = await criarNoBuffer(p, { mode: "addToQueue", saveToDraft: true });
-        try { console.log("tiktok: rascunho", JSON.stringify((await buffer("query Ver($input: PostInput!) { post(input: $input) { status channelId error { message } assets { __typename mimeType source thumbnail } } }", { input: { id: r.id } })).post)); }
+        try { console.log("tiktok: rascunho", JSON.stringify((await buffer("query Ver($input: PostInput!) { post(input: $input) { status channelId metadata { ... on TiktokPostMetadata { isAiGenerated } } error { message } assets { __typename mimeType source thumbnail } } }", { input: { id: r.id } })).post)); }
         catch (e) { console.log(`tiktok: rascunho sem detalhe: ${e.message}`); }
         const d = await buffer("mutation Apagar($input: DeletePostInput!) { deletePost(input: $input) { __typename } }", { input: { id: r.id } });
         console.log(`tiktok: rascunho apagado (${d.deletePost.__typename})`);
@@ -176,6 +208,8 @@ async function cuidar(p) {
   git("fetch", "-q", "--depth", "1", "origin", p.video);
   const video = git("show", "FETCH_HEAD:video.mp4");
   console.log(`${p.id}: vídeo com ${(video.length / 1e6).toFixed(1)} MB`);
+  const erros = foraDaRegra(p, { "video.mp4": video, ...(p.capa_tiktok_ms ? { "tiktok.mp4": git("show", "FETCH_HEAD:tiktok.mp4") } : {}) });
+  if (erros.length) { console.error(`${p.id}: BARRADO pelas regras de monetização: ${erros.join("; ")}`); falhou = true; return; }
   // Cada rede recebe o vídeo antes e publica sozinha na hora dela; o problema de uma não segura as outras
   await Promise.all(p.redes.map(async (nome) => {
     const r = redes[nome]; let pronto = null;

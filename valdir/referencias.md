@@ -1,5 +1,7 @@
 # Referências do feed do Valdir
 
+Antes de escrever roteiro ou legenda, ler REGRAS.md (monetização): vídeo com 61 a 90 segundos e nada de pedir para marcar, comentar, curtir ou seguir.
+
 Observar e adaptar, nunca copiar.
 
 ## 26/12/2026
