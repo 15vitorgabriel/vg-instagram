@@ -21,3 +21,17 @@ Fatos do roteiro do pernilongo, conferidos em 28/12/2026:
 - Segue o gás carbônico da respiração, por isso ronda a cabeça: https://www.livescience.com/32466-why-do-mosquitoes-buzz-in-our-ears.html
 - O que muda de pessoa para pessoa é o cheiro da pele: https://jornal.usp.br/?p=578863
 - Voa a cerca de 2,4 km/h e o vento de um ventilador chega a uns 24 km/h: https://evidencebasedliving.human.cornell.edu/blog/a-new-method-to-avoid-mosquitoes
+
+
+### 28/12/2026, segunda olhada (noite)
+Números na ordem: curtidas / compartilhamentos.
+- **dent.rodasuacasa** (627 mil / 438 mil): https://www.instagram.com/p/Dg2svnKAver/ . Gancho: um hábito de casa que todo mundo tem (chuveiro entupido) e o corte em 3D mostrando o que há dentro. No Valdir: chuveiro por dentro, com outro assunto (por que só esquenta com pouca água). Usado em ideias/chuveiro.txt
+- **sonydarkzin** (533 mil / 256 mil): https://www.instagram.com/p/Df_xj8Ggfl0/ . Gancho: uma conversa boba com um bebê que vira pensamento de madrugada. No Valdir: pergunta simples de criança que ele leva a sério demais.
+- **aarquivocurioso** (219 mil / 162 mil): https://www.instagram.com/p/Dgv4yj7hH9E/ . Gancho: vergonha no ônibus tratada como manual, com "erro" na tela. No Valdir: ônibus lotado, outra história.
+- **scientia.ia** (419 mil / cerca de 70 mil, em um dia): https://www.instagram.com/p/DheFUMmCifk/ . Gancho: código secreto que os motoristas usam (farol e seta). No Valdir: ele responde ao código do jeito errado, sem ensinar manobra.
+- **historinhasdeia01** (92,1 mil / 83,1 mil, vista na aba Reels, sem link anotado). Gancho: lista de hábitos saudáveis com final inesperado.
+
+Fatos do roteiro do chuveiro, conferidos em 28/12/2026:
+- Quanto menos água, mais ela esquenta; na posição verão o aquecimento é menor: GREF, Instituto de Física da USP, https://fep.if.usp.br/~profis/arquivo/gref/eletro07-2.pdf
+- Posição verão economiza até 30%: cartilha da Cemig, https://www.cemig.com.br/wp-content/uploads/2025/09/Cartilha-Eficiencia-Energetica-Saiba-como-economizar-energia.pdf
+- Trocar a chave só com o chuveiro desligado: https://www.brasil247.com/tendencias/2026/12/22/chuveiro-eletrico-na-posicao-verao-corta-ate-30-do-consumo-de-energia-no-banho-quente-orienta-o-inmetro/ (fonte de imprensa)
