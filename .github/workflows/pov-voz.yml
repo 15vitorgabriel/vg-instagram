@@ -1,0 +1,24 @@
+name: Voz do canal POV
+on:
+  push:
+    branches: [canal-pov]
+    paths: ["pov/roteiro-*.txt"]
+permissions:
+  contents: write
+concurrency: canal-pov
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          git config user.name "vg-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          e=0
+          for r in pov/roteiro-*.txt; do n=$(basename $r .txt); n=${n#roteiro-}; [ -f pov/voz-$n.flac ] && continue
+            if node pov/voz.mjs $r pov/voz-$n.flac; then git add pov/voz-$n.flac; git commit -qm "Voz do canal POV $n"; git pull -q --rebase; git push -q; else e=1; fi; done
+          exit $e
