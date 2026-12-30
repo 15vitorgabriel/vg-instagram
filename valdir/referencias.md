@@ -47,3 +47,11 @@ Números na ordem: curtidas / compartilhamentos.
 - **universo.rich** (87,8 mil / 78,1 mil): https://www.instagram.com/p/DhDRq2LMF1M/ . Gancho: "nessa cidade, sempre que você se estressa, você rebola". No Valdir: uma mania que passa de um para o outro no bairro, outra mania.
 
 O roteiro do pão é só humor: não tem informação para conferir.
+
+### 30/12/2026, segunda olhada (tarde)
+Números na ordem: curtidas / compartilhamentos. Sem roteiro novo: já há três esperando aprovação (pernilongo, chuveiro e pão).
+- **kuboon777** (189 mil / 159 mil em três dias): https://www.instagram.com/p/Dhc4iYeipPB/ . Gancho: um pedido simples (o dentista pede para falar "A") e uma reação do tamanho do mundo, em 15 segundos. No Valdir: ele obedece ao pé da letra uma ordem comum, em outro lugar (foto do documento, "não pode sorrir").
+- **omundo8bit** (71,8 mil / 37,4 mil em seis horas): https://www.instagram.com/p/Dhks7IRxh5s/ . Gancho: "a casa também precisa de um banho" antes do ano novo. No Valdir: ele leva a frase a sério e dá banho na casa, com touca e toalha no telhado. Serve para qualquer faxina, não só na virada.
+- **urubu.paralelo** (363 mil / 100 mil, imagem): https://www.instagram.com/p/DhIU90FhJ-D/ . Gancho: "eu parcelei, foi em 18x" e o susto de quem ouve. No Valdir: ele parcela uma coisa minúscula e a prestação vira gente da família.
+- **explicaai_3d** (188 mil / 66,3 mil): https://www.instagram.com/p/Df0YdpNyhHk/ . Gancho: lista numerada do que não fazer num casamento, avisando que a última é a pior. No Valdir: ele é padrinho e faz os itens da lista, todos.
+- **desmontandoomundo** (1,7 milhão / 181 mil): https://www.instagram.com/p/DfK3j32JpGS/ . Gancho: como se constrói um muro de arrimo, em 3D, camada por camada. No Valdir: por que o muro que segura terra precisa deixar a água sair (conferir os fatos antes de escrever).
