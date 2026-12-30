@@ -37,3 +37,13 @@ Fatos do roteiro do chuveiro, conferidos em 28/12/2026:
 - Quanto menos água, mais ela esquenta; na posição verão o aquecimento é menor: GREF, Instituto de Física da USP, https://fep.if.usp.br/~profis/arquivo/gref/eletro07-2.pdf
 - Posição verão economiza até 30%: cartilha da Cemig, https://www.cemig.com.br/wp-content/uploads/2025/09/Cartilha-Eficiencia-Energetica-Saiba-como-economizar-energia.pdf
 - Trocar a chave só com o chuveiro desligado: https://www.brasil247.com/tendencias/2026/12/22/chuveiro-eletrico-na-posicao-verao-corta-ate-30-do-consumo-de-energia-no-banho-quente-orienta-o-inmetro/ (fonte de imprensa)
+
+## 30/12/2026
+Números na ordem: curtidas / compartilhamentos.
+- **animando.mp4** (19,1 mil / 42,3 mil em um dia, mais que o dobro de compartilhamentos): https://www.instagram.com/p/DhgDC-DPd9s/ . Gancho: uma tarefa boba (comprar pão) que vira um sufoco, em 25 segundos. No Valdir: a saída pra comprar pão, com outra história (o "já que você vai"). Usado em ideias/pao.txt
+- **explicando3d** (384 mil / 152 mil em um dia): https://www.instagram.com/p/Dhh0IlHDHOS/ . Gancho: "com esse dinheiro dá pra começar um negócio que quase ninguém conhece" (alugar mesa de plástico). No Valdir: ele abre um negócio de aluguel e aluga a coisa errada, sem prometer ganho.
+- **desmontandoomundo** (731 mil / 63,3 mil): https://www.instagram.com/p/De9BsRpq6Dm/ . Gancho: o entregador que tem que subir a escada, e daí o elevador montado peça por peça. No Valdir: por que o elevador precisa de contrapeso.
+- **animahtml** (372 mil / 34,7 mil em quatro dias): https://www.instagram.com/p/DhYS69PhJGk/ . Gancho: "os dois pilotos desmaiaram e agora é com você". No Valdir: ele assume uma função séria sem ninguém pedir, longe de avião e de emergência.
+- **universo.rich** (87,8 mil / 78,1 mil): https://www.instagram.com/p/DhDRq2LMF1M/ . Gancho: "nessa cidade, sempre que você se estressa, você rebola". No Valdir: uma mania que passa de um para o outro no bairro, outra mania.
+
+O roteiro do pão é só humor: não tem informação para conferir.
