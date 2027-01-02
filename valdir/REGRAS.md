@@ -20,3 +20,7 @@ O Vitor mandou em 28/12/2026: todos os vídeos têm que cumprir todas as regras 
 - TikTok: conta pessoal, 18 anos, 10 mil seguidores e 100 mil visualizações em 30 dias. Só rende vídeo postado depois da aprovação e com mais de 1.000 visualizações válidas.
 - Facebook: Página com pelo menos 30 dias; a entrada no programa é por convite.
 - Instagram: no Brasil, presentes a partir de 500 seguidores e assinaturas; não paga por visualização.
+
+## Horário fixo (decidido em 02/01/2027 com os números dos 11 primeiros vídeos)
+- Instagram 12h, Facebook 18h, TikTok 19h (Brasília). Ler os números de novo: mudar `valdir/numeros-pedido.txt` e dar push (o resultado sai no log de "Números do Valdir").
+- As visualizações do TikTok não vêm pelo Buffer: abrir https://www.tiktok.com/embed/@valdirresolve no navegador. Conferir ali também a capa do vídeo do dia (a do 11 não entrou, mesmo com o arquivo certo).
