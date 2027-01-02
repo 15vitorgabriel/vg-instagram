@@ -1,0 +1,18 @@
+name: Números do Valdir (só leitura)
+on:
+  push:
+    branches: [valdir-voz]
+    paths: ["valdir/numeros.mjs", "valdir/numeros-pedido.txt"]
+permissions:
+  contents: read
+jobs:
+  numeros:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env:
+          VALDIR_PAGE_TOKEN: ${{ secrets.VALDIR_PAGE_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: node valdir/numeros.mjs
